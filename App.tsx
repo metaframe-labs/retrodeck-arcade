@@ -563,7 +563,7 @@ function RetroDeckConsole() {
             setJ2meJarPath(savedAppPath);
             setOsMode(false);
             setIsPaused(false);
-            setDeckMode((m) => (m === 'num' ? 'num' : 'pad'));
+            setDeckMode('num');
             return;
           }
           const pickedPath: string | null = await NativeModules.J2meModule.pickJarFile();
@@ -572,7 +572,7 @@ function RetroDeckConsole() {
             setJ2meJarPath(pickedPath);
             setOsMode(false);
             setIsPaused(false);
-            setDeckMode((m) => (m === 'num' ? 'num' : 'pad'));
+            setDeckMode('num');
           }
         } catch (e: any) {
           console.warn('J2ME pickJarFile error:', e);
@@ -1058,44 +1058,6 @@ function RetroDeckConsole() {
             },
           ]}
         >
-          {/* Minimal 1-tap deck switcher when toolbar is hidden during gameplay */}
-          {(Boolean(j2meJarPath) || !osMode) && (
-            <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 6, marginBottom: 6 }}>
-              {(['pad', 'num', 'kbd'] as const).map((mode) => {
-                const active = deckMode === mode;
-                const label = mode === 'pad' ? 'PAD' : mode === 'num' ? 'NUM' : 'KBD';
-                return (
-                  <Pressable
-                    key={mode}
-                    onPress={() => {
-                      setDeckMode(mode);
-                      handleSoundEvent('hit');
-                    }}
-                    style={{
-                      paddingHorizontal: 12,
-                      paddingVertical: 3,
-                      borderRadius: 6,
-                      borderWidth: 1,
-                      borderColor: active ? palette.bezelAccent : palette.surfaceBorder,
-                      backgroundColor: active ? `${palette.bezelAccent}22` : palette.surfaceBg,
-                    }}
-                  >
-                    <Text
-                      style={{
-                        fontSize: 9,
-                        fontWeight: '800',
-                        letterSpacing: 1,
-                        color: active ? palette.bezelAccent : toolTextColor,
-                      }}
-                    >
-                      {label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          )}
-
           {/* Keypad, Numeric Pad, or QWERTY Keyboard Controls Area */}
           <View style={styles.keypadContainer}>
             {deckMode === 'kbd' ? (
@@ -1132,7 +1094,7 @@ function RetroDeckConsole() {
                   osRef.current.submitKeyboard();
                   setKbdTick((t) => (t + 1) % 100000);
                 }}
-                onSwitchToGamepad={() => setDeckMode('pad')}
+                onSwitchToGamepad={() => setDeckMode(j2meJarPath ? 'num' : 'pad')}
               />
             ) : deckMode === 'num' ? (
               <RetroNumericDeck
