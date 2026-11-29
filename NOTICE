@@ -1,0 +1,22 @@
+RetroDeck OS & Arcade
+Copyright (c) 2026 Melih Can Demir (MetaFrame Labs)
+
+This product includes software derived from the following open source projects:
+
+1. J2ME-Loader
+   Upstream: https://github.com/nikita36078/J2ME-Loader
+   License: Apache License, Version 2.0 (see android/j2me-core/LICENSE)
+   Modifications: Adapted selected Android J2ME runtime components into android/j2me-core
+   for embedded React Native LCD host rendering and virtual keypad/gamepad input forwarding.
+
+2. JL-Mod
+   Upstream: https://github.com/woesss/JL-Mod
+   License: Apache License, Version 2.0 (see android/j2me-core/LICENSE)
+   Modifications: Selected compatibility improvements integrated into android/j2me-core.
+
+3. dexlib / dexlib2
+   License: Apache License, Version 2.0 (see android/dexlib/LICENSE)
+   Used for on-device Java bytecode to Android DEX conversion.
+
+Additional third-party component notices bundled with J2ME Core are retained in
+android/j2me-core/src/main/assets/licenses.html and their respective source directories.

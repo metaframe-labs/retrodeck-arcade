@@ -4947,6 +4947,30 @@ export function renderDeviceInfo(os: RetroDeckOS, fg: string, bg: string) {
         </Text>
       </View>
 
+      <View
+        style={{
+          paddingHorizontal: 6,
+          paddingVertical: 5,
+          borderWidth: 1,
+          borderColor: hexWithAlpha(fg, 0.36),
+          borderRadius: 5,
+          backgroundColor: hexWithAlpha(fg, 0.03),
+          gap: 2,
+        }}
+      >
+        <Text style={{ color: fg, fontFamily: monoFont, fontSize: 6.5, fontWeight: '900', letterSpacing: 0.6 }}>
+          {tr ? 'AÇIK KAYNAK LİSANSLARI' : 'OPEN SOURCE LICENSES'}
+        </Text>
+        <Text style={{ color: fg, fontFamily: monoFont, fontSize: 6.2, opacity: 0.85 }}>
+          J2ME-Loader (nikita36078) · JL-Mod (woesss) · dexlib2
+        </Text>
+        <Text style={{ color: fg, fontFamily: monoFont, fontSize: 6, opacity: 0.72 }}>
+          {tr
+            ? 'Apache License 2.0 · Telif ve değişiklik bildirimleri korunmuştur.'
+            : 'Apache License 2.0 · Original copyright & modification notices retained.'}
+        </Text>
+      </View>
+
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 2 }}>
         <Text style={{ color: fg, fontFamily: monoFont, fontSize: 6.5, opacity: 0.65 }}>
           {tr ? 'SİSTEM BİLGİLERİ · SALT OKUNUR' : 'SYSTEM PROFILE · READ ONLY'}
