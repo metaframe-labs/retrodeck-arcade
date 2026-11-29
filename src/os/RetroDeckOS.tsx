@@ -453,7 +453,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ setupSubPage: 'main' | 'menu_style' | 'startup_sound' = 'main';
   /** @internal */ otaChecking = false;
   /** @internal */ otaStatusMsg = '';
-  /** @internal */ deviceScrollRef: ScrollView | null = null;
+  /** @internal */ deviceScrollRef: React.ComponentRef<typeof ScrollView> | null = null;
   /** @internal */ deviceScrollY = 0;
   /** @internal */ menuStylePickerIdx = 0;
   /** @internal */ startupSoundId: StartupSoundId = 'auto';
