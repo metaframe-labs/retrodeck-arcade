@@ -451,6 +451,8 @@ export class RetroDeckOS implements ArcadeGameInstance {
   // Setup, Wallpaper & Format Simulation state
   /** @internal */ setupIdx = 0;
   /** @internal */ setupSubPage: 'main' | 'menu_style' | 'startup_sound' = 'main';
+  /** @internal */ otaChecking = false;
+  /** @internal */ otaStatusMsg = '';
   /** @internal */ menuStylePickerIdx = 0;
   /** @internal */ startupSoundId: StartupSoundId = 'auto';
   /** @internal */ startupSoundPickerIdx = 0;

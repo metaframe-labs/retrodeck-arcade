@@ -3676,6 +3676,11 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     tOs('setupVault', L),
     tOs('setupReboot', L),
     tOs('setupFormatSim', L),
+    os.otaChecking
+      ? pickLang(L, 'OTA: CHECKING...', 'OTA: KONTROL...')
+      : os.otaStatusMsg
+        ? `OTA: ${os.otaStatusMsg}`
+        : pickLang(L, 'OTA Update Check', 'OTA Guncelleme'),
   ];
 
   // Virtual windowed scroll: show 5 items tightly and naturally stacked

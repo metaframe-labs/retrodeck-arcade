@@ -4,6 +4,7 @@ import { isCartridgeProLocked } from '../../arcade/cartridges';
 import { PALETTE_ORDER, isPaletteProLocked } from '../../theme/palettes';
 import { RetroAudioEngine, KEYPAD_SOUND_STYLES } from '../../audio/RetroAudioEngine';
 import { somaRadioService, SOMA_CHANNELS } from '../../services/somaRadioService';
+import { checkAndApplyOtaUpdate } from '../../services/otaUpdateService';
 import {
   CALC_KEYS,
   COMPOSER_KEYS,
@@ -2213,7 +2214,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       return null;
     }
 
-    const totalSetupItems = 12;
+    const totalSetupItems = 13;
     if (dir === 'up') os.setupIdx = (os.setupIdx + totalSetupItems - 1) % totalSetupItems;
     if (dir === 'down') os.setupIdx = (os.setupIdx + 1) % totalSetupItems;
     if (dir === 'left' || dir === 'right') {
@@ -2295,6 +2296,16 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       } else if (os.setupIdx === 11) {
         openFormatSimulator(os, 0, false);
         return 'explode';
+      } else if (os.setupIdx === 12) {
+        if (!os.otaChecking) {
+          os.otaChecking = true;
+          os.otaStatusMsg = os.lang === 'tr' ? 'KONTROL EDILIYOR...' : 'CHECKING...';
+          void checkAndApplyOtaUpdate(os.lang).then((res) => {
+            os.otaChecking = false;
+            os.otaStatusMsg = res.message;
+          });
+        }
+        return 'score';
       }
       return 'powerup';
     }
