@@ -1272,8 +1272,8 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
-    paddingHorizontal: 12,
-    paddingTop: 4,
+    paddingHorizontal: 6,
+    paddingTop: 2,
     paddingBottom: 0,
     justifyContent: 'space-between',
   },

@@ -87,6 +87,12 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
     <View
       style={[
         styles.bezel,
+        expanded && {
+          marginHorizontal: 0,
+          marginVertical: 2,
+          padding: 3,
+          borderRadius: 10,
+        },
         {
           backgroundColor: palette.bezelBg,
           borderColor: `${palette.bezelAccent}55`,
@@ -502,12 +508,12 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
 
 const styles = StyleSheet.create({
   bezel: {
-    marginHorizontal: 12,
-    marginVertical: 4,
-    borderRadius: 14,
+    marginHorizontal: 2,
+    marginVertical: 3,
+    borderRadius: 12,
     backgroundColor: '#090D14',
     borderWidth: 1.5,
-    padding: 6,
+    padding: 5,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.5,
