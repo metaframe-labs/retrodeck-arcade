@@ -379,9 +379,10 @@ export async function callBYOKAIChat(
     }
 
     case 'lmstudio': {
-      const base = getProviderEndpoint('lmstudio', config);
+      const base = getProviderEndpoint('lmstudio', config).replace(/\/+$/, '');
+      const url = base.endsWith('/v1') ? `${base}/chat/completions` : `${base}/v1/chat/completions`;
       return callOpenAICompatibleChat(
-        `${base}/v1/chat/completions`,
+        url,
         undefined,
         model,
         sanitized,

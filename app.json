@@ -12,14 +12,17 @@
       "bundleIdentifier": "com.metaframe.retrodeck",
       "icon": "./assets/icon.png",
       "infoPlist": {
-        "UIBackgroundModes": ["audio"]
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
       "package": "com.metaframe.retrodeck",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#05070A"
+        "monochromeImage": "./assets/monochrome-icon.png",
+        "backgroundColor": "#000000"
       }
     },
     "web": {
@@ -42,7 +45,10 @@
           "icon": "./assets/icon.png",
           "color": "#8BAC0F"
         }
-      ]
+      ],
+      "expo-font",
+      "expo-asset",
+      "./plugins/withCleartextTraffic"
     ]
   }
 }
