@@ -2405,5 +2405,19 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
     return null;
   }
 
+  if (os.app === 'device') {
+    if (dir === 'up') {
+      os.deviceScrollY = Math.max(0, os.deviceScrollY - 56);
+      os.deviceScrollRef?.scrollTo({ y: os.deviceScrollY, animated: true });
+      return 'hit';
+    }
+    if (dir === 'down') {
+      os.deviceScrollY = os.deviceScrollY + 56;
+      os.deviceScrollRef?.scrollTo({ y: os.deviceScrollY, animated: true });
+      return 'hit';
+    }
+    return null;
+  }
+
   return null;
 }

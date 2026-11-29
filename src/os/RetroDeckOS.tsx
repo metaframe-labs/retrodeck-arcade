@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable, Platform, Image } from 'react-native';
+import { View, Text, Pressable, Platform, Image, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Battery from 'expo-battery';
 import { Ionicons } from '@expo/vector-icons';
@@ -453,6 +453,8 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ setupSubPage: 'main' | 'menu_style' | 'startup_sound' = 'main';
   /** @internal */ otaChecking = false;
   /** @internal */ otaStatusMsg = '';
+  /** @internal */ deviceScrollRef: ScrollView | null = null;
+  /** @internal */ deviceScrollY = 0;
   /** @internal */ menuStylePickerIdx = 0;
   /** @internal */ startupSoundId: StartupSoundId = 'auto';
   /** @internal */ startupSoundPickerIdx = 0;

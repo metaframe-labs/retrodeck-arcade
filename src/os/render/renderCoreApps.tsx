@@ -4847,10 +4847,17 @@ export function renderDeviceInfo(os: RetroDeckOS, fg: string, bg: string) {
 
   return (
     <ScrollView
+      ref={(r) => {
+        os.deviceScrollRef = r;
+      }}
       style={{ flex: 1, backgroundColor: bg }}
       contentContainerStyle={{ flexGrow: 1, padding: 6, gap: 5 }}
       showsVerticalScrollIndicator={false}
       nestedScrollEnabled
+      scrollEventThrottle={16}
+      onScroll={(e) => {
+        os.deviceScrollY = e.nativeEvent.contentOffset.y;
+      }}
     >
       <View
         style={{
@@ -4976,7 +4983,7 @@ export function renderDeviceInfo(os: RetroDeckOS, fg: string, bg: string) {
           {tr ? 'SİSTEM BİLGİLERİ · SALT OKUNUR' : 'SYSTEM PROFILE · READ ONLY'}
         </Text>
         <Text style={{ color: fg, fontFamily: monoFont, fontSize: 6.5, fontWeight: '900' }}>
-          [B] {tr ? 'GERİ' : 'BACK'}
+          [▲/▼] {tr ? 'KAYDIR' : 'SCROLL'} · [B] {tr ? 'GERİ' : 'BACK'}
         </Text>
       </View>
     </ScrollView>
