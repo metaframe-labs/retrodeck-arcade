@@ -15,6 +15,7 @@ interface ArcadeScreenProps {
   isBeeping: boolean;
   cartridgeTitle: string;
   isOsMode?: boolean;
+  expanded?: boolean;
   cartCount?: number;
   onRestartGame?: () => void;
   onReturnToOS?: () => void;
@@ -33,6 +34,7 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
   isBeeping,
   cartridgeTitle,
   isOsMode = false,
+  expanded = false,
   cartCount = 100,
   onRestartGame,
   onReturnToOS,
@@ -52,11 +54,14 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
     }
   };
 
+  const aspectRatio = expanded ? (j2meJarPath ? 1.0 : 0.88) : 0.75;
+  const screenHeight = Math.round(size.w * aspectRatio);
+
   const scanlineCount = 48;
   const scanlineRows = useMemo(() => {
     if (!scanlines) return null;
     const lines: React.ReactNode[] = [];
-    const step = size.h / scanlineCount;
+    const step = screenHeight / scanlineCount;
     for (let i = 0; i < scanlineCount; i++) {
       lines.push(
         <View
@@ -73,7 +78,7 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
       );
     }
     return lines;
-  }, [scanlines, size.h, palette.scanlineColor]);
+  }, [scanlines, screenHeight, palette.scanlineColor]);
 
   const isLightBezel = isLightBackground(palette.bezelBg);
   const bezelTextColor = isLightBezel ? '#0F172A' : '#CBD5E1';
@@ -88,7 +93,8 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
         },
       ]}
     >
-      {/* Top Bezel Status Strip */}
+      {/* Top Bezel Status Strip (hidden in expanded J2ME mode for maximum screen space) */}
+      {!(expanded && Boolean(j2meJarPath)) && (
       <View style={styles.bezelHeader}>
         <View style={styles.ledRow}>
           <View
@@ -184,14 +190,15 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
           ) : null}
         </View>
       </View>
+      )}
 
-      {/* 4:3 Arcade Viewport */}
+      {/* Retro Arcade / J2ME Viewport */}
       <View
         onLayout={handleLayout}
         style={[
           styles.screen,
           {
-            height: size.h,
+            height: screenHeight,
             backgroundColor: palette.screenBg,
             borderColor: `${palette.bezelAccent}33`,
           },

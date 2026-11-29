@@ -781,73 +781,75 @@ function RetroDeckConsole() {
     >
       <StatusBar style={isLightChassis ? "dark" : "light"} />
       <View style={styles.mainContainer}>
-        {/* Top Hardware Console Header */}
-        <View style={styles.topBar}>
-          <View style={styles.brandCluster}>
-            <Text style={[styles.brandTag, { color: palette.bezelAccent }]}>
-              METAFRAME // {palette.name}
-            </Text>
-            <Text style={[styles.brandTitle, { color: chassisTextColor }]}>RETRODECK OS</Text>
-          </View>
+        {/* Top Hardware Console Header (hidden during active gameplay for distraction-free focus) */}
+        {!j2meJarPath && osMode && (
+          <View style={styles.topBar}>
+            <View style={styles.brandCluster}>
+              <Text style={[styles.brandTag, { color: palette.bezelAccent }]}>
+                METAFRAME // {palette.name}
+              </Text>
+              <Text style={[styles.brandTitle, { color: chassisTextColor }]}>RETRODECK OS</Text>
+            </View>
 
-          <View style={styles.topActions}>
-            <Pressable
-              onPress={() => {
-                setThemeModalVisible(true);
-                handleSoundEvent('hit');
-              }}
-              onLongPress={() => {
-                handleCyclePalette();
-                handleSoundEvent('score');
-              }}
-              style={[
-                styles.paletteBtn,
-                {
-                  backgroundColor: palette.surfaceBg,
-                  borderColor: `${palette.bezelAccent}66`,
-                },
-              ]}
-            >
-              <Ionicons name="color-palette-outline" size={15} color={palette.bezelAccent} />
-              <View
+            <View style={styles.topActions}>
+              <Pressable
+                onPress={() => {
+                  setThemeModalVisible(true);
+                  handleSoundEvent('hit');
+                }}
+                onLongPress={() => {
+                  handleCyclePalette();
+                  handleSoundEvent('score');
+                }}
                 style={[
-                  styles.paletteDot,
+                  styles.paletteBtn,
                   {
-                    backgroundColor: palette.screenBg,
-                    borderColor: palette.bezelAccent,
+                    backgroundColor: palette.surfaceBg,
+                    borderColor: `${palette.bezelAccent}66`,
                   },
                 ]}
               >
-                <View style={[styles.paletteDotCore, { backgroundColor: palette.pixelOn }]} />
-              </View>
-            </Pressable>
+                <Ionicons name="color-palette-outline" size={15} color={palette.bezelAccent} />
+                <View
+                  style={[
+                    styles.paletteDot,
+                    {
+                      backgroundColor: palette.screenBg,
+                      borderColor: palette.bezelAccent,
+                    },
+                  ]}
+                >
+                  <View style={[styles.paletteDotCore, { backgroundColor: palette.pixelOn }]} />
+                </View>
+              </Pressable>
 
-            <Pressable
-              onPress={handleOpenDevCart}
-              style={[
-                styles.paletteBtn,
-                {
-                  backgroundColor: palette.surfaceBg,
-                  borderColor: `${palette.bezelAccent}66`,
-                },
-              ]}
-            >
-              <Ionicons name="game-controller-outline" size={15} color={palette.bezelAccent} />
-            </Pressable>
+              <Pressable
+                onPress={handleOpenDevCart}
+                style={[
+                  styles.paletteBtn,
+                  {
+                    backgroundColor: palette.surfaceBg,
+                    borderColor: `${palette.bezelAccent}66`,
+                  },
+                ]}
+              >
+                <Ionicons name="game-controller-outline" size={15} color={palette.bezelAccent} />
+              </Pressable>
 
-            <Pressable
-              onPress={() => setBayVisible(true)}
-              style={[styles.cartBtn, { backgroundColor: palette.bezelAccent }]}
-            >
-              <Ionicons name="albums" size={14} color={getAccentInk(palette.bezelAccent)} />
-              <Text style={[styles.cartBtnText, { color: getAccentInk(palette.bezelAccent) }]}>
-                {tUi('carts')}
-              </Text>
-            </Pressable>
+              <Pressable
+                onPress={() => setBayVisible(true)}
+                style={[styles.cartBtn, { backgroundColor: palette.bezelAccent }]}
+              >
+                <Ionicons name="albums" size={14} color={getAccentInk(palette.bezelAccent)} />
+                <Text style={[styles.cartBtnText, { color: getAccentInk(palette.bezelAccent) }]}>
+                  {tUi('carts')}
+                </Text>
+              </Pressable>
+            </View>
           </View>
-        </View>
+        )}
 
-        {/* 4:3 Retro Arcade / OS Viewport */}
+        {/* Retro Arcade / OS Viewport (expands automatically when playing a game) */}
         <ArcadeScreen
           game={osMode ? osRef.current : gameRef.current}
           stats={stats}
@@ -857,6 +859,7 @@ function RetroDeckConsole() {
           isBeeping={isBeeping}
           cartridgeTitle={j2meJarPath ? 'J2ME GAME' : osMode ? osRef.current.getCurrentTitle() : activeCart.title}
           isOsMode={osMode}
+          expanded={Boolean(j2meJarPath) || !osMode}
           cartCount={ARCADE_CARTRIDGES.length}
           onRestartGame={handleReset}
           onReturnToOS={handleGoHomeOS}
@@ -876,16 +879,14 @@ function RetroDeckConsole() {
           }}
         />
 
-        {/* Controls Hint Strip */}
-        <View style={styles.hintBar}>
-          <Text style={[styles.hintText, { color: chassisMutedColor }]} numberOfLines={1}>
-            {j2meJarPath
-              ? 'D-PAD: MOVE • A: ACTION • B: BACK • NUM: KEYPAD'
-              : osMode
-              ? osRef.current.getControlsHint()
-              : activeCart.controlsHint}
-          </Text>
-        </View>
+        {/* Controls Hint Strip (hidden during active gameplay for distraction-free focus) */}
+        {!j2meJarPath && osMode && (
+          <View style={styles.hintBar}>
+            <Text style={[styles.hintText, { color: chassisMutedColor }]} numberOfLines={1}>
+              {osRef.current.getControlsHint()}
+            </Text>
+          </View>
+        )}
 
         {/* Console Utility Toolbar */}
         <View style={styles.toolbar}>
