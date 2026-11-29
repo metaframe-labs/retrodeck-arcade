@@ -54,7 +54,7 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
     }
   };
 
-  const aspectRatio = expanded ? (j2meJarPath ? 1.0 : 0.88) : 0.75;
+  const aspectRatio = expanded ? (j2meJarPath ? 1.1 : 0.94) : 0.75;
   const screenHeight = Math.round(size.w * aspectRatio);
 
   const scanlineCount = 48;

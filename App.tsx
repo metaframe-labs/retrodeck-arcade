@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, DeviceEventEmitter, Modal, NativeModules, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AppState, BackHandler, DeviceEventEmitter, Modal, NativeModules, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
@@ -656,6 +656,18 @@ function RetroDeckConsole() {
     handleSoundEvent('hit');
   };
 
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (j2meJarPath || !osMode) {
+        handleGoHomeOS();
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [j2meJarPath, osMode]);
+
   const handleReset = () => {
     if (osMode) {
       osRef.current.reset();
@@ -888,7 +900,8 @@ function RetroDeckConsole() {
           </View>
         )}
 
-        {/* Console Utility Toolbar */}
+        {/* Console Utility Toolbar (hidden during active gameplay for distraction-free focus) */}
+        {!j2meJarPath && osMode && (
         <View style={styles.toolbar}>
           <Pressable
             onPress={handleGoHomeOS}
@@ -1031,6 +1044,7 @@ function RetroDeckConsole() {
             <Text style={[styles.toolText, { color: palette.bezelAccent }]}>{tUi('carts')}</Text>
           </Pressable>
         </View>
+        )}
 
         {/* Integrated Handheld Controller Chassis */}
         <View
