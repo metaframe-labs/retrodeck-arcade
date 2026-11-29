@@ -1044,45 +1044,7 @@ function RetroDeckConsole() {
             },
           ]}
         >
-          {/* Chassis Top Accent Strip with Speaker Grilles & Badge */}
-          <View style={styles.chassisHeader}>
-            <View style={styles.speakerGrille}>
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-            </View>
-            <Pressable
-              onPress={() => {
-                if (!osMode) setOsMode(true);
-                setDeckMode((m) => (m === 'pad' ? 'num' : m === 'num' ? 'kbd' : 'pad'));
-                handleSoundEvent('hit');
-              }}
-              style={styles.chassisBadgeContainer}
-            >
-              <View
-                style={[
-                  styles.statusLed,
-                  { backgroundColor: palette.ledColor || palette.bezelAccent },
-                ]}
-              />
-              <Text style={[styles.chassisBadgeText, { color: isLightDeck ? '#334155' : `${palette.bezelAccent}CC` }]}>
-                {deckMode === 'kbd'
-                  ? tUi('deckKbd')
-                  : deckMode === 'num'
-                  ? tUi('deckNum')
-                  : tUi('deckPad')}
-              </Text>
-            </Pressable>
-            <View style={styles.speakerGrille}>
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-              <View style={[styles.speakerSlot, { backgroundColor: palette.surfaceBorder }]} />
-            </View>
-          </View>
-
-          {/* Keypad, Numeric 3310 Pad, or QWERTY Keyboard Controls Area */}
+          {/* Keypad, Numeric Pad, or QWERTY Keyboard Controls Area */}
           <View style={styles.keypadContainer}>
             {deckMode === 'kbd' ? (
               <RetroKeyboardDeck
