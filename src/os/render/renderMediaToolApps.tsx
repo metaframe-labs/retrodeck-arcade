@@ -938,9 +938,12 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
         return (
           <View
             key={note.id}
-            style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent' }]}
+            style={[
+              styles.listRow,
+              { backgroundColor: sel ? fg : 'transparent', paddingVertical: 1, marginBottom: 1 },
+            ]}
           >
-            <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
+            <Text style={[styles.listTxt, { color: sel ? bg : fg, lineHeight: 12 }]} numberOfLines={1}>
               {sel ? '> ' : '  '}
               {note.text}
             </Text>
