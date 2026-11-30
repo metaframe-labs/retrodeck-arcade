@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Platform, Image } from 'react-native';
+import { View, Text, Platform, Image, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { RetroAudioEngine, KEYPAD_SOUND_STYLES } from '../../audio/RetroAudioEngine';
 import { getProviderMeta, getProviderModel } from '../../services/byokAiService';
@@ -12,14 +12,43 @@ import {
   PIC_BANNERS,
   POSTCARD_STAMPS,
   REAL_POSTCARDS,
-  WAP_VISIBLE_LINES,
 } from '../retroOsData';
 import { tOs } from '../../i18n/retroI18n';
 import type { RetroDeckOS } from '../RetroDeckOS';
 
+const WAP_LINE_HEIGHT = 12;
+
+const WapPageContent: React.FC<{ os: RetroDeckOS; color: string }> = ({ os, color }) => {
+  const lines = os.wapLines;
+  const scrollIndex = os.wapScroll;
+  const scrollRef = React.useRef<ScrollView>(null);
+
+  React.useEffect(() => {
+    scrollRef.current?.scrollTo({ y: scrollIndex * WAP_LINE_HEIGHT, animated: false });
+  }, [lines, scrollIndex]);
+
+  return (
+    <ScrollView
+      ref={scrollRef}
+      style={[styles.aiChatBox, { borderColor: color, marginBottom: 2, paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }]}
+      contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 6, paddingVertical: 4 }}
+      scrollEnabled={false}
+      onLayout={(event) => {
+        const contentHeight = event.nativeEvent.layout.height - 11;
+        os.wapVisibleLines = Math.max(1, Math.floor(contentHeight / WAP_LINE_HEIGHT));
+      }}
+    >
+      {lines.map((line, i) => (
+        <Text key={`${i}-${line}`} style={[styles.aiChatLine, { color, fontSize: 8.5, lineHeight: WAP_LINE_HEIGHT }]} numberOfLines={1}>
+          {line}
+        </Text>
+      ))}
+    </ScrollView>
+  );
+};
+
 export function renderWap(os: RetroDeckOS, fg: string, bg: string) {
   const cleanHost = os.wapUrl.replace(/^https?:\/\/(www\.)?/i, '').slice(0, 26);
-  const slice = os.wapLines.slice(os.wapScroll, os.wapScroll + WAP_VISIBLE_LINES);
 
   return (
     <View style={styles.listWrap}>
@@ -45,14 +74,8 @@ export function renderWap(os: RetroDeckOS, fg: string, bg: string) {
         </Text>
       </View>
 
-      {/* WML Monochrome Page Content */}
-      <View style={[styles.aiChatBox, { borderColor: fg, marginBottom: 2 }]}>
-        {slice.map((line, i) => (
-          <Text key={i} style={[styles.aiChatLine, { color: fg, fontSize: 8.5, lineHeight: 12 }]} numberOfLines={1}>
-            {line}
-          </Text>
-        ))}
-      </View>
+      {/* WML content fills the screen frame and scrolls through all page lines */}
+      <WapPageContent os={os} color={fg} />
 
       <Text style={[styles.miniHint, { color: fg, textAlign: 'center' }]} numberOfLines={1}>
         {tOs('wapHint', os.lang)}

@@ -196,6 +196,7 @@ import {
   PixelNoteItem,
   DEFAULT_NOTES,
   WAP_BOOKMARKS,
+  WAP_DEFAULT_VISIBLE_LINES,
   WAP_LINE_COLUMNS,
   parseHtmlToWapLines,
   PicArtKey,
@@ -422,6 +423,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ wapBookmarkIdx = 0;
   /** @internal */ wapLoading = false;
   /** @internal */ wapScroll = 0;
+  /** @internal */ wapVisibleLines = WAP_DEFAULT_VISIBLE_LINES;
   /** @internal */ wapFetchedOnce = false;
   /** @internal */ wapLines: string[] = [
     '=== METAFRAME LABS ===',

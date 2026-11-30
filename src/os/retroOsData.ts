@@ -563,7 +563,7 @@ export const WAP_BOOKMARKS = [
   'https://github.com/neurodivergent-dev',
 ];
 
-export const WAP_VISIBLE_LINES = 8;
+export const WAP_DEFAULT_VISIBLE_LINES = 8;
 export const WAP_LINE_COLUMNS = 30;
 
 export function parseHtmlToWapLines(html: string): string[] {
