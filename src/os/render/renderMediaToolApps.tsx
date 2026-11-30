@@ -883,55 +883,19 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
 export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
   const L = os.lang;
   const total = os.notes.length;
-  const selected = total > 0 ? os.notes[os.noteIdx] : null;
   const visibleCount = 8;
   const start = Math.max(0, Math.min(os.noteIdx - Math.floor((visibleCount - 1) / 2), Math.max(0, total - visibleCount)));
   const visible = os.notes.slice(start, start + visibleCount);
 
   return (
     <View style={styles.listWrap}>
-      <View style={[styles.compHeader, { marginBottom: 3 }]}>
+      <View style={[styles.compHeader, { marginBottom: 4 }]}>
         <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]}>
           {tOs('notesTitle', { total }, L)}
         </Text>
         <Text style={[styles.listMeta, { color: fg }]}>
           {os.noteDeleteConfirm ? tOs('notesConfirmDel', L) : tOs('notesNewBtn', L)}
         </Text>
-      </View>
-
-      {/* Preview Box of Selected Note */}
-      <View
-        style={[
-          styles.swBox,
-          {
-            borderColor: fg,
-            width: '100%',
-            alignItems: 'flex-start',
-            paddingHorizontal: 8,
-            paddingVertical: 3,
-            marginBottom: 2,
-            minHeight: 34,
-            justifyContent: 'center',
-          },
-        ]}
-      >
-        {selected ? (
-          <>
-            <Text style={[styles.miniHint, { color: fg, opacity: 0.75, marginTop: 0 }]}>
-              {tOs('notesItemTag', { ts: selected.ts, num: os.noteIdx + 1 }, L)}
-            </Text>
-            <Text
-              style={[styles.listTxt, { color: fg, flex: 0, fontSize: 9, lineHeight: 11, marginTop: 1 }]}
-              numberOfLines={1}
-            >
-              {selected.text}
-            </Text>
-          </>
-        ) : (
-          <Text style={[styles.emptyTxt, { color: fg, marginTop: 0 }]}>
-            {tOs('notesEmpty', L)}
-          </Text>
-        )}
       </View>
 
       {/* Scrollable Note Index */}
@@ -941,16 +905,9 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
         return (
           <View
             key={note.id}
-            style={[
-              styles.listRow,
-              {
-                backgroundColor: sel ? fg : 'transparent',
-                paddingVertical: 1,
-                marginBottom: 1,
-              },
-            ]}
+            style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent' }]}
           >
-            <Text style={[styles.listTxt, { color: sel ? bg : fg, lineHeight: 12 }]} numberOfLines={1}>
+            <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
               {sel ? '> ' : '  '}
               {note.text}
             </Text>
