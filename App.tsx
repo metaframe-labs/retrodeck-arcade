@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, BackHandler, DeviceEventEmitter, Modal, NativeModules, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -552,6 +552,14 @@ function RetroDeckConsole() {
       getHighScores: () => highScoresRef.current,
       onLaunchGame: (cart) => handleSelectCartridge(cart),
       onLaunchJ2me: async (savedAppPath?: string) => {
+        if (!isProRef.current) {
+          osRef.current.openProScreen('J2ME LOADER REQUIRES PRO!');
+          setBayVisible(false);
+          setOsMode(true);
+          setIsPaused(false);
+          setDeckMode('pad');
+          return;
+        }
         try {
           const { NativeModules, Alert } = require('react-native');
           if (!NativeModules.J2meModule) {
@@ -1142,6 +1150,7 @@ function RetroDeckConsole() {
               <RetroKeypad
                 labels={j2meJarPath ? osGamepadLabels : osMode ? osGamepadLabels : activeCart.gamepadLabels}
                 accentColor={palette.keypadAccent || palette.bezelAccent}
+                paletteId={palette.id}
                 buttonBg={palette.buttonBg}
                 buttonBorder={palette.buttonBorder}
                 centerBg={palette.bezelBg}
@@ -1182,6 +1191,11 @@ function RetroDeckConsole() {
             onSelectJarGame={(appPath) => {
               setBayVisible(false);
               osRef.current.cb.onLaunchJ2me?.(appPath);
+            }}
+            onDeleteJarGame={async (appPath) => {
+              const ok = (await osRef.current.cb.deleteInstalledJ2meGame?.(appPath)) ?? false;
+              if (ok) osRef.current.j2meGames = osRef.current.j2meGames.filter((g) => g.appPath !== appPath);
+              return ok;
             }}
             onOpenDevCart={handleOpenDevCart}
             onBack={() => setBayVisible(false)}

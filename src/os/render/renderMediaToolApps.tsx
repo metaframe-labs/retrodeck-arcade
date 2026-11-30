@@ -426,8 +426,8 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
   const isPro = os.cb.getIsPro?.() ?? false;
 
   if (os.synthMode === 'list') {
-    const visibleCount = 6;
-    const start = Math.max(0, Math.min(os.songs.length - visibleCount, os.synthListIdx - 2));
+    const visibleCount = 8;
+    const start = Math.max(0, Math.min(os.songs.length - visibleCount, os.synthListIdx - 3));
     const slice = os.songs.slice(start, start + visibleCount);
     const selCustom = os.isCustomTune(os.synthListIdx);
 

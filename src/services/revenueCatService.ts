@@ -12,7 +12,7 @@ export const REVENUECAT_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_API_KEY || 
 export const ENTITLEMENT_ID = 'retrodeck_os_pro';
 const DEBUG_REVOKED_STORAGE_KEY = '@retrodeck8_debug_pro_revoked_v1';
 /** Set to `false` before App Store / Play Store release to enforce real IAP gating */
-export const UNLOCK_ALL_PRO_FOR_BUILD = true;
+export const UNLOCK_ALL_PRO_FOR_BUILD = false;
 
 export interface SubscriptionStatus {
   isPro: boolean;
@@ -96,7 +96,8 @@ class RevenueCatService {
       const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
       const isTestKey = REVENUECAT_API_KEY.startsWith('test_');
       if (
-        (Platform.OS !== 'ios' && Platform.OS !== 'android') ||
+        Platform.OS !== 'android' ||
+        !REVENUECAT_API_KEY ||
         (isTestKey && !isDev) ||
         UNLOCK_ALL_PRO_FOR_BUILD
       ) {

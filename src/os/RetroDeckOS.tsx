@@ -173,6 +173,9 @@ import {
   STARTUP_SOUND_OPTIONS,
   StartupSoundId,
   DESKTOP_MENU_STYLES,
+  isMenuStyleProLocked,
+  isStartupSoundProLocked,
+  isWallpaperProLocked,
   DesktopMenuStyle,
   hexWithAlpha,
   DEFAULT_CONTACTS_BY_LANG,
@@ -527,7 +530,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ contactIdx = 0;
   /** @internal */ contactDraft = '';
   /** @internal */ contactDeleteConfirm = false;
-  /** @internal */ liveAiSmsEnabled = true;
+  /** @internal */ liveAiSmsEnabled = false;
   /** @internal */ hasUserInteracted = false;
   /** @internal */ liveSmsTimer = rollAutonomousSmsIntervalSec();
   /** @internal */ liveSmsFetching = false;
@@ -860,23 +863,30 @@ export class RetroDeckOS implements ArcadeGameInstance {
   }
 
   /** @internal */ setStartupSound(next: StartupSoundId) {
+    if (isStartupSoundProLocked(next, this.cb.getIsPro?.() ?? false)) return;
     this.startupSoundId = next;
     const idx = STARTUP_SOUND_OPTIONS.findIndex((s) => s.id === next);
     this.startupSoundPickerIdx = idx >= 0 ? idx : 0;
     AsyncStorage.setItem(STARTUP_SOUND_STORAGE_KEY, next).catch(() => {});
   }
 
-  /** @internal */ setMenuStyle(next: DesktopMenuStyle) {
+  /** @internal */ setMenuStyle(next: DesktopMenuStyle): boolean {
+    if (isMenuStyleProLocked(next, this.cb.getIsPro?.() ?? false)) return false;
     if (DESKTOP_MENU_STYLES.includes(next)) {
       this.menuStyle = next;
       AsyncStorage.setItem(MENU_STYLE_STORAGE_KEY, next).catch(() => {});
+      return true;
     }
+    return false;
   }
 
   /** @internal */ cycleMenuStyle(delta = 1) {
-    const idx = DESKTOP_MENU_STYLES.indexOf(this.menuStyle);
-    const nextIdx = (idx + delta + DESKTOP_MENU_STYLES.length) % DESKTOP_MENU_STYLES.length;
-    this.setMenuStyle(DESKTOP_MENU_STYLES[nextIdx]);
+    const n = DESKTOP_MENU_STYLES.length;
+    let idx = DESKTOP_MENU_STYLES.indexOf(this.menuStyle);
+    for (let step = 0; step < n; step++) {
+      idx = (idx + delta + n) % n;
+      if (this.setMenuStyle(DESKTOP_MENU_STYLES[idx])) return;
+    }
   }
 
   /** @internal */ getActiveWallpaper(): { id: string; title: string; image: any; isCustom?: boolean } | null {
@@ -896,7 +906,11 @@ export class RetroDeckOS implements ArcadeGameInstance {
     return WALLPAPER_DIM_OPACITIES[this.wallpaperDimIdx] ?? 0.44;
   }
 
-  /** @internal */ setWallpaperById(nextId: string) {
+  /** @internal */ setWallpaperById(nextId: string): boolean {
+    if (isWallpaperProLocked(nextId, this.cb.getIsPro?.() ?? false)) {
+      this.openProScreen(nextId === 'custom' ? 'CUSTOM WALLPAPERS REQUIRE PRO!' : 'PRO REQUIRED FOR THIS WALLPAPER!');
+      return false;
+    }
     const valid = nextId === 'none' || nextId === 'custom' || REAL_POSTCARDS.some((p) => p.id === nextId);
     this.wallpaperId = valid ? nextId : 'none';
     if (this.wallpaperId === 'custom') {
@@ -906,6 +920,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
       this.wallpaperIdx = idx >= 0 ? idx + 1 : 0;
     }
     AsyncStorage.setItem(WALLPAPER_STORAGE_KEY, this.wallpaperId).catch(() => {});
+    return true;
   }
 
   /** @internal */ setCustomWallpaperUri(uri: string) {
@@ -932,6 +947,11 @@ export class RetroDeckOS implements ArcadeGameInstance {
   }
 
   /** @internal */ async pickAndCropCustomWallpaper() {
+    if (!(this.cb.getIsPro?.() ?? false)) {
+      this.openProScreen('CUSTOM WALLPAPERS REQUIRE PRO!');
+      this.cb.onPlaySound?.('die');
+      return;
+    }
     try {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
       const ImagePicker = require('expo-image-picker');
@@ -971,14 +991,21 @@ export class RetroDeckOS implements ArcadeGameInstance {
         : this.wallpaperId === 'custom'
         ? REAL_POSTCARDS.length + 1
         : Math.max(0, REAL_POSTCARDS.findIndex((p) => p.id === this.wallpaperId) + 1);
-    const nextIdx = (curIdx + delta + total) % total;
-    const nextId =
-      nextIdx === 0
-        ? 'none'
-        : nextIdx === REAL_POSTCARDS.length + 1
-        ? 'custom'
-        : REAL_POSTCARDS[nextIdx - 1].id;
-    this.setWallpaperById(nextId);
+    const isPro = this.cb.getIsPro?.() ?? false;
+    let nextIdx = curIdx;
+    for (let step = 0; step < total; step++) {
+      nextIdx = (nextIdx + delta + total) % total;
+      const nextId =
+        nextIdx === 0
+          ? 'none'
+          : nextIdx === REAL_POSTCARDS.length + 1
+          ? 'custom'
+          : REAL_POSTCARDS[nextIdx - 1].id;
+      if (!isWallpaperProLocked(nextId, isPro)) {
+        this.setWallpaperById(nextId);
+        return;
+      }
+    }
   }
 
   /** @internal */ cycleWallpaperDim(delta = 1) {
@@ -1040,7 +1067,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
     AsyncStorage.setItem(LIVE_AI_SMS_STORAGE_KEY, this.liveAiSmsEnabled ? '1' : '0').catch(() => {});
   }
 
-  /** Starts the 30-90s autonomous SMS clock only AFTER the user's first interaction */
+  /** Starts the 4-8 min autonomous SMS clock only AFTER the user's first interaction */
   public markUserInteraction() {
     if (!this.hasUserInteracted) {
       this.hasUserInteracted = true;
@@ -1187,9 +1214,9 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ handleBackgroundCatchUp(prevActiveMs: number) {
     if (!this.liveAiSmsEnabled || !prevActiveMs) return;
     const elapsedSec = (Date.now() - prevActiveMs) / 1000;
-    if (elapsedSec < 60) return;
+    if (elapsedSec < 300) return;
     this.hasUserInteracted = true;
-    const catchUpCount = elapsedSec >= 240 ? 2 : 1;
+    const catchUpCount = elapsedSec >= 1200 ? 2 : 1;
     this.triggerLivePersonaSms();
     if (catchUpCount > 1) {
       setTimeout(() => {

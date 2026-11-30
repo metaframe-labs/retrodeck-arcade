@@ -355,9 +355,9 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
     );
   }
 
-  const PAGE_SIZE = 4;
+  const PAGE_SIZE = 6;
   const maxStart = Math.max(0, items.length - PAGE_SIZE);
-  const startIdx = Math.max(0, Math.min(safeIdx - 1, maxStart));
+  const startIdx = Math.max(0, Math.min(safeIdx - 2, maxStart));
   const visibleRows = items.slice(startIdx, startIdx + PAGE_SIZE);
 
   return (
@@ -440,7 +440,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
       </View>
 
       {/* Package List */}
-      <View style={{ flex: 1, justifyContent: items.length === 0 ? 'center' : 'flex-start', gap: 2.5 }}>
+      <View style={{ flex: 1, justifyContent: items.length === 0 ? 'center' : 'flex-start', gap: 2, overflow: 'hidden' }}>
         {items.length === 0 ? (
           <View
             style={{
@@ -501,7 +501,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   paddingHorizontal: 5,
-                  paddingVertical: 3,
+                  paddingVertical: 2,
                   borderWidth: 1,
                   borderColor: fg,
                   backgroundColor: sel ? fg : 'transparent',

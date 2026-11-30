@@ -169,11 +169,11 @@ class SimNotificationService {
 
     const workingSim = cloneSimState(params.simState);
     const now = Date.now();
-    // Staggered realistic autonomous delays: 45-90s, ~3.5-5.5m, ~10-15m
+    // Staggered, infrequent autonomous delays: ~5-8m, ~15-22m, ~35-50m
     const delaysSec = [
-      45 + Math.floor(Math.random() * 45),
-      210 + Math.floor(Math.random() * 120),
-      600 + Math.floor(Math.random() * 300),
+      300 + Math.floor(Math.random() * 180),
+      900 + Math.floor(Math.random() * 420),
+      2100 + Math.floor(Math.random() * 900),
     ];
 
     const usedTexts = [...params.recentInboxTexts];

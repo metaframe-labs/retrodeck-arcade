@@ -39,9 +39,9 @@ export interface AutonomousSimState {
   };
 }
 
-/** Random autonomous SMS interval strictly between 30 and 90 seconds */
+/** Random autonomous SMS interval strictly between 4 and 8 minutes */
 export function rollAutonomousSmsIntervalSec(): number {
-  return 30 + Math.random() * 60;
+  return 240 + Math.random() * 240;
 }
 
 export function getDefaultPersonaMood(personaId: string): SimMood {

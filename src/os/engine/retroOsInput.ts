@@ -9,6 +9,10 @@ import {
   CALC_KEYS,
   COMPOSER_KEYS,
   DESKTOP_MENU_STYLES,
+  isMenuStyleProLocked,
+  isStartupSoundProLocked,
+  MENU_STYLE_CATEGORIES,
+  menuStyleCategoryIdx,
   DIAL_KEYS,
   LIVE_SMS_PERSONAS,
   MENU_STYLE_STORAGE_KEY,
@@ -794,7 +798,8 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       const targetStyle = [os.postFormatWinStyle, os.cb.getPaletteId?.(), os.menuStyle]
         .filter(Boolean)
         .join(' ');
-      RetroAudioEngine.playStartupChime(os.startupSoundId || 'auto', targetStyle);
+      const bootSound = isStartupSoundProLocked(os.startupSoundId || 'auto', os.cb.getIsPro?.() ?? false) ? 'auto' : os.startupSoundId || 'auto';
+      RetroAudioEngine.playStartupChime(bootSound, targetStyle);
     }
 
     if (os.bootTimer >= 3.5 || pressA || pressB) {
@@ -2166,18 +2171,28 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
 
   if (os.app === 'setup') {
     if (os.setupSubPage === 'menu_style') {
-      const totalStyles = DESKTOP_MENU_STYLES.length;
-      if (dir === 'up') {
-        os.menuStylePickerIdx = (os.menuStylePickerIdx + totalStyles - 1) % totalStyles;
+      const curKey = DESKTOP_MENU_STYLES[os.menuStylePickerIdx] || DESKTOP_MENU_STYLES[0];
+      const catIdx = menuStyleCategoryIdx(curKey);
+      const catStyles = MENU_STYLE_CATEGORIES[catIdx].styles;
+      const posInCat = Math.max(0, catStyles.indexOf(curKey));
+      if (dir === 'up' || dir === 'down') {
+        const nextKey = catStyles[(posInCat + (dir === 'up' ? catStyles.length - 1 : 1)) % catStyles.length];
+        os.menuStylePickerIdx = DESKTOP_MENU_STYLES.indexOf(nextKey);
         return 'hit';
       }
-      if (dir === 'down') {
-        os.menuStylePickerIdx = (os.menuStylePickerIdx + 1) % totalStyles;
+      if (dir === 'left' || dir === 'right') {
+        const n = MENU_STYLE_CATEGORIES.length;
+        const nextCat = MENU_STYLE_CATEGORIES[(catIdx + (dir === 'left' ? n - 1 : 1)) % n];
+        os.menuStylePickerIdx = DESKTOP_MENU_STYLES.indexOf(nextCat.styles[0]);
         return 'hit';
       }
       if (pressA) {
         const chosenStyle = DESKTOP_MENU_STYLES[os.menuStylePickerIdx];
         if (chosenStyle) {
+          if (isMenuStyleProLocked(chosenStyle, os.cb.getIsPro?.() ?? false)) {
+            os.openProScreen('PRO REQUIRED FOR THIS DESKTOP STYLE!');
+            return 'die';
+          }
           os.menuStyle = chosenStyle;
           AsyncStorage.setItem(MENU_STYLE_STORAGE_KEY, chosenStyle).catch(() => {});
           os.smsBanner = `[DESKTOP] ${chosenStyle.toUpperCase()}`;
@@ -2201,6 +2216,10 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       if (pressA) {
         const chosen = STARTUP_SOUND_OPTIONS[os.startupSoundPickerIdx];
         if (chosen) {
+          if (isStartupSoundProLocked(chosen.id, os.cb.getIsPro?.() ?? false)) {
+            os.openProScreen('PRO REQUIRED FOR THIS STARTUP SOUND!');
+            return 'die';
+          }
           os.setStartupSound(chosen.id);
           const targetStyle = [os.postFormatWinStyle, os.cb.getPaletteId?.(), os.menuStyle]
             .filter(Boolean)

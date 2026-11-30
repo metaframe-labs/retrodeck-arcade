@@ -62,9 +62,42 @@ export const STARTUP_SOUND_OPTIONS: StartupSoundOption[] = [
   { id: 'silent', name: 'SILENT / MUTE', tagline: 'Instant silent boot without chimes' },
 ];
 
+/** Startup chimes free for everyone; the rest require Pro. */
+export const FREE_STARTUP_SOUNDS: StartupSoundId[] = ['auto', 'silent', 'windows_xp', 'nokia_connecting', 'gameboy_dmg'];
+export function isStartupSoundProLocked(id: StartupSoundId, isPro: boolean): boolean {
+  return !isPro && !FREE_STARTUP_SOUNDS.includes(id);
+}
+
 export type DesktopMenuStyle = 'grid' | 'nokia' | 'list' | 'cards' | 'nexus_os' | 'windows' | 'windows_7' | 'windows_8' | 'macos' | 'psp_xmb' | 'xbox_blades' | 'cyberpunk' | 'wii_channels' | 'pipboy' | 'ipod_classic';
 export const DESKTOP_MENU_STYLES: DesktopMenuStyle[] = ['grid', 'nokia', 'list', 'cards', 'nexus_os', 'windows', 'windows_7', 'windows_8', 'macos', 'psp_xmb', 'xbox_blades', 'cyberpunk', 'wii_channels', 'pipboy', 'ipod_classic'];
 
+/** Desktop styles available without Pro. All others require Pro. */
+/** Desktop style gallery tabs: left/right switches category, up/down browses within it. */
+export const MENU_STYLE_CATEGORIES: { id: string; en: string; tr: string; styles: DesktopMenuStyle[] }[] = [
+  { id: 'basic', en: 'BASIC', tr: 'TEMEL', styles: ['grid', 'nokia', 'list', 'cards'] },
+  { id: 'windows', en: 'WINDOWS', tr: 'WINDOWS', styles: ['windows', 'windows_7', 'windows_8'] },
+  { id: 'console', en: 'CONSOLE', tr: 'KONSOL', styles: ['psp_xmb', 'xbox_blades', 'wii_channels'] },
+  { id: 'os', en: 'OS', tr: 'SISTEM', styles: ['macos', 'cyberpunk', 'nexus_os', 'ipod_classic', 'pipboy'] },
+];
+export function menuStyleCategoryIdx(style: DesktopMenuStyle): number {
+  const i = MENU_STYLE_CATEGORIES.findIndex((c) => c.styles.includes(style));
+  return i >= 0 ? i : 0;
+}
+
+export const FREE_MENU_STYLES: DesktopMenuStyle[] = ['grid', 'nokia', 'list', 'cards'];
+export function isMenuStyleProLocked(style: DesktopMenuStyle, isPro: boolean): boolean {
+  return !isPro && !FREE_MENU_STYLES.includes(style);
+}
+
+
+/** Number of pixel wallpaper scenes free for everyone; the rest and custom uploads require Pro. */
+export const FREE_WALLPAPER_COUNT = 5;
+export function isWallpaperProLocked(id: string, isPro: boolean): boolean {
+  if (isPro || id === 'none') return false;
+  if (id === 'custom') return true;
+  const idx = REAL_POSTCARDS.findIndex((p) => p.id === id);
+  return idx >= FREE_WALLPAPER_COUNT;
+}
 export const WALLPAPER_DIM_OPACITIES = [0.18, 0.36, 0.56] as const;
 
 export function hexWithAlpha(hexColor: string, alpha: number): string {
@@ -379,18 +412,6 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     titleTr: 'FORMAT C: SIMULATOR',
     descEn: 'Nostalgic Win98/XP CD & BIOS format simulator.',
     descTr: 'Nostaljik Win98/XP CD ve BIOS format simulasyonu.',
-  },
-  {
-    id: 'device',
-    icon: 'hardware-chip-outline',
-    sizeKb: 64,
-    version: 'v1.0',
-    categoryEn: 'SYS',
-    categoryTr: 'SIS',
-    titleEn: 'ABOUT THIS DEVICE',
-    titleTr: 'CIHAZ HAKKINDA',
-    descEn: 'Hardware specs, screen density & J2ME runtime info.',
-    descTr: 'Donanim ozellikleri, ekran ve J2ME calisma bilgisi.',
   },
 ];
 

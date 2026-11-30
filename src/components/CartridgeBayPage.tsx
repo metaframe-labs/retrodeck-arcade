@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+﻿import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Alert,
   FlatList,
   Image,
   ListRenderItem,
@@ -30,6 +31,7 @@ interface CartridgeBayPageProps {
   isPro?: boolean;
   onSelectCartridge: (cartridge: ArcadeCartridgeDef) => void;
   onSelectJarGame?: (appPath: string) => void;
+  onDeleteJarGame?: (appPath: string) => Promise<boolean>;
   onOpenDevCart?: () => void;
   onBack: () => void;
 }
@@ -151,7 +153,7 @@ const CartridgeCard = React.memo<CartridgeCardProps>(
 
 export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
   cartridges,
-  jarGames = [],
+  jarGames: jarGamesProp = [],
   activeCartridgeId,
   accentColor,
   palette,
@@ -159,6 +161,7 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
   isPro = false,
   onSelectCartridge,
   onSelectJarGame,
+  onDeleteJarGame,
   onOpenDevCart,
   onBack,
 }) => {
@@ -166,6 +169,22 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
   const { lang, tUi: translateUi } = useTranslation();
   const [filter, setFilter] = useState<FilterCategory>('ALL');
   const [favIds, setFavIds] = useState<string[]>([]);
+  const [removedJars, setRemovedJars] = useState<string[]>([]);
+  const jarGames = useMemo(() => jarGamesProp.filter((j) => !removedJars.includes(j.appPath)), [jarGamesProp, removedJars]);
+  const confirmDeleteJar = useCallback((jar: SavedJ2meGame) => {
+    if (!onDeleteJarGame) return;
+    Alert.alert('Delete game', `Delete ${jar.name}? Its saved data will be removed.`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          const ok = await onDeleteJarGame(jar.appPath);
+          if (ok) setRemovedJars((prev) => [...prev, jar.appPath]);
+        },
+      },
+    ]);
+  }, [onDeleteJarGame]);
   const cardInk = useMemo(
     () => (isLightBackground(palette.deckBg) ? '#1F2937' : '#F8FAFC'),
     [palette.deckBg]
@@ -303,11 +322,11 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
                 )}
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Text style={[styles.cartTitle, { color: cardInk }]} numberOfLines={1}>
+                    <Text style={[styles.cartTitle, { color: cardInk, flexShrink: 1 }]} numberOfLines={1} ellipsizeMode="tail">
                       {jar.name}
                     </Text>
                     {jar.hasSave && (
-                      <View style={[styles.genreTag, { backgroundColor: `${accentColor}22`, borderColor: accentColor }]}>
+                      <View style={[styles.genreTag, { backgroundColor: `${accentColor}22`, borderColor: accentColor, flexShrink: 0 }]}>
                         <Text style={[styles.genreTagText, { color: accentText }]}>SAVE</Text>
                       </View>
                     )}
@@ -316,6 +335,11 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
                     {(jar.vendor || 'J2ME')} • v{jar.version}
                   </Text>
                 </View>
+                {onDeleteJarGame && (
+                  <Pressable hitSlop={10} onPress={() => confirmDeleteJar(jar)} style={styles.favBtn}>
+                    <Ionicons name="trash-outline" size={20} color="#EF4444" />
+                  </Pressable>
+                )}
                 <Ionicons name="play-circle" size={24} color={accentText} />
               </Pressable>
             ))}
@@ -323,7 +347,7 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
         )}
       </View>
     );
-  }, [accentColor, accentText, cardInk, cardMutedInk, filter, isPro, jarGames, onOpenDevCart, onSelectJarGame, palette.deckBg, translateUi]);
+  }, [accentColor, accentText, cardInk, cardMutedInk, confirmDeleteJar, filter, isPro, jarGames, onDeleteJarGame, onOpenDevCart, onSelectJarGame, palette.deckBg, translateUi]);
 
   return (
     <View style={[styles.page, { paddingTop: Math.max(insets.top, 14) + 6, backgroundColor: palette.chassisBg }]}>

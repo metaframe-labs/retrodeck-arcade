@@ -7,7 +7,7 @@ import { PALETTE_ORDER, RETRO_PALETTES, isPaletteProLocked } from '../../theme/p
 import { RetroAudioEngine, KEYPAD_SOUND_STYLES } from '../../audio/RetroAudioEngine';
 import { somaRadioService } from '../../services/somaRadioService';
 import { styles } from '../retroOsStyles';
-import { DESKTOP_MENU_STYLES, DesktopMenuStyle, hexWithAlpha, NOKIA_OPERATORS, NOKIA_PROFILES, REAL_POSTCARDS, STARTUP_SOUND_OPTIONS } from '../retroOsData';
+import { isStartupSoundProLocked, STORE_CATALOG, isWallpaperProLocked, DESKTOP_MENU_STYLES, MENU_STYLE_CATEGORIES, menuStyleCategoryIdx, isMenuStyleProLocked, DesktopMenuStyle, hexWithAlpha, NOKIA_OPERATORS, NOKIA_PROFILES, REAL_POSTCARDS, STARTUP_SOUND_OPTIONS } from '../retroOsData';
 import { getDesktopLabel, pickLang, tOs } from '../../i18n/retroI18n';
 import {
   getWinExplorerPalette,
@@ -372,7 +372,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
 
       const getLiveBadge = (id: string): string | null => {
         if (id === 'arcade') return `${os.cb.getCartridges().length}`;
-        if (id === 'store') return `${os.installedStoreApps.length}/10`;
+        if (id === 'store') return `${os.installedStoreApps.length}/${STORE_CATALOG.length}`;
         if (id === 'sms' && os.unreadSmsCount > 0) return `${os.unreadSmsCount}`;
         if (id === 'clock') return os.formatClock();
         if (id === 'weather' && os.weatherData) return `${Math.round(os.weatherData.tempC)}°`;
@@ -1071,9 +1071,9 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
 
   // STYLE 3: Classic Retro Vertical List (6 rows per window)
   if (os.menuStyle === 'list') {
-    const visibleCount = 6;
+    const visibleCount = 8;
     const total = visibleIcons.length;
-    const start = Math.max(0, Math.min(total - visibleCount, safeDeskIdx - 2));
+    const start = Math.max(0, Math.min(total - visibleCount, safeDeskIdx - 3));
     const slice = visibleIcons.slice(start, start + visibleCount);
 
     return (
@@ -3381,7 +3381,7 @@ export function renderArcadeBrowser(os: RetroDeckOS, fg: string, bg: string) {
   }
 
   // STYLE 3: Classic 7-Row Retro List (with JAR icons + Cartridges)
-  const visibleCount = 7;
+  const visibleCount = 8;
   const start = Math.max(0, Math.min(totalEntries - visibleCount, safeGameIdx - 3));
   const slice = entries.slice(start, start + visibleCount);
 
@@ -3476,11 +3476,9 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     const curStyle = DESKTOP_MENU_STYLES[os.menuStylePickerIdx] || DESKTOP_MENU_STYLES[0];
     const isCurApplied = curStyle === os.menuStyle;
 
-    // Windowed list of 5 visible styles
-    const PAGE_SIZE = 5;
-    const maxStart = Math.max(0, totalStyles - PAGE_SIZE);
-    const startIdx = Math.max(0, Math.min(os.menuStylePickerIdx - 2, maxStart));
-    const visibleStyles = DESKTOP_MENU_STYLES.slice(startIdx, startIdx + PAGE_SIZE);
+    // Category tabs: each category holds at most 5 styles, so no scrolling needed
+    const catIdx = menuStyleCategoryIdx(curStyle);
+    const visibleStyles = MENU_STYLE_CATEGORIES[catIdx].styles;
 
     return (
       <View style={styles.listWrap}>
@@ -3494,10 +3492,31 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
           </Text>
         </View>
 
+        {/* Category tabs */}
+        <View style={{ flexDirection: 'row', marginBottom: 4, gap: 3 }}>
+          {MENU_STYLE_CATEGORIES.map((cat, ci) => {
+            const active = ci === catIdx;
+            return (
+              <Pressable
+                key={cat.id}
+                onPress={() => {
+                  os.menuStylePickerIdx = DESKTOP_MENU_STYLES.indexOf(cat.styles[0]);
+                  os.cb.onPlaySound?.('hit');
+                }}
+                style={{ flex: 1, borderWidth: 1, borderColor: fg, backgroundColor: active ? fg : 'transparent', paddingVertical: 2, alignItems: 'center' }}
+              >
+                <Text style={{ fontFamily: monoFont, fontSize: 6.5, fontWeight: '900', color: active ? bg : fg }}>
+                  {pickLang(L, cat.en, cat.tr)}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
         {/* Styles List */}
         <View style={{ flex: 1, justifyContent: 'flex-start' }}>
-          {visibleStyles.map((styleKey, i) => {
-            const actualIdx = startIdx + i;
+          {visibleStyles.map((styleKey) => {
+            const actualIdx = DESKTOP_MENU_STYLES.indexOf(styleKey);
             const isSelected = actualIdx === os.menuStylePickerIdx;
             const isApplied = styleKey === os.menuStyle;
             const label = menuStyleLabelMap[styleKey];
@@ -3529,6 +3548,11 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   {isSelected ? '▶ ' : '  '}
                   {label}
                 </Text>
+                {!isApplied && isMenuStyleProLocked(styleKey, isPro) && (
+                  <Text style={{ fontFamily: monoFont, fontSize: 6.5, fontWeight: '900', color: isSelected ? bg : fg, marginRight: 2 }}>
+                    [PRO]
+                  </Text>
+                )}
                 {isApplied && (
                   <View
                     style={{
@@ -3559,7 +3583,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
         {/* Bottom Navigation Hints */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4, height: 12 }}>
           <Text style={[styles.miniHint, { color: fg, marginTop: 0 }]}>
-            [B] {pickLang(L, 'BACK', 'GERI')}
+            [B] {pickLang(L, 'BACK', 'GERI')}  [??] {pickLang(L, 'TAB', 'SEKME')}
           </Text>
           <Text style={[styles.miniHint, { color: fg, marginTop: 0, fontWeight: '900' }]}>
             {isCurApplied ? pickLang(L, 'ALREADY ACTIVE', 'ZATEN AKTIF') : `[A] ${pickLang(L, 'APPLY', 'UYGULA')}`}
@@ -3575,9 +3599,9 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     const curSound = STARTUP_SOUND_OPTIONS[os.startupSoundPickerIdx] || STARTUP_SOUND_OPTIONS[0];
     const isCurApplied = curSound.id === os.startupSoundId;
 
-    const PAGE_SIZE = 5;
+    const PAGE_SIZE = 8;
     const maxStart = Math.max(0, totalSounds - PAGE_SIZE);
-    const startIdx = Math.max(0, Math.min(os.startupSoundPickerIdx - 2, maxStart));
+    const startIdx = Math.max(0, Math.min(os.startupSoundPickerIdx - 3, maxStart));
     const visibleSounds = STARTUP_SOUND_OPTIONS.slice(startIdx, startIdx + PAGE_SIZE);
 
     return (
@@ -3605,8 +3629,8 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   {
                     borderColor: fg,
                     backgroundColor: isSelected ? fg : 'transparent',
-                    marginBottom: 3,
-                    paddingVertical: 3.5,
+                    marginBottom: 2,
+                    paddingVertical: 2,
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     alignItems: 'center',
@@ -3624,6 +3648,11 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   {isSelected ? '▶ ' : '  '}
                   {item.name}
                 </Text>
+                {!isApplied && isStartupSoundProLocked(item.id, isPro) && (
+                  <Text style={{ fontFamily: monoFont, fontSize: 6.5, fontWeight: '900', color: isSelected ? bg : fg, marginRight: 2 }}>
+                    [PRO]
+                  </Text>
+                )}
                 {isApplied && (
                   <View
                     style={{
@@ -3683,10 +3712,10 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
         : pickLang(L, 'OTA Update Check', 'OTA Guncelleme'),
   ];
 
-  // Virtual windowed scroll: show 5 items tightly and naturally stacked
-  const PAGE_SIZE = 5;
+  // Virtual windowed scroll: compact rows so more settings fit on screen at once
+  const PAGE_SIZE = 8;
   const maxStart = Math.max(0, items.length - PAGE_SIZE);
-  const startIdx = Math.max(0, Math.min(os.setupIdx - 2, maxStart));
+  const startIdx = Math.max(0, Math.min(os.setupIdx - Math.floor(PAGE_SIZE / 2), maxStart));
   const visibleItems = items.slice(startIdx, startIdx + PAGE_SIZE);
 
   return (
@@ -3700,7 +3729,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
         </Text>
       </View>
 
-      <View style={{ flex: 1, justifyContent: 'flex-start' }}>
+      <View style={{ flex: 1, justifyContent: 'flex-start', overflow: 'hidden' }}>
         {visibleItems.map((label, i) => {
           const actualIdx = startIdx + i;
           const sel = actualIdx === os.setupIdx;
@@ -3713,8 +3742,8 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                 {
                   borderColor: fg,
                   backgroundColor: sel ? fg : 'transparent',
-                  marginBottom: 3,
-                  paddingVertical: 3.5,
+                  marginBottom: 2,
+                  paddingVertical: 2,
                 },
               ]}
             >
@@ -3771,6 +3800,8 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
     : REAL_POSTCARDS[os.wallpaperIdx - 1] || REAL_POSTCARDS[0];
 
   const currentActiveId = os.wallpaperId || 'none';
+  const isProUser = os.cb.getIsPro?.() ?? false;
+  const previewLocked = isWallpaperProLocked(isCustomIdx ? 'custom' : isNone ? 'none' : previewCard?.id ?? 'none', isProUser);
   const isApplied = isNone
     ? currentActiveId === 'none'
     : isCustomIdx
@@ -3822,6 +3853,7 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
           >
             {String(os.wallpaperIdx).padStart(2, '0')}/{totalScenes}{' '}
             {previewCard ? previewCard.title : pickLang(L, 'OFF (SOLID)', 'KAPALI (DUZ)')}
+            {previewLocked ? ' [PRO]' : ''}
           </Text>
           <Pressable
             onPress={() => {
@@ -3913,6 +3945,13 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
                       <Text style={{ fontFamily: monoFont, fontSize: 8, fontWeight: '900', color: fg }}>
                         OFF
                       </Text>
+                    )}
+
+                    {/* PRO lock badge */}
+                    {isWallpaperProLocked(isCustomEntry ? 'custom' : card ? card.id : 'none', isProUser) && (
+                      <View style={{ position: 'absolute', top: 0, right: 0, backgroundColor: fg, paddingHorizontal: 2, paddingVertical: 0.5 }}>
+                        <Text style={{ fontFamily: monoFont, fontSize: is3x2 ? 6.5 : 5.5, fontWeight: '900', color: bg }}>PRO</Text>
+                      </View>
                     )}
 
                     {/* Active/Selected Badge */}
@@ -4052,7 +4091,7 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
               ◀ {String(os.wallpaperIdx).padStart(2, '0')}/{totalScenes}{' '}
               {previewCard
                 ? previewCard.title
-                : pickLang(L, 'OFF (SOLID LCD)', 'KAPALI (TEMA RENGI)')}{' '}
+                : pickLang(L, 'OFF (SOLID LCD)', 'KAPALI (TEMA RENGI)')}{previewLocked ? ' [PRO]' : ''}{' '}
               ▶
             </Text>
             <View
@@ -4073,7 +4112,7 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
                   color: isApplied ? fg : bg,
                 }}
               >
-                {isApplied ? tOs('active', L) : pickLang(L, '[A] SET', '[A] SEC')}
+                {isApplied ? tOs('active', L) : previewLocked ? '[PRO]' : pickLang(L, '[A] SET', '[A] SEC')}
               </Text>
             </View>
             {isCustomIdx && os.wallpaperCustomUri && (
@@ -4244,6 +4283,8 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
                 ? pickLang(L, '[A] CONFIRM DELETE', '[A] SILMEYI ONAYLA')
                 : isApplied && previewCard
                 ? pickLang(L, '[A]/TAP FULLSCREEN', '[A]/DOKUN TAM EKRAN')
+                : previewLocked
+                ? pickLang(L, '[A] UNLOCK WITH PRO', '[A] PRO ILE AC')
                 : pickLang(L, '[A] APPLY', '[A] UYGULA')}
             </Text>
           </View>
@@ -4256,7 +4297,7 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
 export function renderThemes(os: RetroDeckOS, fg: string, bg: string) {
   const isPro = os.cb.getIsPro?.() ?? false;
   const activeId = os.cb.getPaletteId?.();
-  const visibleCount = 7;
+  const visibleCount = 8;
   const start = Math.max(0, Math.min(PALETTE_ORDER.length - visibleCount, os.themeIdx - 3));
   const slice = PALETTE_ORDER.slice(start, start + visibleCount);
 

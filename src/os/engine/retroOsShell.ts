@@ -290,6 +290,9 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
       os.setMenuStyle(q);
     } else {
       os.cycleMenuStyle(1);
+      if (!(os.cb.getIsPro?.() ?? false)) {
+        os.pushTermLines(['PRO UNLOCKS MORE DESKTOP STYLES.']);
+      }
     }
     os.pushTermLines([`MENU STYLE: ${os.menuStyle.toUpperCase()}`]);
     return 'score';

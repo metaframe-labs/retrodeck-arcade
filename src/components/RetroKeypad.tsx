@@ -25,6 +25,7 @@ export interface GamepadButtonLabels {
 interface RetroKeypadProps {
   labels?: GamepadButtonLabels;
   accentColor: string;
+  paletteId?: string;
   buttonBg?: string;
   buttonBorder?: string;
   centerBg?: string;
@@ -91,6 +92,7 @@ function parseDpadLabel(
 export const RetroKeypad: React.FC<RetroKeypadProps> = ({
   labels,
   accentColor,
+  paletteId,
   buttonBg = '#121A26',
   buttonBorder = '#26374D',
   centerBg = '#090D14',
@@ -131,6 +133,7 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
   const defIconColor = isLightBtn ? '#334155' : '#94A3B8';
   const defTextColor = isLightBtn ? '#1E293B' : '#CBD5E1';
   const defSubColor = isLightBtn ? '#64748B' : '#94A3B8';
+  const actionLabelColor = paletteId === 'windows_xp' ? '#FFFFFF' : accentColor;
 
   const triggerHaptic = () => {
     if (Platform.OS !== 'web') {
@@ -486,11 +489,11 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
                 ],
               ]}
             >
-              <Text style={[styles.actionLetter, { color: accentColor }]}>
+              <Text style={[styles.actionLetter, { color: actionLabelColor }]}>
                 {btnAInfo.letter}
               </Text>
               {btnAInfo.sub ? (
-                <Text style={[styles.actionSub, { color: accentColor }]} numberOfLines={1}>
+                <Text style={[styles.actionSub, { color: actionLabelColor }]} numberOfLines={1}>
                   {btnAInfo.sub}
                 </Text>
               ) : null}
@@ -522,13 +525,13 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
             <Ionicons
               name={btn.icon}
               size={12}
-              color={btn.active || btn.key === 'ok' ? accentColor : defIconColor}
+              color={btn.active || btn.key === 'ok' ? actionLabelColor : defIconColor}
             />
             <Text
               style={[
                 styles.sysPillTxt,
                 { color: defTextColor },
-                (btn.active || btn.key === 'ok') && { color: accentColor },
+                (btn.active || btn.key === 'ok') && { color: actionLabelColor },
               ]}
             >
               {btn.label}
