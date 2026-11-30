@@ -355,9 +355,9 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
     );
   }
 
-  const PAGE_SIZE = 6;
+  const PAGE_SIZE = 7;
   const maxStart = Math.max(0, items.length - PAGE_SIZE);
-  const startIdx = Math.max(0, Math.min(safeIdx - 2, maxStart));
+  const startIdx = Math.max(0, Math.min(safeIdx - 3, maxStart));
   const visibleRows = items.slice(startIdx, startIdx + PAGE_SIZE);
 
   return (
