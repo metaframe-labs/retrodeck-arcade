@@ -890,7 +890,7 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
 
   return (
     <View style={styles.listWrap}>
-      <View style={[styles.compHeader, { marginBottom: 4 }]}>
+      <View style={[styles.compHeader, { marginBottom: 3 }]}>
         <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]}>
           {tOs('notesTitle', { total }, L)}
         </Text>
@@ -908,9 +908,9 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
             width: '100%',
             alignItems: 'flex-start',
             paddingHorizontal: 8,
-            paddingVertical: 6,
-            marginBottom: 5,
-            minHeight: 46,
+            paddingVertical: 4,
+            marginBottom: 3,
+            minHeight: 42,
             justifyContent: 'center',
           },
         ]}
@@ -920,7 +920,10 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
             <Text style={[styles.miniHint, { color: fg, opacity: 0.75, marginTop: 0 }]}>
               {tOs('notesItemTag', { ts: selected.ts, num: os.noteIdx + 1 }, L)}
             </Text>
-            <Text style={[styles.listTxt, { color: fg, flex: 0, marginTop: 2 }]} numberOfLines={2}>
+            <Text
+              style={[styles.listTxt, { color: fg, flex: 0, fontSize: 9, lineHeight: 11, marginTop: 1 }]}
+              numberOfLines={2}
+            >
               {selected.text}
             </Text>
           </>
@@ -938,9 +941,16 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
         return (
           <View
             key={note.id}
-            style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent' }]}
+            style={[
+              styles.listRow,
+              {
+                backgroundColor: sel ? fg : 'transparent',
+                paddingVertical: 1.5,
+                marginBottom: 1,
+              },
+            ]}
           >
-            <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
+            <Text style={[styles.listTxt, { color: sel ? bg : fg, lineHeight: 12 }]} numberOfLines={1}>
               {sel ? '> ' : '  '}
               {note.text}
             </Text>
