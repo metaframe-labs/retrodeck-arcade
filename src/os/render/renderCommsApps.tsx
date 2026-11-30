@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Platform, Image, ScrollView } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { RetroAudioEngine, KEYPAD_SOUND_STYLES } from '../../audio/RetroAudioEngine';
 import { getProviderMeta, getProviderModel } from '../../services/byokAiService';
@@ -21,7 +22,7 @@ const WAP_LINE_HEIGHT = 12;
 const WapPageContent: React.FC<{ os: RetroDeckOS; color: string }> = ({ os, color }) => {
   const lines = os.wapLines;
   const scrollIndex = os.wapScroll;
-  const scrollRef = React.useRef<ScrollView>(null);
+  const scrollRef = React.useRef<ScrollViewInstance>(null);
 
   React.useEffect(() => {
     scrollRef.current?.scrollTo({ y: scrollIndex * WAP_LINE_HEIGHT, animated: false });
