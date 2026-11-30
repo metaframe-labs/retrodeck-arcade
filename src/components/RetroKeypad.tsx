@@ -743,7 +743,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   actionSubLower: {
-    transform: [{ translateY: 3 }],
+    transform: [{ translateY: 10 }],
   },
   systemBar: {
     flexDirection: 'row',
