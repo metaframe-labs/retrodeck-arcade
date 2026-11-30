@@ -66,7 +66,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
   if (isWinUiActive(os)) {
     const variant = getWinVariant(os);
     const exp = getWinExplorerPalette(variant);
-    const WIN_PAGE_SIZE = 4; // 2x2 windowed cards
+    const WIN_PAGE_SIZE = 7; // 2-column windowed cards, with up to four rows
     const curPage = Math.floor(safeIdx / WIN_PAGE_SIZE);
     const pageStart = curPage * WIN_PAGE_SIZE;
     const totalPages = Math.max(1, Math.ceil(items.length / WIN_PAGE_SIZE));
@@ -167,7 +167,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
           </Text>
         </View>
 
-        {/* Windowed 2x2 Package Cards */}
+        {/* Windowed 2-column Package Cards */}
         <View style={{ flex: 1, padding: 5, justifyContent: items.length === 0 ? 'center' : 'space-around', gap: 4 }}>
           {items.length === 0 ? (
             <View
@@ -191,7 +191,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
               </Text>
             </View>
           ) : (
-            [0, 1].map((row) => (
+            Array.from({ length: Math.ceil(pageCards.length / 2) }, (_, row) => (
               <View key={row} style={{ flex: 1, flexDirection: 'row', gap: 4 }}>
                 {[0, 1].map((col) => {
                   const localIdx = row * 2 + col;
