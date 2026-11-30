@@ -388,8 +388,8 @@ export function renderContacts(os: RetroDeckOS, fg: string, bg: string) {
   }
 
   const isCards = os.menuStyle === 'cards';
-  const visibleCount = isCards ? 4 : 6;
-  const start = Math.max(0, Math.min(safeIdx - (isCards ? 1 : 2), Math.max(0, totalRows - visibleCount)));
+  const visibleCount = isCards ? 4 : 8;
+  const start = Math.max(0, Math.min(safeIdx - (isCards ? 1 : 3), Math.max(0, totalRows - visibleCount)));
   const windowIndices = Array.from(
     { length: Math.min(visibleCount, totalRows - start) },
     (_, i) => start + i
