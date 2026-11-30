@@ -1069,7 +1069,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
     );
   }
 
-  // STYLE 3: Classic Retro Vertical List (6 rows per window)
+  // STYLE 3: Classic Retro Vertical List (8 rows per window)
   if (os.menuStyle === 'list') {
     const visibleCount = 8;
     const total = visibleIcons.length;
@@ -1099,7 +1099,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
           </Text>
         </View>
 
-        <View style={{ flex: 1, justifyContent: 'flex-start', gap: 2.5 }}>
+        <View style={{ flex: 1, justifyContent: 'space-between', gap: 1, paddingBottom: 2 }}>
           {slice.map((item, i) => {
             const realIdx = start + i;
             const sel = realIdx === safeDeskIdx;
@@ -1112,7 +1112,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   paddingHorizontal: 6,
-                  paddingVertical: 3.5,
+                  paddingVertical: 2,
                   borderWidth: 1,
                   borderColor: sel ? fg : hexWithAlpha(fg, activeWall ? 0.55 : 0.25),
                   backgroundColor: sel
@@ -1129,6 +1129,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                     style={{
                       fontFamily: monoFont,
                       fontSize: 9.5,
+                      lineHeight: 12,
                       fontWeight: '900',
                       color: rowInk,
                     }}
