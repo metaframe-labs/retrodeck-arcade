@@ -563,6 +563,9 @@ export const WAP_BOOKMARKS = [
   'https://github.com/neurodivergent-dev',
 ];
 
+export const WAP_VISIBLE_LINES = 8;
+export const WAP_LINE_COLUMNS = 30;
+
 export function parseHtmlToWapLines(html: string): string[] {
   const cleaned = html
     .replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -594,7 +597,7 @@ export function parseHtmlToWapLines(html: string): string[] {
 
   const out: string[] = [];
   for (const line of rawLines) {
-    out.push(...wrapTextLines(line, 33));
+    out.push(...wrapTextLines(line, WAP_LINE_COLUMNS));
     if (out.length >= 140) break;
   }
   return out.length > 0 ? out : ['(EMPTY WAP DECK)'];
@@ -2219,13 +2222,26 @@ export function wrapTextLines(text: string, maxCols = 34): string[] {
     const words = trimmed.split(/\s+/);
     let cur = '';
     for (const w of words) {
+      if (w.length > maxCols) {
+        if (cur) {
+          out.push(cur);
+          cur = '';
+        }
+        let offset = 0;
+        while (w.length - offset > maxCols) {
+          out.push(w.slice(offset, offset + maxCols));
+          offset += maxCols;
+        }
+        cur = w.slice(offset);
+        continue;
+      }
       if (!cur) {
-        cur = w.slice(0, maxCols);
+        cur = w;
       } else if (cur.length + 1 + w.length <= maxCols) {
         cur += ' ' + w;
       } else {
         out.push(cur);
-        cur = w.slice(0, maxCols);
+        cur = w;
       }
     }
     if (cur) out.push(cur);

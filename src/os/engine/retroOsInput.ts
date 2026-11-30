@@ -27,6 +27,7 @@ import {
   STARTUP_SOUND_OPTIONS,
   TERM_PRESETS,
   WAP_BOOKMARKS,
+  WAP_VISIBLE_LINES,
   WEATHER_CITIES,
 } from '../retroOsData';
 import { tOs } from '../../i18n/retroI18n';
@@ -1274,7 +1275,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       return 'hit';
     }
     if (dir === 'down') {
-      os.wapScroll = Math.min(Math.max(0, os.wapLines.length - 6), os.wapScroll + 1);
+      os.wapScroll = Math.min(Math.max(0, os.wapLines.length - WAP_VISIBLE_LINES), os.wapScroll + 1);
       return 'hit';
     }
     if (dir === 'left') {

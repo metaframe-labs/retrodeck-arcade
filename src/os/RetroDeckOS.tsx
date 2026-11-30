@@ -196,6 +196,7 @@ import {
   PixelNoteItem,
   DEFAULT_NOTES,
   WAP_BOOKMARKS,
+  WAP_LINE_COLUMNS,
   parseHtmlToWapLines,
   PicArtKey,
   ALL_PIC_ART_KEYS,
@@ -432,9 +433,9 @@ export class RetroDeckOS implements ArcadeGameInstance {
     'real-world AI products.',
     '• 7 products on Google Play',
     '• 100% privacy-first design',
-    '• 1 mission: ideas -> products',
+    '• Mission: ideas -> products',
     '[A]: ENTER URL  [◀/▶]: SITES',
-  ];
+  ].flatMap((line) => wrapTextLines(line, WAP_LINE_COLUMNS));
 
   // Real Interactive Shell (rdsh) state
   /** @internal */ termIdx = -1;

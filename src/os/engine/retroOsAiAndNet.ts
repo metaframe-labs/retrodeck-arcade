@@ -20,10 +20,12 @@ import {
   PicArtKey,
   RetroContact,
   UNEXPECTED_TWISTS_BY_LANG,
+  WAP_LINE_COLUMNS,
   WEATHER_CITY_STORAGE_KEY,
   parseHtmlToWapLines,
   stripEmojis,
   stripMarkdownForLcd,
+  wrapTextLines,
 } from '../retroOsData';
 import { pickLang, tOs } from '../../i18n/retroI18n';
 import { focusStoreOnApp } from './storeSimEngine';
@@ -784,7 +786,7 @@ export async function fetchWapPageImpl(os: RetroDeckOS, rawUrl: string) {
         '• AYAR -> MENU STILI TUM MENUYU DEGISTIRIR',
         '• SMS [▲] -> 50 SAHNELI KARTPOSTAL',
       ]
-    );
+    ).flatMap((line) => wrapTextLines(line, WAP_LINE_COLUMNS));
     os.cb.onPlaySound?.('powerup');
     return;
   }
@@ -810,10 +812,10 @@ export async function fetchWapPageImpl(os: RetroDeckOS, rawUrl: string) {
   } catch (err: any) {
     os.wapLines = [
       '=== WAP CONNECTION ERROR ===',
-      `URL: ${url.slice(0, 28)}`,
-      `ERR: ${(err?.message || 'UNREACHABLE').toUpperCase().slice(0, 28)}`,
+      `URL: ${url.slice(0, WAP_LINE_COLUMNS - 5)}`,
+      `ERR: ${(err?.message || 'UNREACHABLE').toUpperCase().slice(0, WAP_LINE_COLUMNS - 5)}`,
       'CHECK URL OR TRY ANOTHER SITE.',
-    ];
+    ].flatMap((line) => wrapTextLines(line, WAP_LINE_COLUMNS));
     os.cb.onPlaySound?.('die');
   } finally {
     os.wapLoading = false;

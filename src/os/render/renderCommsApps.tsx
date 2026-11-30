@@ -12,14 +12,14 @@ import {
   PIC_BANNERS,
   POSTCARD_STAMPS,
   REAL_POSTCARDS,
-  wrapTextLines,
+  WAP_VISIBLE_LINES,
 } from '../retroOsData';
 import { tOs } from '../../i18n/retroI18n';
 import type { RetroDeckOS } from '../RetroDeckOS';
 
 export function renderWap(os: RetroDeckOS, fg: string, bg: string) {
   const cleanHost = os.wapUrl.replace(/^https?:\/\/(www\.)?/i, '').slice(0, 26);
-  const slice = os.wapLines.slice(os.wapScroll, os.wapScroll + 6);
+  const slice = os.wapLines.slice(os.wapScroll, os.wapScroll + WAP_VISIBLE_LINES);
 
   return (
     <View style={styles.listWrap}>
@@ -48,7 +48,7 @@ export function renderWap(os: RetroDeckOS, fg: string, bg: string) {
       {/* WML Monochrome Page Content */}
       <View style={[styles.aiChatBox, { borderColor: fg, marginBottom: 2 }]}>
         {slice.map((line, i) => (
-          <Text key={i} style={[styles.aiChatLine, { color: fg }]} numberOfLines={1}>
+          <Text key={i} style={[styles.aiChatLine, { color: fg, fontSize: 8.5, lineHeight: 12 }]} numberOfLines={1}>
             {line}
           </Text>
         ))}
