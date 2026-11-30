@@ -205,7 +205,8 @@ export const enLocale = {
     profSmsTone: 'SMS TONE',
     profKeySfx: 'KEY SOUND',
     profOperator: 'OPERATOR',
-    profTorchLock: '[A] LOCK KEYS • [◀/▶] TORCH',
+    profKeyLock: '[A] LOCK KEYS',
+    profTorch: 'TORCH',
 
     // SMS & Postcard Studio
     smsCreatePostcardHint: 'PRESS [▲] TO CREATE A POSTCARD',

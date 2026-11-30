@@ -1525,11 +1525,11 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
 
   if (os.app === 'profiles') {
     if (dir === 'up') {
-      os.profRow = (os.profRow + 6) % 7;
+      os.profRow = (os.profRow + 7) % 8;
       return 'hit';
     }
     if (dir === 'down') {
-      os.profRow = (os.profRow + 1) % 7;
+      os.profRow = (os.profRow + 1) % 8;
       return 'hit';
     }
     if (pressA || dir === 'left' || dir === 'right') {
@@ -1573,10 +1573,10 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
           os.keyLocked = true;
           os.unlockStage = false;
           return 'score';
-        } else {
-          os.torchInvert = !os.torchInvert;
-          return 'powerup';
         }
+      } else if (os.profRow === 7) {
+        os.torchInvert = !os.torchInvert;
+        return 'powerup';
       }
     }
     return null;

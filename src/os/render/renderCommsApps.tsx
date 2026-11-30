@@ -804,7 +804,8 @@ export function renderProfiles(os: RetroDeckOS, fg: string, bg: string) {
     `${tOs('profSmsTone', L)}: < ${activeSms.title} >`,
     `${tOs('profKeySfx', L)}: < ${activeKeyStyle.name} >`,
     `${tOs('profOperator', L)}: < ${NOKIA_OPERATORS[os.operatorIdx]} >`,
-    `${tOs('profTorchLock', L)}: ${os.torchInvert ? tOs('on', L) : tOs('off', L)}`,
+    `${tOs('profKeyLock', L)}`,
+    `${tOs('profTorch', L)}: ${os.torchInvert ? tOs('on', L) : tOs('off', L)}`,
   ];
   return (
     <View style={styles.listWrap}>

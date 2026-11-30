@@ -207,7 +207,8 @@ export const trLocale: LocaleBundle = {
     profSmsTone: 'SMS SESI',
     profKeySfx: 'TUS SESI',
     profOperator: 'OPERATOR',
-    profTorchLock: '[A] TUS KILIDI • [◀/▶] ISIK',
+    profKeyLock: '[A] TUS KILIDI',
+    profTorch: 'ISIK',
 
     // SMS & Postcard Studio
     smsCreatePostcardHint: 'KARTPOSTAL OLUSTURMAK ICIN [▲] BAS',
