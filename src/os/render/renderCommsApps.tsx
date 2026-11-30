@@ -31,8 +31,8 @@ const WapPageContent: React.FC<{ os: RetroDeckOS; color: string }> = ({ os, colo
   return (
     <ScrollView
       ref={scrollRef}
-      style={[styles.aiChatBox, { borderColor: color, marginBottom: 2, paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }]}
-      contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 6, paddingVertical: 4 }}
+      style={{ flex: 1, borderWidth: 1.5, borderColor: color, marginBottom: 2, overflow: 'hidden' }}
+      contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-start', paddingHorizontal: 6, paddingVertical: 4 }}
       scrollEnabled={false}
       onLayout={(event) => {
         const contentHeight = event.nativeEvent.layout.height - 11;
