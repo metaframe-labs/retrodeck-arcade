@@ -884,7 +884,7 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
   const L = os.lang;
   const total = os.notes.length;
   const selected = total > 0 ? os.notes[os.noteIdx] : null;
-  const visibleCount = 7;
+  const visibleCount = 8;
   const start = Math.max(0, Math.min(os.noteIdx - Math.floor((visibleCount - 1) / 2), Math.max(0, total - visibleCount)));
   const visible = os.notes.slice(start, start + visibleCount);
 
@@ -908,9 +908,9 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
             width: '100%',
             alignItems: 'flex-start',
             paddingHorizontal: 8,
-            paddingVertical: 4,
-            marginBottom: 3,
-            minHeight: 42,
+            paddingVertical: 3,
+            marginBottom: 2,
+            minHeight: 34,
             justifyContent: 'center',
           },
         ]}
@@ -922,7 +922,7 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
             </Text>
             <Text
               style={[styles.listTxt, { color: fg, flex: 0, fontSize: 9, lineHeight: 11, marginTop: 1 }]}
-              numberOfLines={2}
+              numberOfLines={1}
             >
               {selected.text}
             </Text>
@@ -945,7 +945,7 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
               styles.listRow,
               {
                 backgroundColor: sel ? fg : 'transparent',
-                paddingVertical: 1.5,
+                paddingVertical: 1,
                 marginBottom: 1,
               },
             ]}
