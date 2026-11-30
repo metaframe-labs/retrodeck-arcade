@@ -884,7 +884,7 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
   const L = os.lang;
   const total = os.notes.length;
   const selected = total > 0 ? os.notes[os.noteIdx] : null;
-  const visibleCount = 6;
+  const visibleCount = 7;
   const start = Math.max(0, Math.min(os.noteIdx - Math.floor((visibleCount - 1) / 2), Math.max(0, total - visibleCount)));
   const visible = os.notes.slice(start, start + visibleCount);
 
