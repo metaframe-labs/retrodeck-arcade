@@ -195,6 +195,8 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
 
   const btnAInfo = parseActionLabel('A', labels?.aLabel, labels?.a);
   const btnBInfo = parseActionLabel('B', labels?.bLabel, labels?.b);
+  const shouldLowerRotateDropLabels =
+    btnAInfo.sub.toUpperCase().startsWith('ROT') && btnBInfo.sub.toUpperCase().includes('DROP');
   const upInfo = parseDpadLabel('▲', labels?.upLabel, labels?.up);
   const downInfo = parseDpadLabel('▼', labels?.downLabel, labels?.down);
   const leftInfo = parseDpadLabel('◀', labels?.leftLabel, labels?.left);
@@ -460,6 +462,7 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
                 <Text
                   style={[
                     styles.actionSub,
+                    shouldLowerRotateDropLabels && styles.actionSubLower,
                     { color: defSubColor },
                     pressed.b && { color: accentColor },
                   ]}
@@ -493,7 +496,14 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
                 {btnAInfo.letter}
               </Text>
               {btnAInfo.sub ? (
-                <Text style={[styles.actionSub, { color: actionLabelColor }]} numberOfLines={1}>
+                <Text
+                  style={[
+                    styles.actionSub,
+                    shouldLowerRotateDropLabels && styles.actionSubLower,
+                    { color: actionLabelColor },
+                  ]}
+                  numberOfLines={1}
+                >
                   {btnAInfo.sub}
                 </Text>
               ) : null}
@@ -731,6 +741,9 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
     fontFamily: 'monospace',
     marginTop: 1,
+  },
+  actionSubLower: {
+    transform: [{ translateY: 3 }],
   },
   systemBar: {
     flexDirection: 'row',
