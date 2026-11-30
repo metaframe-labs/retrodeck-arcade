@@ -919,7 +919,11 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
             <Text style={[styles.miniHint, { color: fg, opacity: 0.75, marginTop: 0 }]}>
               {tOs('notesItemTag', { ts: selected.ts, num: os.noteIdx + 1 }, L)}
             </Text>
-            <Text style={[styles.listTxt, { color: fg, flex: 0, marginTop: 2 }]} numberOfLines={2}>
+            <Text
+              style={[styles.listTxt, { color: fg, flex: 0, flexShrink: 1, width: '100%', marginTop: 2 }]}
+              numberOfLines={2}
+              ellipsizeMode="tail"
+            >
               {selected.text}
             </Text>
           </>
@@ -937,13 +941,17 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
         return (
           <View
             key={note.id}
-            style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent' }]}
+            style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent', alignItems: 'flex-start' }]}
           >
-            <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
+            <Text
+              style={[styles.listTxt, { color: sel ? bg : fg, minWidth: 0, flexShrink: 1, marginRight: 4 }]}
+              numberOfLines={2}
+              ellipsizeMode="tail"
+            >
               {sel ? '> ' : '  '}
               {note.text}
             </Text>
-            <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>{note.ts}</Text>
+            <Text style={[styles.listMeta, { color: sel ? bg : fg, flexShrink: 0 }]}>{note.ts}</Text>
           </View>
         );
       })}
