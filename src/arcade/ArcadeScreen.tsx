@@ -6,6 +6,9 @@ import { RetroPalette, isLightBackground } from '../theme/palettes';
 import { useTranslation } from '../i18n/retroI18n';
 import { J2meScreen } from '../j2me/J2meScreen';
 
+const GAME_CANVAS_WIDTH = 320;
+const GAME_CANVAS_HEIGHT = 240;
+
 interface ArcadeScreenProps {
   game: ArcadeGameInstance;
   stats: ArcadeStats;
@@ -56,12 +59,16 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
 
   const aspectRatio = expanded ? (j2meJarPath ? 1.1 : 0.94) : 0.75;
   const screenHeight = Math.round(size.w * aspectRatio);
+  const gameScale = Math.min(size.w / GAME_CANVAS_WIDTH, screenHeight / GAME_CANVAS_HEIGHT);
+  const gameCanvasLeft = (size.w - GAME_CANVAS_WIDTH) / 2;
+  const gameCanvasTop = (screenHeight - GAME_CANVAS_HEIGHT) / 2;
+  const scanlineSurfaceHeight = j2meJarPath ? screenHeight : GAME_CANVAS_HEIGHT;
 
   const scanlineCount = 48;
   const scanlineRows = useMemo(() => {
     if (!scanlines) return null;
     const lines: React.ReactNode[] = [];
-    const step = screenHeight / scanlineCount;
+    const step = scanlineSurfaceHeight / scanlineCount;
     for (let i = 0; i < scanlineCount; i++) {
       lines.push(
         <View
@@ -78,7 +85,7 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
       );
     }
     return lines;
-  }, [scanlines, screenHeight, palette.scanlineColor]);
+  }, [scanlines, scanlineSurfaceHeight, palette.scanlineColor]);
 
   const isLightBezel = isLightBackground(palette.bezelBg);
   const bezelTextColor = isLightBezel ? '#0F172A' : '#CBD5E1';
@@ -212,13 +219,25 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
       >
         {/* Keep the J2ME surface inside the LCD viewport, above the regular arcade scene. */}
         {j2meJarPath ? (
-          <J2meScreen jarPath={j2meJarPath} style={StyleSheet.absoluteFill} />
+          <>
+            <J2meScreen jarPath={j2meJarPath} style={StyleSheet.absoluteFill} />
+            {scanlineRows}
+          </>
         ) : (
-          game.renderEntities(palette)
-        )}
+          <View
+            style={{
+              position: 'absolute',
+              width: GAME_CANVAS_WIDTH,
+              height: GAME_CANVAS_HEIGHT,
+              left: gameCanvasLeft,
+              top: gameCanvasTop,
+              transform: [{ scale: gameScale }],
+            }}
+          >
+            {game.renderEntities(palette)}
 
-        {/* Main Menu / Title Screen Overlay (Unified across all 100 carts) */}
-        {!j2meJarPath && !isOsMode && !isPaused && !stats.gameOver && (stats.isMenu || cartridgeReady) && (
+            {/* Main Menu / Title Screen Overlay (Unified across all 100 carts) */}
+            {!isOsMode && !isPaused && !stats.gameOver && (stats.isMenu || cartridgeReady) && (
           <View
             style={[
               styles.titleOverlay,
@@ -309,11 +328,11 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
           </View>
         )}
 
-        {/* Scanlines Filter */}
-        {scanlineRows}
+            {/* Scanlines Filter */}
+            {scanlineRows}
 
-        {/* Pause Overlay */}
-        {!j2meJarPath && isPaused && (
+            {/* Pause Overlay */}
+            {isPaused && (
           <View
             style={[
               styles.overlay,
@@ -336,8 +355,8 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
           </View>
         )}
 
-        {/* Game Over / Victory Overlay */}
-        {!j2meJarPath && (stats.gameOver || stats.message?.includes('VICTORY')) && stats.message && !isPaused && (
+            {/* Game Over / Victory Overlay */}
+            {(stats.gameOver || stats.message?.includes('VICTORY')) && stats.message && !isPaused && (
           <View
             style={[
               styles.overlay,
@@ -493,12 +512,14 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
           </View>
         )}
 
-        {/* Bottom In-Game Hint if available */}
-        {!j2meJarPath && stats.subMessage && !stats.message && !stats.isMenu && !isPaused && (
+            {/* Bottom In-Game Hint if available */}
+            {stats.subMessage && !stats.message && !stats.isMenu && !isPaused && (
           <View style={styles.bottomHintBar}>
             <Text style={[styles.bottomHintText, { color: palette.bezelAccent }]}>
               {stats.subMessage}
             </Text>
+          </View>
+            )}
           </View>
         )}
       </View>
