@@ -5191,6 +5191,7 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
     { type: 'lifetime', title: 'LIFETIME VIP', priceString: '$49.99', badge: 'BEST VALUE' },
   ];
 
+  const showDebugReset = typeof __DEV__ !== 'undefined' && __DEV__;
   const menuItems = [
     ...pkgs.map((p) => ({
       id: p.type,
@@ -5204,13 +5205,18 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
       price: tOs('proRestoreSub', os.lang),
       badge: 'STORE',
     },
-    {
-      id: 'debug_reset',
-      label: tOs('proRevokeLabel', os.lang),
-      price: tOs('proRevokeSub', os.lang),
-      badge: 'DEV',
-    },
+    ...(showDebugReset
+      ? [
+          {
+            id: 'debug_reset',
+            label: tOs('proRevokeLabel', os.lang),
+            price: tOs('proRevokeSub', os.lang),
+            badge: 'DEV',
+          },
+        ]
+      : []),
   ];
+  const safeProIdx = Math.max(0, Math.min(os.proIdx, menuItems.length - 1));
 
   return (
     <View style={[styles.listWrap, { paddingVertical: 2, paddingHorizontal: 4 }]}>
@@ -5220,7 +5226,7 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
           {isPro ? tOs('setupProActive', os.lang) : tOs('proTitleUpgrade', os.lang)}
         </Text>
         <Text style={[styles.listMeta, { color: fg, fontSize: 8 }]}>
-          {os.proIdx + 1}/{menuItems.length}
+          {safeProIdx + 1}/{menuItems.length}
         </Text>
       </View>
 
@@ -5256,10 +5262,10 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
         {(() => {
           const PRO_PAGE_SIZE = 5;
           const maxStart = Math.max(0, menuItems.length - PRO_PAGE_SIZE);
-          const startIdx = Math.max(0, Math.min(os.proIdx - 2, maxStart));
+          const startIdx = Math.max(0, Math.min(safeProIdx - 2, maxStart));
           return menuItems.slice(startIdx, startIdx + PRO_PAGE_SIZE).map((item, i) => {
           const idx = startIdx + i;
-          const sel = idx === os.proIdx;
+          const sel = idx === safeProIdx;
           return (
             <Pressable
               key={item.id}

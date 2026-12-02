@@ -12,12 +12,19 @@ export interface OtaCheckResult {
 export async function checkAndApplyOtaUpdate(lang: 'en' | 'tr'): Promise<OtaCheckResult> {
   const isTr = lang === 'tr';
 
-  if (__DEV__ || !Updates.isEnabled) {
+  if (__DEV__) {
     return {
       status: 'unavailable',
       message: isTr
         ? 'OTA YALNIZCA RELEASE SURUMDE'
         : 'OTA ONLY IN RELEASE BUILD',
+    };
+  }
+
+  if (!Updates.isEnabled) {
+    return {
+      status: 'unavailable',
+      message: isTr ? 'OTA DEVRE DISI' : 'OTA DISABLED IN BUILD',
     };
   }
 

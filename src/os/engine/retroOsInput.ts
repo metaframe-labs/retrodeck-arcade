@@ -2417,7 +2417,8 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
 
   if (os.app === 'pro') {
     const isPro = os.cb.getIsPro?.() ?? false;
-    const totalProItems = 6; // 0: Weekly, 1: Monthly, 2: Yearly, 3: Lifetime, 4: Restore, 5: Debug Revoke
+    const showDebugReset = typeof __DEV__ !== 'undefined' && __DEV__;
+    const totalProItems = showDebugReset ? 6 : 5; // 0: Weekly, 1: Monthly, 2: Yearly, 3: Lifetime, 4: Restore [, 5: Debug Revoke]
     if (dir === 'up') os.proIdx = (os.proIdx + totalProItems - 1) % totalProItems;
     if (dir === 'down') os.proIdx = (os.proIdx + 1) % totalProItems;
     if (dir) return 'hit';
@@ -2439,7 +2440,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         return 'powerup';
       }
 
-      if (os.proIdx === 5) {
+      if (showDebugReset && os.proIdx === 5) {
         // Debug: Revoke / Reset Purchases
         os.proBusy = true;
         os.proStatusMsg = tOs('proRevoking', os.lang);

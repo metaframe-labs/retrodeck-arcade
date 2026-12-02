@@ -443,7 +443,7 @@ export class RetroAudioEngine {
   private static isInitialized = false;
   private static isMuted = false;
   private static masterVolume = 1.0; // 0.0 to 1.0
-  private static keySoundStyle: KeypadSoundStyle = 'classic';
+  private static keySoundStyle: KeypadSoundStyle = 'silent';
   private static melodyPlayer: any = null;
   private static notePlayer: any = null;
 

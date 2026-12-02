@@ -297,9 +297,16 @@ function RetroDeckConsole() {
       if (modalOpenRef.current || j2meJarPathRef.current) {
         accumulator = 0;
       } else if (osMode) {
+        let playedSound: ArcadeSound | null = null;
         while (accumulator >= FIXED_STEP) {
           accumulator -= FIXED_STEP;
-          osRef.current.update(inputRef.current, FIXED_STEP);
+          const s = osRef.current.update(inputRef.current, FIXED_STEP);
+          if (s) playedSound = s;
+        }
+        if (playedSound) {
+          if (playedSound !== 'hit' || RetroAudioEngine.getKeySoundStyle() !== 'silent') {
+            handleSoundEvent(playedSound);
+          }
         }
         setStats(osRef.current.getStats());
       } else if (!isPaused) {
@@ -625,7 +632,10 @@ function RetroDeckConsole() {
         };
         setDeckMode(open ? 'kbd' : 'pad');
       },
-      onPlaySound: () => {},
+      onPlaySound: (s) => {
+        if (s === 'hit' && RetroAudioEngine.getKeySoundStyle() === 'silent') return;
+        handleSoundEvent(s);
+      },
       getIsPro: () => isProRef.current,
       onOpenPaywall: () => {
         revenueCatService.presentPaywall();

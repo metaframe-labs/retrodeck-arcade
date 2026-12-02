@@ -1,43 +1,42 @@
 {
-    "cli":  {
-                "version":  "\u003e= 15.0.0"
-            },
-    "build":  {
-                  "development":  {
-                                      "developmentClient":  true,
-                                      "distribution":  "internal",
-                                      "channel":  "development",
-                                      "android":  {
-                                                      "buildType":  "apk"
-                                                  },
-                                      "env":  {
-                                                  "EXPO_PUBLIC_REVENUECAT_API_KEY":  "goog_RJrzECZRTDHDlomsPQlQoDFNKOO"
-                                              }
-                                  },
-                  "preview":  {
-                                  "distribution":  "internal",
-                                  "channel":  "preview",
-                                  "android":  {
-                                                  "buildType":  "apk"
-                                              },
-                                  "env":  {
-                                              "EXPO_PUBLIC_REVENUECAT_API_KEY":  "goog_RJrzECZRTDHDlomsPQlQoDFNKOO"
-                                          }
-                              },
-                  "production":  {
-                                     "autoIncrement":  true,
-                                     "channel":  "production",
-                                     "android":  {
-                                                     "buildType":  "app-bundle"
-                                                 },
-                                     "env":  {
-                                                 "EXPO_PUBLIC_REVENUECAT_API_KEY":  "goog_RJrzECZRTDHDlomsPQlQoDFNKOO"
-                                             }
-                                 }
-              },
-    "submit":  {
-                   "production":  {
-
-                                  }
-               }
+  "cli": {
+    "version": ">= 15.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_REVENUECAT_API_KEY": "goog_RJrzECZRTDHDlomsPQlQoDFNKOO"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_REVENUECAT_API_KEY": "goog_RJrzECZRTDHDlomsPQlQoDFNKOO"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "channel": "production",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_REVENUECAT_API_KEY": "goog_RJrzECZRTDHDlomsPQlQoDFNKOO"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
 }
