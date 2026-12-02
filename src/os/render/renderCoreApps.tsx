@@ -5252,8 +5252,13 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
       </View>
 
       {/* Package Rows */}
-      <View style={{ flex: 1, justifyContent: 'flex-start' }}>
-        {menuItems.map((item, idx) => {
+      <View style={{ flex: 1, justifyContent: 'flex-start', overflow: 'hidden' }}>
+        {(() => {
+          const PRO_PAGE_SIZE = 5;
+          const maxStart = Math.max(0, menuItems.length - PRO_PAGE_SIZE);
+          const startIdx = Math.max(0, Math.min(os.proIdx - 2, maxStart));
+          return menuItems.slice(startIdx, startIdx + PRO_PAGE_SIZE).map((item, i) => {
+          const idx = startIdx + i;
           const sel = idx === os.proIdx;
           return (
             <Pressable
@@ -5324,7 +5329,8 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
               </View>
             </Pressable>
           );
-        })}
+        });
+        })()}
       </View>
 
       {/* Action Prompt / Status Message */}

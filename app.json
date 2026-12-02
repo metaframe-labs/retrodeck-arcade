@@ -3,13 +3,12 @@
     "name": "RetroDeck OS",
     "slug": "retrodeck-8",
     "version": "1.0.0",
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.0.0",
     "updates": {
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/971bee1f-68c1-4768-9561-bbd5bd092908"
     },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -21,6 +20,7 @@
       "icon": "./assets/icon.png",
       "infoPlist": {
         "UIBackgroundModes": [
+          "audio",
           "audio"
         ]
       }
@@ -31,7 +31,15 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "monochromeImage": "./assets/monochrome-icon.png",
         "backgroundColor": "#000000"
-      }
+      },
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -57,6 +65,11 @@
       "expo-font",
       "expo-asset",
       "./plugins/withCleartextTraffic"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "971bee1f-68c1-4768-9561-bbd5bd092908"
+      }
+    }
   }
 }

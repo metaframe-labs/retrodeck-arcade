@@ -21,7 +21,7 @@ export interface SubscriptionStatus {
   customerInfo: CustomerInfo | null;
 }
 
-export type ProPackageType = 'monthly' | 'yearly' | 'lifetime';
+export type ProPackageType = 'weekly' | 'monthly' | 'yearly' | 'lifetime';
 
 export interface ProPackageInfo {
   type: ProPackageType;
@@ -44,6 +44,14 @@ class RevenueCatService {
   };
 
   private cachedPackages: ProPackageInfo[] = [
+    {
+      type: 'weekly',
+      title: 'WEEKLY PASS',
+      priceString: '$1.49 / WK',
+      badge: 'TRIAL',
+      description: 'Auto-renewing weekly subscription',
+      rcPackage: null,
+    },
     {
       type: 'monthly',
       title: 'MONTHLY ACCESS',
@@ -220,6 +228,9 @@ class RevenueCatService {
       const offerings = await Purchases.getOfferings();
       if (offerings.current && offerings.current.availablePackages.length > 0) {
         const pkgs = offerings.current.availablePackages;
+        const weekly = pkgs.find(
+          (p) => p.packageType === 'WEEKLY' || p.identifier.toLowerCase().includes('weekly')
+        );
         const monthly = pkgs.find(
           (p) => p.packageType === 'MONTHLY' || p.identifier.toLowerCase().includes('monthly')
         );
@@ -231,6 +242,14 @@ class RevenueCatService {
         );
 
         this.cachedPackages = [
+          {
+            type: 'weekly',
+            title: 'WEEKLY PASS',
+            priceString: weekly?.product?.priceString ? `${weekly.product.priceString} / WK` : '$1.49 / WK',
+            badge: 'TRIAL',
+            description: weekly?.product?.description || 'Auto-renewing weekly subscription',
+            rcPackage: weekly || null,
+          },
           {
             type: 'monthly',
             title: 'MONTHLY ACCESS',

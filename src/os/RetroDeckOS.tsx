@@ -61,10 +61,10 @@ export interface RetroDeckOSCallbacks {
   getIsPro?: () => boolean;
   onOpenPaywall?: () => void;
   onOpenCustomerCenter?: () => void;
-  onPurchasePackage?: (type: 'monthly' | 'yearly' | 'lifetime') => Promise<{ success: boolean; isPro: boolean; userCancelled?: boolean }>;
+  onPurchasePackage?: (type: 'weekly' | 'monthly' | 'yearly' | 'lifetime') => Promise<{ success: boolean; isPro: boolean; userCancelled?: boolean }>;
   onRestorePurchases?: () => Promise<boolean>;
   onResetProDebug?: () => Promise<void>;
-  getProPackages?: () => { type: 'monthly' | 'yearly' | 'lifetime'; title: string; priceString: string; badge?: string }[];
+  getProPackages?: () => { type: 'weekly' | 'monthly' | 'yearly' | 'lifetime'; title: string; priceString: string; badge?: string }[];
   getProExpirationDate?: () => string | null;
 }
 

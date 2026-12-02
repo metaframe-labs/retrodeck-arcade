@@ -2417,7 +2417,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
 
   if (os.app === 'pro') {
     const isPro = os.cb.getIsPro?.() ?? false;
-    const totalProItems = 5; // 0: Monthly, 1: Yearly, 2: Lifetime, 3: Restore, 4: Debug Revoke
+    const totalProItems = 6; // 0: Weekly, 1: Monthly, 2: Yearly, 3: Lifetime, 4: Restore, 5: Debug Revoke
     if (dir === 'up') os.proIdx = (os.proIdx + totalProItems - 1) % totalProItems;
     if (dir === 'down') os.proIdx = (os.proIdx + 1) % totalProItems;
     if (dir) return 'hit';
@@ -2425,7 +2425,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
     if (pressA) {
       if (os.proBusy) return null;
 
-      if (os.proIdx === 3) {
+      if (os.proIdx === 4) {
         // Restore purchases
         os.proBusy = true;
         os.proStatusMsg = tOs('proRestoring', os.lang);
@@ -2439,7 +2439,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         return 'powerup';
       }
 
-      if (os.proIdx === 4) {
+      if (os.proIdx === 5) {
         // Debug: Revoke / Reset Purchases
         os.proBusy = true;
         os.proStatusMsg = tOs('proRevoking', os.lang);
@@ -2453,7 +2453,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         return 'die';
       }
 
-      const packageTypes: ('monthly' | 'yearly' | 'lifetime')[] = ['monthly', 'yearly', 'lifetime'];
+      const packageTypes: ('weekly' | 'monthly' | 'yearly' | 'lifetime')[] = ['weekly', 'monthly', 'yearly', 'lifetime'];
       const targetType = packageTypes[os.proIdx];
       if (targetType) {
         if (isPro) {
