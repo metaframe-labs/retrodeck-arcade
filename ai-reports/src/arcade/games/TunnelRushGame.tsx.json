@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/TunnelRushGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 228,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak TunnelRush oy"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "push",
+      "min",
+      "floor",
+      "abs",
+      "random",
+      "sign",
+      "max",
+      "unshift",
+      "pop",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "React.Fragment",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "3926b5fa-b754-42e4-adfa-e29d9927cade",
+    "fileHash": "fd08e84caee0b5ef1e24bc3b74f586e7",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056367871
+}

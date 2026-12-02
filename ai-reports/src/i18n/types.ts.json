@@ -1,0 +1,33 @@
+{
+  "file": "src/i18n/types.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 11,
+    "jsx": false,
+    "imports": 0,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "Dosya içerisinde herhangi bir fonksiyon, bileşen, hook, entity veya import bulunmamaktadır"
+  },
+  "graph": {
+    "dependencies": [],
+    "calls": [],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "cbb8e11a-d578-4aaf-b6ee-96571f62cb4b",
+    "fileHash": "5d8de8199bd2658eb7ea237ad355d56a",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056388062
+}

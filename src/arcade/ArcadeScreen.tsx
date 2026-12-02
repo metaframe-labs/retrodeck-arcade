@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { ArcadeGameInstance, ArcadeStats } from './types';
@@ -48,6 +48,17 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
 }) => {
   const { tUi } = useTranslation();
   const [size, setSize] = useState({ w: 320, h: 240 });
+  const [showInGameHint, setShowInGameHint] = useState(true);
+
+  useEffect(() => {
+    if (isOsMode || stats.isMenu || cartridgeReady) {
+      setShowInGameHint(true);
+      return;
+    }
+    setShowInGameHint(true);
+    const timer = setTimeout(() => setShowInGameHint(false), 5000);
+    return () => clearTimeout(timer);
+  }, [cartridgeTitle, isOsMode, stats.isMenu, cartridgeReady]);
 
   const handleLayout = (e: LayoutChangeEvent) => {
     const { width } = e.nativeEvent.layout;
@@ -57,7 +68,7 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
     }
   };
 
-  const aspectRatio = expanded ? (j2meJarPath ? 1.1 : 0.94) : 0.75;
+  const aspectRatio = expanded && j2meJarPath ? 1.1 : 0.75;
   const screenHeight = Math.round(size.w * aspectRatio);
   const gameScale = Math.min(size.w / GAME_CANVAS_WIDTH, screenHeight / GAME_CANVAS_HEIGHT);
   const gameCanvasLeft = (size.w - GAME_CANVAS_WIDTH) / 2;
@@ -157,18 +168,12 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
                 <Ionicons
                   name="heart"
                   size={12}
-                  color={
-                    palette.isLightLcd || palette.id === 'thinkpad' || palette.id === 'oled'
-                      ? palette.bezelAccent
-                      : '#FF2A6D'
-                  }
+                  color={palette.bezelAccent}
                 />
                 <Text
                   style={[
                     styles.statLivesText,
-                    (palette.isLightLcd || palette.id === 'thinkpad' || palette.id === 'oled') && {
-                      color: palette.bezelAccent,
-                    },
+                    { color: palette.bezelAccent },
                   ]}
                 >
                   {stats.lives}
@@ -515,8 +520,8 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
           </View>
         )}
 
-        {/* Bottom In-Game Hint if available (anchored to the full LCD viewport, below game canvas) */}
-        {!j2meJarPath && stats.subMessage && !stats.message && !stats.isMenu && !isPaused && (
+        {/* Bottom In-Game Hint if available (auto-hides after 5s during active gameplay) */}
+        {!j2meJarPath && (isOsMode || showInGameHint) && stats.subMessage && !stats.message && !stats.isMenu && !isPaused && (
           <View style={styles.bottomHintBar}>
             <Text style={[styles.bottomHintText, { color: palette.bezelAccent }]}>
               {stats.subMessage}

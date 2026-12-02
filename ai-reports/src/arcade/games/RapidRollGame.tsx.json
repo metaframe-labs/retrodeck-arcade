@@ -1,0 +1,67 @@
+{
+  "file": "src/arcade/games/RapidRollGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 595,
+    "jsx": true,
+    "imports": 5,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnInitialPlatforms",
+      "push",
+      "random",
+      "max",
+      "min",
+      "reset",
+      "round",
+      "floor",
+      "pow",
+      "handleHurt",
+      "hypot",
+      "spawnSparkles",
+      "splice",
+      "spawnPlatformBelow",
+      "spawnExplosion",
+      "filter",
+      "sort",
+      "abs",
+      "cos",
+      "sin",
+      "map",
+      "from",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Ionicons"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "fd0241a6-6c66-44af-9838-6d38f468a988",
+    "fileHash": "5de28a78eee0d30f17b9a3afdee1befe",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796224035735
+}

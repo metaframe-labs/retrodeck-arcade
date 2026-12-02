@@ -1,0 +1,54 @@
+{
+  "file": "src/arcade/games/PlinkoDropGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 328,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak bileşen sunar"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "buildPegs",
+      "reset",
+      "push",
+      "startRound",
+      "max",
+      "min",
+      "random",
+      "abs",
+      "hypot",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "fed5f5bd-eb4e-4e0b-85ea-4eff06ff379e",
+    "fileHash": "a6676241123cf97a1b94bef252d51014",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056341382
+}

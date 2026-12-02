@@ -1,0 +1,37 @@
+{
+  "file": "src/os/retroOsStyles.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 515,
+    "jsx": false,
+    "imports": 1,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react-native"
+    ],
+    "calls": [
+      "create"
+    ],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "f95d56f7-4f2e-4fcb-9e81-8f5e072b95ba",
+    "fileHash": "5c1d786c7ac75e69f3c310af7f7fcdb2",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796152746414
+}

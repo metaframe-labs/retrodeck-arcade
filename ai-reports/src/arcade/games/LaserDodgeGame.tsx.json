@@ -1,0 +1,54 @@
+{
+  "file": "src/arcade/games/LaserDodgeGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 303,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak LaserDodgeGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupRoom",
+      "forEach",
+      "push",
+      "max",
+      "min",
+      "abs",
+      "hypot",
+      "every",
+      "filter",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "232f8304-939b-4e58-b9d3-a79b1edce8f3",
+    "fileHash": "4edc9ba4a4d50d952ecbfb79427c6464",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056321571
+}

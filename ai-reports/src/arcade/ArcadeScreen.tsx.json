@@ -1,0 +1,81 @@
+{
+  "file": "src/arcade/ArcadeScreen.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 847,
+    "jsx": true,
+    "imports": 7,
+    "exports": 1,
+    "functions": 1,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts",
+      "src/i18n/retroI18n.ts",
+      "src/j2me/J2meScreen.tsx"
+    ],
+    "calls": [
+      "useTranslation",
+      "useState",
+      "useEffect",
+      "setShowInGameHint",
+      "setTimeout",
+      "clearTimeout",
+      "setSize",
+      "round",
+      "min",
+      "useMemo",
+      "push",
+      "max",
+      "isLightBackground",
+      "Boolean",
+      "tUi",
+      "padStart",
+      "toString",
+      "renderEntities",
+      "includes",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text",
+      "Ionicons",
+      "J2meScreen",
+      "Pressable"
+    ]
+  },
+  "entities": [
+    {
+      "name": "ArcadeScreen",
+      "type": "component",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "handleLayout",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "9c1d07f5-7cb8-4f5c-9f50-58df410e9e2a",
+    "fileHash": "6195a9059433fee0a6743a0098e29448",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796228065157
+}

@@ -1,0 +1,165 @@
+{
+  "file": "src/os/engine/formatSimEngine.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 616,
+    "jsx": false,
+    "imports": 5,
+    "exports": 15,
+    "functions": 16,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "Format simülasyonunu yöneten ve süreç adımlarını güncelleyen orkestrasyon modülü."
+  },
+  "graph": {
+    "dependencies": [
+      "src/arcade/types.ts",
+      "src/audio/RetroAudioEngine.ts",
+      "src/i18n/retroI18n.ts",
+      "src/theme/palettes.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "max",
+      "min",
+      "pickLang",
+      "ceil",
+      "slice",
+      "floor",
+      "map",
+      "clearTimeout",
+      "now",
+      "clearPendingTechSmsTimer",
+      "onSetTemporaryPalette",
+      "getPostFormatPalette",
+      "playNokiaMelody",
+      "setTimeout",
+      "unshift",
+      "toUpperCase",
+      "formatClock",
+      "pop",
+      "saveSmsList",
+      "playActiveSmsTone",
+      "onRequestKeyboard",
+      "onWinTrialExpired",
+      "createInitialFormatState",
+      "getFormatPresets",
+      "random",
+      "activatePostFormatWinTheme",
+      "recordMajorSimEvent",
+      "finishFormatSimulationAndReboot"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "getPostFormatPalette",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "createInitialFormatState",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getFormatPresets",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getWipeLogLines",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getInstallEtaJoke",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getInstallCdKeySlice",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getInstallDriverChecklist",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "clearPendingTechSmsTimer",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "activatePostFormatWinTheme",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "startPostFormatWinCountdownOnDesktopEntry",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "syncPostFormatWinTimer",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "dismissPostFormatWinActivation",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "clearPostFormatWinTheme",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "openFormatSimulator",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "finishFormatSimulationAndReboot",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "updateFormatSimFrame",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "212afb5e-ed87-41ec-b0e3-7943e574bed4",
+    "fileHash": "a93a13bd0cfd7dbbc3b6b39b6da9f2e7",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056391479
+}

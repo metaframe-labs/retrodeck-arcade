@@ -1,0 +1,98 @@
+{
+  "file": "src/services/byokAiService.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 396,
+    "jsx": false,
+    "imports": 1,
+    "exports": 6,
+    "functions": 7,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "Async-storage kullanarak BYOK konfigürasyonu ve OpenAI uyumlu sohbet servislerini yönetir."
+  },
+  "graph": {
+    "dependencies": [
+      "@react-native-async-storage/async-storage"
+    ],
+    "calls": [
+      "getItem",
+      "parse",
+      "setItem",
+      "stringify",
+      "find",
+      "getProviderMeta",
+      "trim",
+      "replace",
+      "push",
+      "fetch",
+      "json",
+      "getProviderModel",
+      "filter",
+      "unshift",
+      "map",
+      "encodeURIComponent",
+      "callOpenAICompatibleChat",
+      "getProviderEndpoint",
+      "endsWith"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "loadBYOKConfig",
+      "type": "function",
+      "async": true,
+      "exported": true
+    },
+    {
+      "name": "saveBYOKConfig",
+      "type": "function",
+      "async": true,
+      "exported": true
+    },
+    {
+      "name": "getProviderMeta",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getProviderModel",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getProviderEndpoint",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "callOpenAICompatibleChat",
+      "type": "function",
+      "async": true,
+      "exported": false
+    },
+    {
+      "name": "callBYOKAIChat",
+      "type": "function",
+      "async": true,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "8cebf077-2eeb-4d29-a1d0-622c00eeef9b",
+    "fileHash": "c720cf2ad635c3973b97aa01f4e6f861",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056407584
+}

@@ -1,0 +1,83 @@
+{
+  "file": "src/core/base64.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 90,
+    "jsx": false,
+    "imports": 0,
+    "exports": 5,
+    "functions": 5,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "bytesToBase64, base64ToBytes, hexToBytes, bytesToHex ve decodeRomInput işlemlerini yapar."
+  },
+  "graph": {
+    "dependencies": [],
+    "calls": [
+      "fill",
+      "charCodeAt",
+      "replace",
+      "endsWith",
+      "floor",
+      "max",
+      "parseInt",
+      "slice",
+      "push",
+      "padStart",
+      "toUpperCase",
+      "toString",
+      "join",
+      "trim",
+      "test",
+      "hexToBytes",
+      "includes",
+      "base64ToBytes"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "bytesToBase64",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "base64ToBytes",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "hexToBytes",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "bytesToHex",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "decodeRomInput",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "1e7838db-8661-48a3-b462-59596b4385b2",
+    "fileHash": "977e3904ffcdfae70eab2ee75e37adfd",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056381501
+}

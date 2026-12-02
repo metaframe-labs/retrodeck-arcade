@@ -1,0 +1,124 @@
+{
+  "file": "src/os/engine/storeSimEngine.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 200,
+    "jsx": false,
+    "imports": 5,
+    "exports": 10,
+    "functions": 10,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "@react-native-async-storage/async-storage",
+      "src/arcade/types.ts",
+      "src/i18n/retroI18n.ts",
+      "src/os/retroOsData.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "catch",
+      "setItem",
+      "stringify",
+      "find",
+      "filter",
+      "includes",
+      "reduce",
+      "max",
+      "toFixed",
+      "pickLang",
+      "cancelStoreDownload",
+      "getStoreCatalogItem",
+      "toUpperCase",
+      "saveInstalledStoreApps",
+      "clampDeskIdx",
+      "getStoreVisibleItems",
+      "getDesktopLabel",
+      "min",
+      "round",
+      "floor",
+      "sin",
+      "onPlaySound",
+      "findIndex"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "saveInstalledStoreApps",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getStoreCatalogItem",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getStoreVisibleItems",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getStoreFreeMbText",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getStorePhaseLabel",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "startStoreDownload",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "cancelStoreDownload",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "uninstallStoreApp",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "tickStoreDownload",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "focusStoreOnApp",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "06088a97-5a51-4f9a-b5ac-3316f7143bbe",
+    "fileHash": "ea7e5633a95cc126970f0653d325f8dd",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796211282575
+}

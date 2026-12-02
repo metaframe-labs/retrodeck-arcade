@@ -1,0 +1,62 @@
+{
+  "file": "src/arcade/games/SnakeGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 597,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnFood",
+      "floor",
+      "random",
+      "some",
+      "addFloatText",
+      "push",
+      "max",
+      "shift",
+      "spawnExplosion",
+      "slice",
+      "unshift",
+      "spawnBonusBug",
+      "pop",
+      "splice",
+      "cos",
+      "sin",
+      "min",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "70d2b851-0d11-4337-9fac-b0bc3f2b62bf",
+    "fileHash": "269164480c89e89dbe2b3e73424f9c31",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796223378374
+}

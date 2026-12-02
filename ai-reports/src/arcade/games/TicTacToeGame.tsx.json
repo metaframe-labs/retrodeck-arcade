@@ -1,0 +1,56 @@
+{
+  "file": "src/arcade/games/TicTacToeGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 298,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak bileşen üretm"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "fill",
+      "Array",
+      "init",
+      "newRound",
+      "some",
+      "filter",
+      "map",
+      "checkWinner",
+      "random",
+      "updateInput",
+      "every",
+      "pickCpuMove",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "fd4fd384-e575-4f69-ad1a-0d5ff5997422",
+    "fileHash": "c830027157aa83245a1a05ceae2bca09",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056362884
+}

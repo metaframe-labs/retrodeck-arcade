@@ -1,0 +1,157 @@
+{
+  "file": "src/os/engine/retroOsAiAndNet.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 893,
+    "jsx": false,
+    "imports": 11,
+    "exports": 6,
+    "functions": 10,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "Çok amaçlı orkestrasyon modülü."
+  },
+  "graph": {
+    "dependencies": [
+      "@react-native-async-storage/async-storage",
+      "src/theme/palettes.ts",
+      "src/arcade/cartridges.ts",
+      "src/audio/RetroAudioEngine.ts",
+      "src/services/somaRadioService.ts",
+      "src/services/byokAiService.ts",
+      "src/os/retroOsData.ts",
+      "src/i18n/retroI18n.ts",
+      "src/os/engine/storeSimEngine.ts",
+      "src/os/engine/autonomousSmsSim.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "filter",
+      "split",
+      "replace",
+      "toLowerCase",
+      "trim",
+      "normalizeWords",
+      "includes",
+      "forEach",
+      "has",
+      "getProviderMeta",
+      "Boolean",
+      "find",
+      "formatSimMoodBadge",
+      "pickLang",
+      "getOrCreatePersonaState",
+      "evaluateMoodAfterUserReply",
+      "selectAutonomousSimTurn",
+      "getHours",
+      "reverse",
+      "slice",
+      "map",
+      "some",
+      "push",
+      "from",
+      "describeSimMoodForPrompt",
+      "random",
+      "floor",
+      "join",
+      "formatClock",
+      "stripMarkdownForLcd",
+      "parseReply",
+      "callBYOKAIChat",
+      "buildUserTurn",
+      "isSmsTooSimilar",
+      "savePersonaHistories",
+      "now",
+      "saveAutonomousSimState",
+      "unshift",
+      "pop",
+      "tOs",
+      "saveSmsList",
+      "playActiveSmsTone",
+      "matchAll",
+      "getIsPro",
+      "getCartridges",
+      "toUpperCase",
+      "isStoreAppInstalled",
+      "setTimeout",
+      "focusStoreOnApp",
+      "onRequestKeyboard"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "normalizeWords",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "isSmsTooSimilar",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "triggerLivePersonaSmsImpl",
+      "type": "function",
+      "async": true,
+      "exported": true
+    },
+    {
+      "name": "buildUserTurn",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "parseReply",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "executeAiActionsImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "sendAiMessageImpl",
+      "type": "function",
+      "async": true,
+      "exported": true
+    },
+    {
+      "name": "sendPictureSmsToAiImpl",
+      "type": "function",
+      "async": true,
+      "exported": true
+    },
+    {
+      "name": "fetchWapPageImpl",
+      "type": "function",
+      "async": true,
+      "exported": true
+    },
+    {
+      "name": "fetchWeatherImpl",
+      "type": "function",
+      "async": true,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "d1747e0f-7e27-4ecd-bb57-4083d87dced2",
+    "fileHash": "7baf942041250ebca77ceb0e7883c6f6",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056392258
+}

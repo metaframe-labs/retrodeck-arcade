@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/TugOfWarGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 310,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak arcade oyun tiplerini ve temaları içerir."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "startMatch",
+      "min",
+      "sin",
+      "now",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "fc956aed-c530-4cbb-b4e2-0fbc111bf9af",
+    "fileHash": "a4fbeab396d2201ba8176b3aa5b3a46a",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056366984
+}

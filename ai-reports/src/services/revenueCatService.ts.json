@@ -1,0 +1,67 @@
+{
+  "file": "src/services/revenueCatService.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 445,
+    "jsx": false,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react-native",
+      "@react-native-async-storage/async-storage",
+      "react-native-purchases",
+      "react-native-purchases-ui"
+    ],
+    "calls": [
+      "getItem",
+      "forEach",
+      "listener",
+      "startsWith",
+      "log",
+      "setLogLevel",
+      "configure",
+      "addCustomerInfoUpdateListener",
+      "updateCustomerInfo",
+      "getCustomerInfo",
+      "warn",
+      "catch",
+      "setItem",
+      "isAnonymous",
+      "logOut",
+      "push",
+      "filter",
+      "getOfferings",
+      "find",
+      "includes",
+      "toLowerCase",
+      "purchasePackage",
+      "then",
+      "presentPaywall",
+      "removeItem",
+      "restorePurchases",
+      "checkProEntitlement",
+      "presentPaywallIfNeeded"
+    ],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "b6a8acf7-ed6e-4710-88cc-e679ac4cd602",
+    "fileHash": "5cd39d698a42badc74675558165e2782",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796212680692
+}

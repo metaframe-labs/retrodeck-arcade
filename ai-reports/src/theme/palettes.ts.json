@@ -1,0 +1,59 @@
+{
+  "file": "src/theme/palettes.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 2483,
+    "jsx": false,
+    "imports": 0,
+    "exports": 3,
+    "functions": 3,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "isPaletteProLocked, getAccentInk ve isLightBackground değerlerini yönetir."
+  },
+  "graph": {
+    "dependencies": [],
+    "calls": [
+      "has",
+      "filter",
+      "replace",
+      "parseInt",
+      "slice",
+      "trim"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "isPaletteProLocked",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getAccentInk",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "isLightBackground",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "2d2800b2-ed57-41ed-a75f-2249aaac8ba0",
+    "fileHash": "e4e9ee0cba0d42c82375bc899b9cd983",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056411462
+}

@@ -92,26 +92,18 @@ export class PyramidHopGame implements ArcadeGameInstance {
       return sound;
     }
 
-    // Pyramid hopping: Up = up-left, Right = up-right, Left = down-left, Down = down-right
+    // Intuitive D-Pad movement on the pyramid
     let nr = this.pr;
     let nc = this.pc;
-    if (input.up && !this.lastUp) { nr = this.pr - 1; nc = this.pc - 1; }
-    else if (input.right && !this.lastRight) { nr = this.pr - 1; nc = this.pc; }
-    else if (input.left && !this.lastLeft) { nr = this.pr + 1; nc = this.pc; }
-    else if (input.down && !this.lastDown) { nr = this.pr + 1; nc = this.pc + 1; }
+    if (input.left && !this.lastLeft) { nc = this.pc - 1; }
+    else if (input.right && !this.lastRight) { nc = this.pc + 1; }
+    else if (input.up && !this.lastUp && this.pr > 0) { nr = this.pr - 1; nc = Math.min(this.pc, nr); }
+    else if (input.down && !this.lastDown && this.pr < PYR_ROWS - 1) { nr = this.pr + 1; nc = this.pc; }
 
     if (nr !== this.pr || nc !== this.pc) {
       if (nr < 0 || nr >= PYR_ROWS || nc < 0 || nc > nr) {
-        // Jumped off the pyramid edge!
-        this.lives--;
-        if (this.lives <= 0) {
-          this.gameOver = true;
-          this.updateInput(input);
-          return 'gameover';
-        }
-        this.pr = 0;
-        this.pc = 0;
-        sound = 'die';
+        // Stay safely on the pyramid edge instead of insta-dying on mispress
+        sound = 'hit';
       } else {
         this.pr = nr;
         this.pc = nc;
@@ -147,7 +139,8 @@ export class PyramidHopGame implements ArcadeGameInstance {
           continue;
         }
       }
-      if (this.orbs.length < 3 && Math.random() < 0.65) {
+      // Never spawn an orb directly on the player's head at (0,0)
+      if (this.orbs.length < 3 && Math.random() < 0.65 && !(this.pr === 0 && this.pc === 0)) {
         this.orbs.push({ id: this.nextId++, r: 0, c: 0 });
       }
     }
@@ -165,6 +158,8 @@ export class PyramidHopGame implements ArcadeGameInstance {
         }
         this.pr = 0;
         this.pc = 0;
+        // Clear nearby orbs so player is never spawn-killed on respawn
+        this.orbs = this.orbs.filter((orb) => orb.r > 1);
         sound = 'die';
       }
     }
@@ -210,6 +205,26 @@ export class PyramidHopGame implements ArcadeGameInstance {
 
     return (
       <View style={StyleSheet.absoluteFill}>
+        {/* Diagonal Control Legend */}
+        {!this.isMenu && (
+          <Text
+            style={{
+              position: 'absolute',
+              top: 5,
+              left: 0,
+              right: 0,
+              textAlign: 'center',
+              fontFamily: 'monospace',
+              fontSize: 8,
+              fontWeight: '900',
+              color: pixelColor,
+              opacity: 0.72,
+            }}
+          >
+            ◀ ▶ ▲ ▼ MOVE • LIGHT ALL CUBES
+          </Text>
+        )}
+
         {/* Pyramid Cubes */}
         {this.lit.map((row, r) =>
           row.map((isOn, c) => {

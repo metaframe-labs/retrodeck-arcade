@@ -78,7 +78,8 @@ export function executePhoneKeyImpl(os: RetroDeckOS, k: string): ArcadeSound | n
     os.callTitle = matched ? matched.name : `CALLING ${num}`;
     os.callSub = matched ? matched.number : 'VOICE LINE ACTIVE';
     os.callTimer = 0;
-    return 'powerup';
+    RetroAudioEngine.playOutgoingRingback();
+    return null;
   }
   if (os.dialBuffer.length < 16) {
     os.dialBuffer += k;
@@ -704,7 +705,7 @@ function resetMultiTap(os: RetroDeckOS) {
         os.callTitle = sel.name;
         os.callSub = sel.number;
         os.callTimer = 0;
-        os.cb.onPlaySound?.('powerup');
+        RetroAudioEngine.playOutgoingRingback();
       }
     }
     return;
@@ -792,6 +793,18 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
   }
   if (os.callState === 'connected') {
     os.callTimer += dt;
+    if (os.callTimer >= 3.4) {
+      RetroAudioEngine.stopNokiaMelody();
+      os.callState = 'info';
+      os.callTitle = os.lang === 'tr' ? 'CEVAP YOK' : 'NO ANSWER';
+      os.callSub = os.lang === 'tr' ? 'LUTFEN DAHA SONRA TEKRAR DENEYIN' : 'PLEASE TRY AGAIN LATER';
+      RetroAudioEngine.speakPhoneOperator(
+        os.lang === 'tr'
+          ? 'Aradığınız kişiye şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyiniz.'
+          : 'The person you are calling is unavailable. Please try again later.',
+        os.lang
+      );
+    }
   }
   if (os.smsBannerTimer > 0) {
     os.smsBannerTimer -= dt;
@@ -942,10 +955,11 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       os.cb.onRequestKeyboard?.(false);
       return 'hit';
     }
-    if (os.melodyPlaying || os.cdAlarmActive || os.callState === 'ringing') {
+    if (os.melodyPlaying || os.cdAlarmActive || os.callState === 'ringing' || os.callState === 'connected' || os.callState === 'info') {
       os.melodyPlaying = false;
       os.cdAlarmActive = false;
       RetroAudioEngine.stopNokiaMelody();
+      RetroAudioEngine.stopPhoneOperator();
     }
     os.callState = 'idle';
     os.smsContactTarget = null;
@@ -1382,6 +1396,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         } else {
           os.callState = 'idle';
           RetroAudioEngine.stopNokiaMelody();
+          RetroAudioEngine.stopPhoneOperator();
           return 'hit';
         }
       }
@@ -1461,7 +1476,8 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       os.callTitle = sel.name;
       os.callSub = sel.number;
       os.callTimer = 0;
-      return 'powerup';
+      RetroAudioEngine.playOutgoingRingback();
+      return null;
     }
     return null;
   }
@@ -1653,7 +1669,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       }
       if (dir === 'down') {
         os.chatClearConfirm = false;
-        os.chatScroll = Math.min(Math.max(0, os.chatLines.length - 6), os.chatScroll + 1);
+        os.chatScroll = Math.min(Math.max(0, os.chatLines.length - 11), os.chatScroll + 1);
         return 'hit';
       }
       if (dir === 'left') {
@@ -2107,7 +2123,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       return 'hit';
     }
     if (dir === 'down') {
-      os.termScroll = Math.min(Math.max(0, os.termOut.length - 6), os.termScroll + 1);
+      os.termScroll = Math.min(Math.max(0, os.termOut.length - 14), os.termScroll + 1);
       return 'hit';
     }
     if (dir === 'left') {
@@ -2294,9 +2310,15 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       return null;
     }
 
-    const totalSetupItems = 13;
-    if (dir === 'up') os.setupIdx = (os.setupIdx + totalSetupItems - 1) % totalSetupItems;
-    if (dir === 'down') os.setupIdx = (os.setupIdx + 1) % totalSetupItems;
+    const totalSetupItems = 16;
+    if (dir === 'up') {
+      os.setupResetConfirm = false;
+      os.setupIdx = (os.setupIdx + totalSetupItems - 1) % totalSetupItems;
+    }
+    if (dir === 'down') {
+      os.setupResetConfirm = false;
+      os.setupIdx = (os.setupIdx + 1) % totalSetupItems;
+    }
     if (dir === 'left' || dir === 'right') {
       if (os.setupIdx === 1) {
         os.cb.onCyclePalette();
@@ -2368,15 +2390,17 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       else if (os.setupIdx === 7) os.toggleLiveAiSms();
       else if (os.setupIdx === 8) os.toggleLang();
       else if (os.setupIdx === 9) os.cb.onOpenCartVault();
-      else if (os.setupIdx === 10) {
+      else if (os.setupIdx === 10) os.cb.onOpenDevCart?.();
+      else if (os.setupIdx === 11) os.cb.onOpenThemePicker?.();
+      else if (os.setupIdx === 12) {
         os.app = 'boot';
         os.bootTimer = 0;
         os.bootChimePlayed = false;
         return null;
-      } else if (os.setupIdx === 11) {
+      } else if (os.setupIdx === 13) {
         openFormatSimulator(os, 0, false);
         return 'explode';
-      } else if (os.setupIdx === 12) {
+      } else if (os.setupIdx === 14) {
         if (!os.otaChecking) {
           os.otaChecking = true;
           os.otaStatusMsg = os.lang === 'tr' ? 'KONTROL EDILIYOR...' : 'CHECKING...';
@@ -2386,6 +2410,13 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
           });
         }
         return 'score';
+      } else if (os.setupIdx === 15) {
+        if (!os.setupResetConfirm) {
+          os.setupResetConfirm = true;
+          return 'hit';
+        }
+        os.resetSettingsToDefaults();
+        return 'powerup';
       }
       return 'powerup';
     }

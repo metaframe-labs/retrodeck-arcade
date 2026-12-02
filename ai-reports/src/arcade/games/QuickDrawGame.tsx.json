@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/QuickDrawGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 284,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak src/arcade/types.ts ile entegre oyun bileşeni."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "startDuel",
+      "random",
+      "max",
+      "round",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "0d2876cf-4ec5-4fa9-b965-be5b09b2e9d5",
+    "fileHash": "161a8c75b92934d42056e04778e19c53",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056345420
+}

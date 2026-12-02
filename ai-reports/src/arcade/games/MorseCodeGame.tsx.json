@@ -1,0 +1,59 @@
+{
+  "file": "src/arcade/games/MorseCodeGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 282,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak fmt entities'"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "nextLetter",
+      "floor",
+      "random",
+      "max",
+      "startsWith",
+      "pushSymbol",
+      "replace",
+      "fmt",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "fmt",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "b3946c11-c909-4c61-b64a-7bb56a5546a2",
+    "fileHash": "0d09591af78f6bbd04f1483d77e66f2e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056334240
+}

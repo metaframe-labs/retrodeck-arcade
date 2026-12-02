@@ -1,0 +1,51 @@
+{
+  "file": "src/arcade/games/HoopsShotGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 378,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak HoopsShotGame"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "resetBall",
+      "min",
+      "cos",
+      "sin",
+      "abs",
+      "ceil",
+      "round",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "a3e91721-4c60-4931-bd8c-2f5d0d1b7f56",
+    "fileHash": "dd455c00ac34e363e5310945c4276bd8",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056317380
+}

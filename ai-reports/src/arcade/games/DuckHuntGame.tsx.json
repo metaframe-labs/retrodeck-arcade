@@ -1,0 +1,53 @@
+{
+  "file": "src/arcade/games/DuckHuntGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 319,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak DuckHuntGame."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnDuck",
+      "random",
+      "cos",
+      "sin",
+      "max",
+      "min",
+      "hypot",
+      "abs",
+      "repeat",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "05a07475-1947-4f80-a25b-7dfe039ed388",
+    "fileHash": "80535da2cc4fe320d516f60cdb203554",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056306814
+}

@@ -1,0 +1,64 @@
+{
+  "file": "src/arcade/games/FroggerGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 723,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanır."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "resetFrog",
+      "spawnLanes",
+      "spawnRowEntities",
+      "push",
+      "updateInputStates",
+      "handleDeath",
+      "round",
+      "indexOf",
+      "floor",
+      "createSparks",
+      "every",
+      "splice",
+      "createExplosion",
+      "random",
+      "cos",
+      "sin",
+      "filter",
+      "ceil",
+      "map",
+      "max",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "ec817f40-4105-45ae-af17-d20980151cef",
+    "fileHash": "54dfb9edabf9699606200d5146e6637e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056309227
+}

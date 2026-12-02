@@ -1,0 +1,50 @@
+{
+  "file": "src/arcade/games/SimonMemoryGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 300,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun geliştir"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "floor",
+      "random",
+      "updateInput",
+      "max",
+      "push",
+      "renderPad",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "2864b8a3-973d-4ae7-a069-d2ffbabf46d9",
+    "fileHash": "07cfea928ab9ea865541e18daec44c43",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056353692
+}

@@ -6,7 +6,7 @@ import { RetroPalette } from '../../theme/palettes';
 const COLS = 10;
 const ROWS = 20;
 const BLOCK_SIZE = 11; // 10 * 11 = 110px width, 20 * 11 = 220px height inside 320x240 arena
-const BOARD_LEFT = 42;
+const BOARD_LEFT = 58;
 const BOARD_TOP = 10;
 
 type TetrominoType = 'I' | 'O' | 'T' | 'S' | 'Z' | 'J' | 'L';

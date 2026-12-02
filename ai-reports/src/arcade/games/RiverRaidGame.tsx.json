@@ -1,0 +1,60 @@
+{
+  "file": "src/arcade/games/RiverRaidGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 768,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak RiverRaidGame"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "ceil",
+      "push",
+      "handleCrash",
+      "max",
+      "floor",
+      "min",
+      "random",
+      "unshift",
+      "pop",
+      "splice",
+      "createExplosion",
+      "getRiverBanksAt",
+      "cos",
+      "sin",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "React.Fragment",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "889a6121-88ff-414a-ae16-75b575def9a2",
+    "fileHash": "d294982d2b754bc12b7841c7102f2e83",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056350391
+}

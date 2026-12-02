@@ -249,8 +249,13 @@ class SomaRadioService {
         }
         if (this.player) {
           try {
-            this.player.pause();
+            if (Platform.OS === 'ios') {
+              this.player.clearLockScreenControls?.();
+            }
+            this.player.pause?.();
+            this.player.remove?.();
           } catch {}
+          this.player = null;
         }
         this.player = this.safeExpoAudio.createAudioPlayer(channel.streamUrl, {
           updateInterval: 1000,
@@ -287,7 +292,9 @@ class SomaRadioService {
     }
     if (this.player) {
       try {
-        this.player.setActiveForLockScreen?.(false);
+        if (Platform.OS === 'ios') {
+          this.player.clearLockScreenControls?.();
+        }
         if (Platform.OS === 'web') {
           this.player.pause();
         } else if (typeof this.player.pause === 'function') {
@@ -325,6 +332,8 @@ class SomaRadioService {
   }
 
   private activateLockScreenControls(channel: SomaChannel) {
+    // Avoid Android expo-audio AudioControlsService / LockScreen native crashes on rapid play/stop
+    if (Platform.OS !== 'ios') return;
     try {
       this.player?.setActiveForLockScreen?.(true, {
         title: this.currentSong?.title || channel.name,

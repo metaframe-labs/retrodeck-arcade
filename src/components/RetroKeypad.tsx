@@ -37,6 +37,8 @@ interface RetroKeypadProps {
   onStartPress?: () => void;
   onHomePress?: () => void;
   onToggleMute?: () => void;
+  bgmEnabled?: boolean;
+  onToggleBgm?: () => void;
 }
 
 /** Minimum press duration (ms) so rapid taps register cleanly */
@@ -104,6 +106,8 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
   onStartPress,
   onHomePress,
   onToggleMute,
+  bgmEnabled = true,
+  onToggleBgm,
 }) => {
   const { tUi } = useTranslation();
   const [pressed, setPressed] = useState<Record<ArcadeButton, boolean>>({
@@ -373,11 +377,34 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
           </Text>
         </Pressable>
 
-        <View style={styles.deckModelStamp}>
-          <View style={[styles.modelDash, { backgroundColor: buttonBorder }]} />
-          <Text style={[styles.modelTxt, { color: defSubColor }]}>RD-CON</Text>
-          <View style={[styles.modelDash, { backgroundColor: buttonBorder }]} />
-        </View>
+        {!osMode && onToggleBgm ? (
+          <Pressable
+            onPress={() => {
+              triggerHaptic();
+              onToggleBgm();
+            }}
+            style={[
+              styles.shoulderBtn,
+              { backgroundColor: buttonBg, borderColor: buttonBorder, paddingHorizontal: 10 },
+              !bgmEnabled && { borderColor: accentColor, backgroundColor: `${accentColor}26` },
+            ]}
+          >
+            <Ionicons
+              name={bgmEnabled ? 'musical-notes' : 'musical-notes-outline'}
+              size={11}
+              color={!bgmEnabled ? accentColor : defIconColor}
+            />
+            <Text style={[styles.shoulderTxt, { color: defTextColor }, !bgmEnabled && { color: accentColor }]}>
+              {bgmEnabled ? 'BGM' : 'BGM OFF'}
+            </Text>
+          </Pressable>
+        ) : (
+          <View style={styles.deckModelStamp}>
+            <View style={[styles.modelDash, { backgroundColor: buttonBorder }]} />
+            <Text style={[styles.modelTxt, { color: defSubColor }]}>RD-CON</Text>
+            <View style={[styles.modelDash, { backgroundColor: buttonBorder }]} />
+          </View>
+        )}
 
         <Pressable
           onPressIn={handleTurboIn}

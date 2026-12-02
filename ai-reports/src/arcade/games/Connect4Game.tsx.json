@@ -1,0 +1,60 @@
+{
+  "file": "src/arcade/games/Connect4Game.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 346,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak Connect4Game."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "newMatch",
+      "from",
+      "fill",
+      "Array",
+      "every",
+      "push",
+      "dropInCol",
+      "checkWin",
+      "sort",
+      "abs",
+      "random",
+      "updateInput",
+      "isBoardFull",
+      "pickCpuCol",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "32e8a3d3-726f-42ea-bdb5-6e12dffdcac2",
+    "fileHash": "9e7a040315a2555a55aec13e920f2eaf",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056302404
+}

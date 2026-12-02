@@ -1,0 +1,51 @@
+{
+  "file": "src/arcade/games/GravityFlipGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 260,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak GravityFlipGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "min",
+      "floor",
+      "max",
+      "push",
+      "random",
+      "splice",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "e7ebcf71-1979-482f-9d2f-53e4681cce5d",
+    "fileHash": "8e3771fea424e15aa1708ee68f18765b",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056313540
+}

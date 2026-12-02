@@ -1,0 +1,60 @@
+{
+  "file": "src/arcade/games/HeliRescueGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 641,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "ceil",
+      "push",
+      "splice",
+      "random",
+      "max",
+      "min",
+      "floor",
+      "shift",
+      "handleCrash",
+      "hypot",
+      "getCaveBoundsAt",
+      "createExplosion",
+      "cos",
+      "sin",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "React.Fragment",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "85effaa2-6b98-42d8-ba31-107030d67ec2",
+    "fileHash": "4beb75bcb3311aa5e947a313ac1edb7d",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796223936794
+}

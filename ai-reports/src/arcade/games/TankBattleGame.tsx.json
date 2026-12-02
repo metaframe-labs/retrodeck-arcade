@@ -1,0 +1,64 @@
+{
+  "file": "src/arcade/games/TankBattleGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 522,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak tank savaşı."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "loadStage",
+      "clear",
+      "forEach",
+      "add",
+      "floor",
+      "has",
+      "push",
+      "isBlocked",
+      "max",
+      "fireBullet",
+      "random",
+      "splice",
+      "delete",
+      "explode",
+      "cos",
+      "sin",
+      "map",
+      "from",
+      "split",
+      "renderTank",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "2628d641-446c-47cd-b280-60d0e9b70ae3",
+    "fileHash": "dc744e3bba0c620729faf00ee32e2fe3",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056361042
+}

@@ -1,0 +1,50 @@
+{
+  "file": "src/arcade/games/MemoryPairsGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 313,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak src/arcade/types.ts ile veri işleyen bileşen."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "dealBoard",
+      "random",
+      "map",
+      "updateInput",
+      "max",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "9d3ad16d-2bf1-41c3-90e6-fa685dfc3636",
+    "fileHash": "dd02a5ab33ab00eca08324f2e67e4e9e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056329311
+}

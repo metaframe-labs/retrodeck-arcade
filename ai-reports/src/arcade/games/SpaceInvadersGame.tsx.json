@@ -1,0 +1,64 @@
+{
+  "file": "src/arcade/games/SpaceInvadersGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 905,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak SpaceInvadersGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "initBunkers",
+      "spawnAlienFleet",
+      "map",
+      "min",
+      "push",
+      "max",
+      "splice",
+      "some",
+      "random",
+      "floor",
+      "filter",
+      "pow",
+      "createExplosion",
+      "get",
+      "set",
+      "from",
+      "values",
+      "createSparks",
+      "cos",
+      "sin",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "24aa52b5-ed18-4547-b334-6dc344f13027",
+    "fileHash": "5dff2f6b933ce951673de40c2490d067",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056357503
+}

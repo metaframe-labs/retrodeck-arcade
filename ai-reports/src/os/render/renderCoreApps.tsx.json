@@ -1,0 +1,215 @@
+{
+  "file": "src/os/render/renderCoreApps.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 6026,
+    "jsx": true,
+    "imports": 14,
+    "exports": 11,
+    "functions": 18,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "expo-constants",
+      "@expo/vector-icons",
+      "src/arcade/cartridges.ts",
+      "src/theme/palettes.ts",
+      "src/audio/RetroAudioEngine.ts",
+      "src/services/somaRadioService.ts",
+      "src/os/retroOsStyles.ts",
+      "src/os/retroOsData.ts",
+      "src/i18n/retroI18n.ts",
+      "src/os/render/winChromeHelper.tsx",
+      "src/os/render/renderNexusDesktop.tsx",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "getHours",
+      "getMinutes",
+      "getSeconds",
+      "map",
+      "from",
+      "cos",
+      "sin",
+      "round",
+      "floor",
+      "getMuted",
+      "getIsPlaying",
+      "getIsPro",
+      "getVisibleDesktopIcons",
+      "max",
+      "min",
+      "ceil",
+      "getActiveWallpaper",
+      "hexWithAlpha",
+      "onPlaySound",
+      "pickLang",
+      "Boolean",
+      "getWallpaperDimOpacity",
+      "renderNexusDesktop",
+      "getWinVariant",
+      "getCartridges",
+      "formatClock",
+      "renderWallBackdrop",
+      "getLiveBadge",
+      "launchDesktopApp",
+      "getDesktopLabel",
+      "renderWinAppIconTile",
+      "getWinStartLeftItems",
+      "getWinStartRightItems",
+      "slice",
+      "stopPropagation",
+      "padStart",
+      "String",
+      "getPaletteId",
+      "replace",
+      "toLowerCase",
+      "trim",
+      "parseInt",
+      "filter",
+      "some",
+      "findIndex",
+      "includes",
+      "find",
+      "push",
+      "abs",
+      "renderPageStrip"
+    ],
+    "renders": [
+      "View",
+      "Text",
+      "Ionicons",
+      "Pressable",
+      "Image",
+      "ScrollView"
+    ]
+  },
+  "entities": [
+    {
+      "name": "renderAnalogDial",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderStatusLeft",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderStatusRight",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderDesktop",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderPageStrip",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderWallBackdrop",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "getLiveBadge",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderArcadeBrowser",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getEntryTitle",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "getEntryTag",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderEntryIcon",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderWallBackdrop",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderSetup",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderWallpapers",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderThemes",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderPro",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderJ2meInfo",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderDeviceInfo",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "7f0689d4-36c7-4ca7-922c-b37d6f7278f8",
+    "fileHash": "1a64ddfed6415e98d2e34149b221cc1d",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796221753449
+}

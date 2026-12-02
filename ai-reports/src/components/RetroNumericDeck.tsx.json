@@ -1,0 +1,140 @@
+{
+  "file": "src/components/RetroNumericDeck.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 653,
+    "jsx": true,
+    "imports": 6,
+    "exports": 1,
+    "functions": 11,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "RetroNumericDeck, react-native ve expo-haptics kullanarak sayısal tuş takımı sunar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "expo-haptics",
+      "@expo/vector-icons",
+      "src/i18n/retroI18n.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "startsWith",
+      "useTranslation",
+      "resolveKeypadSkin",
+      "isLightBackground",
+      "catch",
+      "impactAsync",
+      "onKeySound",
+      "onNav",
+      "tapHaptic",
+      "onPressKey",
+      "notificationAsync",
+      "onControlChange",
+      "handleNav",
+      "onSoftLeft",
+      "renderNaviArrow",
+      "tUi",
+      "onSoftRight",
+      "map",
+      "getKeyRadiusStyle",
+      "handleDigit",
+      "create"
+    ],
+    "renders": [
+      "Pressable",
+      "Text",
+      "View",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "resolveKeypadSkin",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "RetroNumericDeck",
+      "type": "component",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "tapHaptic",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleNav",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleDigit",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleBackspace",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleBack",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleEnd",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleOk",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleCall",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "getKeyRadiusStyle",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderNaviArrow",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "c87acdfe-b106-4cee-a705-36dcd7ec96cb",
+    "fileHash": "3a105f3dbfec4fd58ba186e02556d7a4",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056378760
+}

@@ -18,7 +18,7 @@ export function pushTermLinesImpl(os: RetroDeckOS, lines: string[], showLogo = f
   if (os.termOut.length > 80) {
     os.termOut = os.termOut.slice(os.termOut.length - 80);
   }
-  os.termScroll = Math.max(0, os.termOut.length - 6);
+  os.termScroll = Math.max(0, os.termOut.length - 14);
 }
 
 export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
@@ -44,10 +44,10 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
       [
         'root@retrodeck',
         '------------------',
-        'OS: RetroDeck v1.2',
-        `PAL: ${os.cb.getPaletteName().slice(0, 13)}`,
-        `ROM: ${carts.length} | AI:${meta.shortName}`,
-        `UP: ${Math.floor(os.uptime)}s | 18/64KB`,
+        'OS: RetroDeck OS 1.2',
+        'Kernel: 6.1.0-rd8',
+        `Shell: rdsh (${os.cb.getPaletteName().slice(0, 8)})`,
+        `Up: ${Math.floor(os.uptime)}s | 18/64KB`,
       ],
       true
     );

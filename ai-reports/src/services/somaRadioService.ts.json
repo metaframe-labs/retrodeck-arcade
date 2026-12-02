@@ -1,0 +1,61 @@
+{
+  "file": "src/services/somaRadioService.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 348,
+    "jsx": false,
+    "imports": 1,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react-native",
+      "expo-audio"
+    ],
+    "calls": [
+      "require",
+      "add",
+      "delete",
+      "forEach",
+      "cb",
+      "max",
+      "min",
+      "notify",
+      "playCurrentChannel",
+      "fetchNowPlaying",
+      "stop",
+      "getChannel",
+      "setInterval",
+      "play",
+      "setAudioModeAsync",
+      "clearLockScreenControls",
+      "pause",
+      "remove",
+      "createAudioPlayer",
+      "activateLockScreenControls",
+      "clearInterval",
+      "fetch",
+      "json",
+      "setActiveForLockScreen"
+    ],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "9eaabf98-ae9d-49af-a9a1-ac32b095d272",
+    "fileHash": "aecec01cdf58f47e0317c2be4fea96c5",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796216424482
+}

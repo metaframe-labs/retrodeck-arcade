@@ -1,0 +1,64 @@
+{
+  "file": "src/arcade/games/SudokuMiniGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 308,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak validSet içer"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "generateBoard",
+      "sort",
+      "random",
+      "map",
+      "from",
+      "fill",
+      "Array",
+      "min",
+      "has",
+      "validSet",
+      "updateInput",
+      "isValidComplete",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "validSet",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "ff27cc70-c6ea-4e99-a11f-644d91ddf896",
+    "fileHash": "dfc1f333bf6c56afdb8e2a0e10233da3",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056359429
+}

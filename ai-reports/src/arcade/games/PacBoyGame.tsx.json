@@ -1,0 +1,72 @@
+{
+  "file": "src/arcade/games/PacBoyGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 942,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak PacBoyGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "loadMaze",
+      "resetPositions",
+      "clear",
+      "add",
+      "has",
+      "splice",
+      "forEach",
+      "movePacman",
+      "abs",
+      "sin",
+      "now",
+      "round",
+      "delete",
+      "moveGhosts",
+      "hypot",
+      "createSparks",
+      "createExplosion",
+      "isWall",
+      "sign",
+      "filter",
+      "random",
+      "sort",
+      "push",
+      "cos",
+      "map",
+      "from",
+      "split",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "25a24013-41ee-473b-b7e1-981a611b55e4",
+    "fileHash": "22c42650a2d6db7a807eb2b0ff1e2505",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056335763
+}

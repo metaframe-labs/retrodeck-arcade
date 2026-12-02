@@ -1,0 +1,58 @@
+{
+  "file": "src/arcade/games/MastermindGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 326,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak Mastermind oyununu görüntüleyen bileşen."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "newCode",
+      "from",
+      "floor",
+      "random",
+      "fill",
+      "Array",
+      "min",
+      "updateInput",
+      "evaluate",
+      "push",
+      "max",
+      "join",
+      "map",
+      "repeat",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "91073fbd-0947-4dd9-88c1-05f67034c738",
+    "fileHash": "54c8a8b6182299b014825046df71acd8",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056325937
+}

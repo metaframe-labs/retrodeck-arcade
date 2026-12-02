@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/HiLoCardsGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 305,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak HiLoCardsGame"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "floor",
+      "random",
+      "updateInput",
+      "guess",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "be493c1f-f1c1-4898-a7bf-2ab0dd52524b",
+    "fileHash": "cf42cef5b05d7f824bbe025c63851ca4",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056316485
+}

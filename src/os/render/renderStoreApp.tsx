@@ -66,7 +66,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
   if (isWinUiActive(os)) {
     const variant = getWinVariant(os);
     const exp = getWinExplorerPalette(variant);
-    const WIN_PAGE_SIZE = 7; // 2-column windowed cards, with up to four rows
+    const WIN_PAGE_SIZE = 6; // 2-column x 3-row clean grid (no empty odd slot)
     const curPage = Math.floor(safeIdx / WIN_PAGE_SIZE);
     const pageStart = curPage * WIN_PAGE_SIZE;
     const totalPages = Math.max(1, Math.ceil(items.length / WIN_PAGE_SIZE));
@@ -355,9 +355,9 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
     );
   }
 
-  const PAGE_SIZE = 6;
+  const PAGE_SIZE = 3;
   const maxStart = Math.max(0, items.length - PAGE_SIZE);
-  const startIdx = Math.max(0, Math.min(safeIdx - 2, maxStart));
+  const startIdx = Math.max(0, Math.min(safeIdx - 1, maxStart));
   const visibleRows = items.slice(startIdx, startIdx + PAGE_SIZE);
 
   return (
@@ -369,18 +369,18 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
           justifyContent: 'space-between',
           alignItems: 'center',
           backgroundColor: fg,
-          paddingHorizontal: 5,
+          paddingHorizontal: 6,
           paddingVertical: 2,
         }}
       >
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-          <Ionicons name="storefront" size={10} color={bg} />
-          <Text style={{ fontFamily: MONO_FONT, fontSize: 8.5, fontWeight: '900', color: bg }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+          <Ionicons name="storefront" size={11} color={bg} />
+          <Text style={{ fontFamily: MONO_FONT, fontSize: 9, fontWeight: '900', color: bg }}>
             {pickLang(L, 'RD APP STORE', 'RD MAGAZA')}
           </Text>
         </View>
-        <Text style={{ fontFamily: MONO_FONT, fontSize: 7.5, fontWeight: '900', color: bg }}>
-          {pickLang(L, `FREE ${freeMb}`, `BOS ${freeMb}`)}
+        <Text style={{ fontFamily: MONO_FONT, fontSize: 8, fontWeight: '900', color: bg }}>
+          {safeIdx + 1}/{Math.max(1, items.length)} • {freeMb}
         </Text>
       </View>
 
@@ -405,7 +405,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
           <Text
             style={[
               styles.aiTabTxt,
-              { fontSize: 7.8, color: os.storeTab === 'browse' ? bg : fg },
+              { fontSize: 8.2, color: os.storeTab === 'browse' ? bg : fg },
             ]}
           >
             {pickLang(L, `1.CATALOG (${STORE_CATALOG.length})`, `1.KATALOG (${STORE_CATALOG.length})`)}
@@ -431,7 +431,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
           <Text
             style={[
               styles.aiTabTxt,
-              { fontSize: 7.8, color: os.storeTab === 'installed' ? bg : fg },
+              { fontSize: 8.2, color: os.storeTab === 'installed' ? bg : fg },
             ]}
           >
             {pickLang(L, `2.INSTALLED (${installedCount})`, `2.YUKLU (${installedCount})`)}
@@ -440,7 +440,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
       </View>
 
       {/* Package List */}
-      <View style={{ flex: 1, justifyContent: items.length === 0 ? 'center' : 'flex-start', gap: 1.5, overflow: 'hidden' }}>
+      <View style={{ flex: 1, justifyContent: items.length === 0 ? 'center' : 'flex-start', gap: 3 }}>
         {items.length === 0 ? (
           <View
             style={{
@@ -497,69 +497,70 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
                   }
                 }}
                 style={{
+                  flex: 1,
                   flexDirection: 'row',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  paddingHorizontal: 5,
-                  paddingVertical: 1.5,
-                  borderWidth: 1,
+                  paddingHorizontal: 7,
+                  paddingVertical: 2,
+                  borderWidth: sel ? 1.5 : 1,
                   borderColor: fg,
                   backgroundColor: sel ? fg : 'transparent',
                 }}
               >
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flex: 1, marginRight: 4 }}>
-                  <Text style={{ fontFamily: MONO_FONT, fontSize: 8, fontWeight: '900', color: rowInk }}>
-                    {sel ? '▶' : ' '}
-                  </Text>
-                  <Ionicons name={item.icon} size={11} color={rowInk} />
-                  <Text
-                    style={{
-                      fontFamily: MONO_FONT,
-                      fontSize: 8.5,
-                      fontWeight: '900',
-                      color: rowInk,
-                      flex: 1,
-                    }}
-                    numberOfLines={1}
-                  >
-                    {pickLang(L, item.titleEn, item.titleTr)}
-                  </Text>
-                </View>
-
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                  <Text
-                    style={{
-                      fontFamily: MONO_FONT,
-                      fontSize: 7,
-                      fontWeight: '800',
-                      color: rowInk,
-                      opacity: 0.8,
-                    }}
-                  >
-                    {item.sizeKb}K
-                  </Text>
-                  <View
-                    style={{
-                      borderWidth: 1,
-                      borderColor: rowInk,
-                      backgroundColor: isInstalled || isDownloading ? rowInk : 'transparent',
-                      paddingHorizontal: 4,
-                      paddingVertical: 0.5,
-                      minWidth: 34,
-                      alignItems: 'center',
-                    }}
-                  >
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1, marginRight: 6 }}>
+                  <Ionicons name={item.icon} size={14} color={rowInk} />
+                  <View style={{ flex: 1, justifyContent: 'center' }}>
                     <Text
                       style={{
                         fontFamily: MONO_FONT,
-                        fontSize: 7,
+                        fontSize: 9.8,
+                        lineHeight: 12,
                         fontWeight: '900',
-                        color: isInstalled || isDownloading ? (sel ? fg : bg) : rowInk,
+                        color: rowInk,
                       }}
+                      numberOfLines={1}
                     >
-                      {badgeText}
+                      {pickLang(L, item.titleEn, item.titleTr)}
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: MONO_FONT,
+                        fontSize: 7.4,
+                        lineHeight: 10,
+                        fontWeight: '700',
+                        color: rowInk,
+                        opacity: 0.78,
+                      }}
+                      numberOfLines={1}
+                    >
+                      {pickLang(L, item.categoryEn, item.categoryTr)} • {item.sizeKb} KB
                     </Text>
                   </View>
+                </View>
+
+                <View
+                  style={{
+                    borderWidth: 1.2,
+                    borderColor: rowInk,
+                    backgroundColor: isInstalled || isDownloading ? rowInk : 'transparent',
+                    paddingHorizontal: 5,
+                    paddingVertical: 1.5,
+                    minWidth: 42,
+                    alignItems: 'center',
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontFamily: MONO_FONT,
+                      fontSize: 8,
+                      fontWeight: '900',
+                      color: isInstalled || isDownloading ? (sel ? fg : bg) : rowInk,
+                      fontVariant: ['tabular-nums'],
+                    }}
+                  >
+                    {badgeText}
+                  </Text>
                 </View>
               </Pressable>
             );
@@ -571,6 +572,8 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
       {dl ? (
         <View
           style={{
+            minHeight: 44,
+            justifyContent: 'center',
             borderWidth: 1.5,
             borderColor: fg,
             backgroundColor: hexWithAlpha(fg, 0.08),
@@ -580,11 +583,11 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
           }}
         >
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ fontFamily: MONO_FONT, fontSize: 7.5, fontWeight: '900', color: fg }} numberOfLines={1}>
+            <Text style={{ flex: 1, marginRight: 6, fontFamily: MONO_FONT, fontSize: 7.5, fontWeight: '900', color: fg }} numberOfLines={1}>
               {dlMeta ? pickLang(L, dlMeta.titleEn, dlMeta.titleTr) : dl.appId.toUpperCase()}
             </Text>
-            <Text style={{ fontFamily: MONO_FONT, fontSize: 7.5, fontWeight: '900', color: fg }}>
-              {dlPct}% {dl.speedKbps > 0 ? `• ${dl.speedKbps}KB/s` : ''}
+            <Text style={{ fontFamily: MONO_FONT, fontSize: 7.5, fontWeight: '900', color: fg, fontVariant: ['tabular-nums'] }}>
+              {String(dlPct).padStart(3, ' ')}%{dl.speedKbps > 0 ? ` • ${String(dl.speedKbps).padStart(2, ' ')}KB/s` : ''}
             </Text>
           </View>
 
@@ -595,6 +598,7 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
               borderColor: fg,
               backgroundColor: bg,
               padding: 1,
+              overflow: 'hidden',
             }}
           >
             <View
@@ -607,8 +611,8 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
           </View>
 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ fontFamily: MONO_FONT, fontSize: 6.8, fontWeight: '800', color: fg }} numberOfLines={1}>
-              {getStorePhaseLabel(dl.phase, L)} ({dl.downloadedKb}/{dl.totalKb}KB)
+            <Text style={{ flex: 1, marginRight: 6, fontFamily: MONO_FONT, fontSize: 6.8, fontWeight: '800', color: fg, fontVariant: ['tabular-nums'] }} numberOfLines={1}>
+              {getStorePhaseLabel(dl.phase, L)} ({String(dl.downloadedKb).padStart(3, ' ')}/{dl.totalKb}KB)
             </Text>
             {selected?.id === dl.appId && (
               <Text style={{ fontFamily: MONO_FONT, fontSize: 6.8, fontWeight: '900', color: fg }}>
@@ -620,6 +624,8 @@ export function renderStoreApp(os: RetroDeckOS, fg: string, bg: string): React.R
       ) : selected ? (
         <View
           style={{
+            minHeight: 44,
+            justifyContent: 'center',
             borderWidth: 1,
             borderColor: fg,
             paddingHorizontal: 5,

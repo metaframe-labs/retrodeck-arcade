@@ -1,0 +1,64 @@
+{
+  "file": "src/arcade/games/BombermanGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 482,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak BombermanGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "buildStage",
+      "clear",
+      "add",
+      "random",
+      "min",
+      "floor",
+      "has",
+      "push",
+      "some",
+      "delete",
+      "max",
+      "isWalkable",
+      "splice",
+      "detonateBomb",
+      "round",
+      "filter",
+      "hypot",
+      "map",
+      "from",
+      "split",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "2bfb6a9b-b9fe-43aa-8de7-cecebf4565d3",
+    "fileHash": "0fee358cdb085a4f4f8190bd1f6efb55",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056289667
+}

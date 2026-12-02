@@ -1,0 +1,161 @@
+{
+  "file": "src/os/render/renderLockScreen.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 1150,
+    "jsx": true,
+    "imports": 9,
+    "exports": 1,
+    "functions": 12,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "Farklı kilit ekranı temalarını ve etkileşimlerini render eden bileşen."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/i18n/retroI18n.ts",
+      "src/os/retroOsData.ts",
+      "src/os/retroOsStyles.ts",
+      "src/os/render/renderCoreApps.tsx",
+      "src/os/render/winChromeHelper.tsx",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "padStart",
+      "String",
+      "getHours",
+      "getMinutes",
+      "getSeconds",
+      "getDay",
+      "getDate",
+      "getMonth",
+      "getFullYear",
+      "getPaletteId",
+      "isWinUiActive",
+      "startsWith",
+      "getWinVariant",
+      "onPlaySound",
+      "getActiveWallpaper",
+      "max",
+      "getWallpaperDimOpacity",
+      "replace",
+      "tOs",
+      "round",
+      "sin",
+      "renderLockWallpaper",
+      "hexWithAlpha",
+      "pickLang",
+      "renderLockSmsBadge",
+      "handleLockInteraction",
+      "toFixed",
+      "renderStatusLeft",
+      "renderStatusRight",
+      "renderAnalogDial",
+      "resolveLockKind",
+      "getLockClockInfo",
+      "renderNexusLock",
+      "renderMacOsLock",
+      "renderSciFiLock",
+      "renderConsoleLock",
+      "renderWinLock",
+      "renderNokiaLock"
+    ],
+    "renders": [
+      "Image",
+      "View",
+      "Ionicons",
+      "Text",
+      "Pressable"
+    ]
+  },
+  "entities": [
+    {
+      "name": "getLockClockInfo",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "resolveLockKind",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleLockInteraction",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderLockWallpaper",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderLockSmsBadge",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderNexusLock",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderWinLock",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderMacOsLock",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderSciFiLock",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderConsoleLock",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderNokiaLock",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderLockScreen",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "705800be-cf48-435f-8af6-c4a7a2934811",
+    "fileHash": "ee3619acd6671dfa2e8689ad71259964",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056399377
+}

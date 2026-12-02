@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/DodgeRainGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 263,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak DodgeRainGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "max",
+      "min",
+      "random",
+      "push",
+      "splice",
+      "abs",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "9c4a8b7e-0b73-4150-b2f0-9e1708a2e537",
+    "fileHash": "0540b5a185f160c66e9f3f7f1cec9def",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056305827
+}

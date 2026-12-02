@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/PongGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 362,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak PongGame.tsx."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "serveBall",
+      "random",
+      "cos",
+      "sin",
+      "max",
+      "min",
+      "abs",
+      "sign",
+      "hypot",
+      "push",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "7c528ac2-914d-4b34-8ded-286c2b6de97e",
+    "fileHash": "199c7a87c53bb1bc2eed534fb9d58a43",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056342338
+}

@@ -14,7 +14,7 @@ const RANKS = [
   { r: '5', v: 5 }, { r: '6', v: 6 }, { r: '7', v: 7 }, { r: '8', v: 8 },
   { r: '9', v: 9 }, { r: '10', v: 10 }, { r: 'J', v: 10 }, { r: 'Q', v: 10 }, { r: 'K', v: 10 },
 ];
-const SUITS = ['♠', '♣', '♦', '♥'];
+const SUITS = ['♠\uFE0E', '♣\uFE0E', '◆', '♡'];
 
 export class BlackjackGame implements ArcadeGameInstance {
   private deck: Card[] = [];

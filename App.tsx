@@ -90,6 +90,7 @@ function RetroDeckConsole() {
   isProRef.current = isPro;
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(() => RetroAudioEngine.getMuted());
+  const [bgmEnabled, setBgmEnabled] = useState(() => RetroAudioEngine.getBgmEnabled());
   const [isBeeping, setIsBeeping] = useState(false);
   const [deckMode, setDeckMode] = useState<'pad' | 'num' | 'kbd'>('pad');
   const [, setKbdTick] = useState(0);
@@ -273,6 +274,34 @@ function RetroDeckConsole() {
     });
     return () => sub.remove();
   }, [exitJ2meToDesktop]);
+
+  // Background 8-bit chiptune music during active arcade gameplay
+  const shouldPlayGameBgm =
+    !osMode &&
+    !j2meJarPath &&
+    !isPaused &&
+    !cartridgeReady &&
+    !stats.gameOver &&
+    !stats.isMenu &&
+    !bayVisible &&
+    !devCartVisible &&
+    !themeModalVisible &&
+    !isMuted &&
+    bgmEnabled;
+
+  useEffect(() => {
+    if (shouldPlayGameBgm) {
+      RetroAudioEngine.startGameBgm(activeCart.id);
+    } else {
+      RetroAudioEngine.stopGameBgm();
+    }
+  }, [shouldPlayGameBgm, activeCart.id]);
+
+  useEffect(() => {
+    return () => {
+      RetroAudioEngine.stopGameBgm();
+    };
+  }, []);
 
   // 60 FPS Fixed-Timestep Engine Loop
   useEffect(() => {
@@ -606,6 +635,14 @@ function RetroDeckConsole() {
         }
       },
       onOpenCartVault: () => setBayVisible(true),
+      onOpenDevCart: () => handleOpenDevCart(),
+      onOpenThemePicker: () => setThemeModalVisible(true),
+      onResetConsoleSettings: () => {
+        setTempPaletteOverride(null);
+        setPaletteId('gameboy');
+        setScanlines(false);
+        AsyncStorage.multiRemove([PALETTE_STORAGE_KEY, SCANLINES_STORAGE_KEY]).catch(() => {});
+      },
       onCyclePalette: () => handleCyclePalette(),
       onSelectPalette: (id) => handleSelectPalette(id),
       onSetTemporaryPalette: (temp) => setTempPaletteOverride(temp),
@@ -704,6 +741,12 @@ function RetroDeckConsole() {
     const next = !RetroAudioEngine.getMuted();
     RetroAudioEngine.setMuted(next);
     setIsMuted(next);
+  }, []);
+
+  const handleToggleBgm = useCallback(() => {
+    const next = !RetroAudioEngine.getBgmEnabled();
+    RetroAudioEngine.setBgmEnabled(next);
+    setBgmEnabled(next);
   }, []);
 
   const handleSelectPress = useCallback(() => {
@@ -865,10 +908,17 @@ function RetroDeckConsole() {
 
               <Pressable
                 onPress={() => setBayVisible(true)}
-                style={[styles.cartBtn, { backgroundColor: palette.bezelAccent }]}
+                style={[
+                  styles.cartBtn,
+                  {
+                    backgroundColor: palette.surfaceBg,
+                    borderWidth: 1,
+                    borderColor: `${palette.bezelAccent}66`,
+                  },
+                ]}
               >
-                <Ionicons name="albums" size={14} color={getAccentInk(palette.bezelAccent)} />
-                <Text style={[styles.cartBtnText, { color: getAccentInk(palette.bezelAccent) }]}>
+                <Ionicons name="albums-outline" size={14} color={palette.bezelAccent} />
+                <Text style={[styles.cartBtnText, { color: palette.bezelAccent }]}>
                   {tUi('carts')}
                 </Text>
               </Pressable>
@@ -1169,6 +1219,8 @@ function RetroDeckConsole() {
                 onStartPress={handleStartPress}
                 onHomePress={handleHomePress}
                 onToggleMute={handleToggleMute}
+                bgmEnabled={bgmEnabled}
+                onToggleBgm={handleToggleBgm}
               />
             )}
           </View>
@@ -1180,6 +1232,8 @@ function RetroDeckConsole() {
         visible={bayVisible}
         animationType="slide"
         transparent={false}
+        statusBarTranslucent
+        navigationBarTranslucent
         onRequestClose={() => setBayVisible(false)}
       >
         <View style={[styles.root, { backgroundColor: palette.chassisBg }]}>

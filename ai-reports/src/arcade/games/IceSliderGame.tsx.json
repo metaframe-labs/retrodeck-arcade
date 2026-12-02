@@ -1,0 +1,49 @@
+{
+  "file": "src/arcade/games/IceSliderGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 346,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak IceSliderGame"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "loadLevel",
+      "map",
+      "has",
+      "max",
+      "from",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "b5867e20-f541-42ba-a276-ba60766df196",
+    "fileHash": "7c1bd8d4fcfb54a8dbfa6065c1fb0791",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056319125
+}

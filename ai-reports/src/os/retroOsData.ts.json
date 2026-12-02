@@ -1,0 +1,175 @@
+{
+  "file": "src/os/retroOsData.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 2386,
+    "jsx": false,
+    "imports": 2,
+    "exports": 11,
+    "functions": 11,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "@expo/vector-icons",
+      "src/i18n/retroI18n.ts",
+      "assets/postcards/istanbul.jpg",
+      "assets/postcards/cappadocia.jpg",
+      "assets/postcards/paris.jpg",
+      "assets/postcards/tokyo.jpg",
+      "assets/postcards/venice.jpg",
+      "assets/postcards/nyc.jpg",
+      "assets/postcards/sakura.jpg",
+      "assets/postcards/aurora.jpg",
+      "assets/postcards/egypt.jpg",
+      "assets/postcards/beach.jpg",
+      "assets/postcards/mountains.jpg",
+      "assets/postcards/space.jpg",
+      "assets/postcards/campfire.jpg",
+      "assets/postcards/london.jpg",
+      "assets/postcards/santorini.jpg",
+      "assets/postcards/cybercity.jpg",
+      "assets/postcards/bliss_meadow.jpg",
+      "assets/postcards/win7_aero.jpg",
+      "assets/postcards/lofi_room.jpg",
+      "assets/postcards/synth_highway.jpg",
+      "assets/postcards/underwater.jpg",
+      "assets/postcards/autumn_shrine.jpg",
+      "assets/postcards/train_coast.jpg",
+      "assets/postcards/neon_ramen.jpg",
+      "assets/postcards/fantasy_castle.jpg",
+      "assets/postcards/winter_cabin.jpg",
+      "assets/postcards/space_station.jpg",
+      "assets/postcards/volcano_lava.jpg",
+      "assets/postcards/retro_diner.jpg",
+      "assets/postcards/retro_diner_2.jpg",
+      "assets/postcards/desert_oasis.jpg",
+      "assets/postcards/seoul_rain.jpg",
+      "assets/postcards/floating_islands.jpg",
+      "assets/postcards/alpine_train.jpg",
+      "assets/postcards/amsterdam_rain.jpg",
+      "assets/postcards/crystal_cavern.jpg",
+      "assets/postcards/torii_ruins.jpg",
+      "assets/postcards/hongkong_neon.jpg",
+      "assets/postcards/istanbul_sunset.jpg",
+      "assets/postcards/marrakech_sunset.jpg",
+      "assets/postcards/cyber_desk.jpg",
+      "assets/postcards/prague_dusk.jpg",
+      "assets/postcards/reykjavik_aurora.jpg",
+      "assets/postcards/rio_sunset.jpg",
+      "assets/postcards/rome_cafe.jpg",
+      "assets/postcards/santorini_terrace.jpg",
+      "assets/postcards/tokyo_sakura.jpg",
+      "assets/postcards/venice_terrace.jpg",
+      "assets/postcards/nyc_rain.jpg",
+      "assets/postcards/lakeside_cafe.jpg",
+      "assets/postcards/busan_neon.jpg",
+      "assets/postcards/pixel_mona_lisa.jpg"
+    ],
+    "calls": [
+      "includes",
+      "findIndex",
+      "replace",
+      "trim",
+      "max",
+      "min",
+      "parseInt",
+      "slice",
+      "isNaN",
+      "round",
+      "push",
+      "map",
+      "buildPixelSpans",
+      "filter",
+      "split",
+      "wrapTextLines",
+      "require",
+      "stripEmojis",
+      "stripMarkdownForLcd"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "isStartupSoundProLocked",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "menuStyleCategoryIdx",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "isMenuStyleProLocked",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "isWallpaperProLocked",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "hexWithAlpha",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "buildPixelSpans",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "decodeWmoWeather",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "parseHtmlToWapLines",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "stripEmojis",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "stripMarkdownForLcd",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "wrapTextLines",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "354b2688-9958-427a-b5ac-7e16b338a181",
+    "fileHash": "5dab02af8f7817142367050c794a5dbd",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796227366821
+}

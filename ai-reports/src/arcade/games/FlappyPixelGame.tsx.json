@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/FlappyPixelGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 286,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak FlappyPixelGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "min",
+      "max",
+      "floor",
+      "random",
+      "push",
+      "splice",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "React.Fragment",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "c5b4b1d5-5497-4d19-86ac-64999bfd3f04",
+    "fileHash": "11cd350511606238a25c1c7b35a52a35",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056308316
+}

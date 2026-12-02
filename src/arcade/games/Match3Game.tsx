@@ -10,7 +10,7 @@ const BOARD_SIZE = SIZE * CELL; // 186
 const BX = Math.floor((ARENA_W - BOARD_SIZE) / 2);
 const BY = 38;
 
-const GEMS = ['★', '♦', '●', '▲', '■'];
+const GEMS = ['★', '◆', '●', '▲', '■'];
 
 export class Match3Game implements ArcadeGameInstance {
   private grid: number[][] = [];

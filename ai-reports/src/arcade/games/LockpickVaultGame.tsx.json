@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/LockpickVaultGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 275,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak LockpickVaultGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupVault",
+      "max",
+      "pickNewTarget",
+      "normAngle",
+      "random",
+      "abs",
+      "cos",
+      "sin",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "b3fc8029-ef95-4256-9ecc-d52582048914",
+    "fileHash": "b03d6547a55f96813d0c170e5ecc0ec4",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056324159
+}

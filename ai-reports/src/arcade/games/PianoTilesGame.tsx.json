@@ -1,0 +1,70 @@
+{
+  "file": "src/arcade/games/PianoTilesGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 488,
+    "jsx": true,
+    "imports": 5,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts",
+      "src/audio/RetroAudioEngine.ts"
+    ],
+    "calls": [
+      "floor",
+      "toUpperCase",
+      "replace",
+      "init",
+      "random",
+      "nextNoteToken",
+      "push",
+      "pickLane",
+      "formatNoteLabel",
+      "filter",
+      "sort",
+      "playNokiaNote",
+      "updateInput",
+      "max",
+      "pressLane",
+      "min",
+      "splice",
+      "round",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "formatNoteLabel",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "5b10c338-521e-450f-a544-156f0a2f605b",
+    "fileHash": "8eaca8f2f0d798b2f3d34861b968c032",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796229423090
+}

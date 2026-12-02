@@ -1,0 +1,62 @@
+{
+  "file": "src/arcade/games/CentipedeGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 361,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak CentipedeGame"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "clear",
+      "floor",
+      "random",
+      "set",
+      "spawnCentipede",
+      "min",
+      "push",
+      "max",
+      "round",
+      "has",
+      "hypot",
+      "splice",
+      "get",
+      "delete",
+      "map",
+      "from",
+      "entries",
+      "split",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "673ac379-536d-4224-b069-301477b85d7c",
+    "fileHash": "cd764d94dd905f42954530db566c0ef9",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056299633
+}

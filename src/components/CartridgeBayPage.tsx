@@ -8,6 +8,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -227,13 +228,23 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
   );
   const arcadeCount = cartridges.length - nokiaCount;
 
+  const [searchQuery, setSearchQuery] = useState('');
   const filteredCartridges = useMemo(() => {
     if (filter === 'JARS') return [];
-    if (filter === 'FAVS') return cartridges.filter((cart) => favSet.has(cart.id));
-    if (filter === 'NOKIA') return cartridges.filter((cart) => cart.genre.includes('NOKIA'));
-    if (filter === 'ARCADE') return cartridges.filter((cart) => !cart.genre.includes('NOKIA'));
-    return cartridges;
-  }, [cartridges, filter, favSet]);
+    let list = cartridges;
+    if (filter === 'FAVS') list = cartridges.filter((cart) => favSet.has(cart.id));
+    else if (filter === 'NOKIA') list = cartridges.filter((cart) => cart.genre.includes('NOKIA'));
+    else if (filter === 'ARCADE') list = cartridges.filter((cart) => !cart.genre.includes('NOKIA'));
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(
+      (cart) =>
+        cart.title.toLowerCase().includes(q) ||
+        cart.genre.toLowerCase().includes(q) ||
+        cart.subtitle.toLowerCase().includes(q) ||
+        cart.id.toLowerCase().includes(q)
+    );
+  }, [cartridges, filter, favSet, searchQuery]);
 
   const renderItem: ListRenderItem<ArcadeCartridgeDef> = useCallback(
     ({ item }) => (
@@ -350,9 +361,18 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
   }, [accentColor, accentText, cardInk, cardMutedInk, confirmDeleteJar, filter, isPro, jarGames, onDeleteJarGame, onOpenDevCart, onSelectJarGame, palette.deckBg, translateUi]);
 
   return (
-    <View style={[styles.page, { paddingTop: Math.max(insets.top, 14) + 6, backgroundColor: palette.chassisBg }]}>
-      {/* Top Navigation Bar */}
-      <View style={[styles.navBar, { borderBottomColor: palette.surfaceBorder, backgroundColor: palette.deckBg }]}>
+    <View style={[styles.page, { backgroundColor: palette.chassisBg }]}>
+      {/* Top Navigation Bar (extends seamlessly behind status bar) */}
+      <View
+        style={[
+          styles.navBar,
+          {
+            paddingTop: Math.max(insets.top, 14) + 8,
+            borderBottomColor: palette.surfaceBorder,
+            backgroundColor: palette.deckBg,
+          },
+        ]}
+      >
         <Pressable onPress={onBack} style={[styles.backBtn, { backgroundColor: palette.buttonBg, borderColor: palette.buttonBorder }]}>
           <Ionicons name="arrow-back" size={18} color={pageInk} />
           <Text style={[styles.backBtnText, { color: pageInk }]}>{translateUi('vaultBack')}</Text>
@@ -369,6 +389,55 @@ export const CartridgeBayPage: React.FC<CartridgeBayPageProps> = ({
           <Text style={[styles.countText, { color: accentText }]}>
             {translateUi('vaultCount', { count: cartridges.length })}
           </Text>
+        </View>
+      </View>
+
+      {/* Instant Game Search Bar */}
+      <View
+        style={{
+          paddingHorizontal: 14,
+          paddingVertical: 8,
+          borderBottomWidth: 1,
+          borderBottomColor: palette.surfaceBorder,
+          backgroundColor: palette.surfaceBg,
+        }}
+      >
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+            paddingHorizontal: 10,
+            height: 36,
+            borderRadius: 8,
+            borderWidth: 1,
+            borderColor: searchQuery ? accentColor : palette.buttonBorder,
+            backgroundColor: palette.deckBg,
+          }}
+        >
+          <Ionicons name="search" size={16} color={searchQuery ? accentText : pageMutedInk} />
+          <TextInput
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholder={lang === 'tr' ? 'Oyun ara (örn: pinball, tron, boks)...' : 'Search games (e.g. pinball, tron, boxing)...'}
+            placeholderTextColor={pageMutedInk}
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="search"
+            style={{
+              flex: 1,
+              color: pageInk,
+              fontFamily: 'monospace',
+              fontSize: 12,
+              fontWeight: '700',
+              paddingVertical: 0,
+            }}
+          />
+          {searchQuery.length > 0 && (
+            <Pressable hitSlop={8} onPress={() => setSearchQuery('')}>
+              <Ionicons name="close-circle" size={16} color={pageMutedInk} />
+            </Pressable>
+          )}
         </View>
       </View>
 

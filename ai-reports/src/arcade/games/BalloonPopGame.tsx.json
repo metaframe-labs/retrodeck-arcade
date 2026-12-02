@@ -1,0 +1,54 @@
+{
+  "file": "src/arcade/games/BalloonPopGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 325,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak BalloonPop'u."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "random",
+      "push",
+      "max",
+      "min",
+      "spawnBalloon",
+      "sin",
+      "splice",
+      "hypot",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "8bf41e20-7860-4507-b070-ce9b40b61d9d",
+    "fileHash": "9473b2bca1e25cb69c5a01f8f5cfad99",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056286964
+}

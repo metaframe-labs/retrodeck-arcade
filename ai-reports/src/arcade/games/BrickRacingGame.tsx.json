@@ -1,0 +1,59 @@
+{
+  "file": "src/arcade/games/BrickRacingGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 420,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak BrickRacingGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "updateInput",
+      "min",
+      "floor",
+      "max",
+      "random",
+      "push",
+      "filter",
+      "splice",
+      "abs",
+      "createExplosion",
+      "cos",
+      "sin",
+      "map",
+      "renderBrickCar",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "React.Fragment",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "add38365-06fe-4e47-81d3-95f7d801b876",
+    "fileHash": "06dca40d3ea4f53d5fe13fea505ecd0a",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056294719
+}

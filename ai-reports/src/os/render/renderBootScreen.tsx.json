@@ -1,0 +1,56 @@
+{
+  "file": "src/os/render/renderBootScreen.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 149,
+    "jsx": true,
+    "imports": 4,
+    "exports": 1,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/i18n/retroI18n.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "min",
+      "pow",
+      "round",
+      "getIsPro",
+      "tOs",
+      "getCartridges",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "renderBootScreen",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "a3c6eded-7870-4a53-9f12-bbc9cd04ecd6",
+    "fileHash": "fe478cb316c8673d557c600e2272d170",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796210401943
+}

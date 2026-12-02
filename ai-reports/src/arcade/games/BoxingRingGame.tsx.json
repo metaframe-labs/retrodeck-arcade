@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/BoxingRingGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 332,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "max",
+      "min",
+      "random",
+      "ceil",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "e9014abf-7e19-4ba4-bba4-8d481ce24e20",
+    "fileHash": "15e0544861b10a5b3c27af63e8d5979f",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796217526672
+}

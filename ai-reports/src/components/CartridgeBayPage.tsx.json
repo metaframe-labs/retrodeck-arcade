@@ -1,0 +1,101 @@
+{
+  "file": "src/components/CartridgeBayPage.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 846,
+    "jsx": true,
+    "imports": 10,
+    "exports": 1,
+    "functions": 0,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "react-native-safe-area-context",
+      "@expo/vector-icons",
+      "@react-native-async-storage/async-storage",
+      "src/arcade/types.ts",
+      "src/arcade/cartridges.ts",
+      "src/os/retroOsData.ts",
+      "src/theme/palettes.ts",
+      "src/i18n/retroI18n.ts"
+    ],
+    "calls": [
+      "memo",
+      "onSelect",
+      "onToggleFav",
+      "isLightBackground",
+      "tUi",
+      "padStart",
+      "toString",
+      "useSafeAreaInsets",
+      "useTranslation",
+      "useState",
+      "useMemo",
+      "filter",
+      "includes",
+      "useCallback",
+      "alert",
+      "onDeleteJarGame",
+      "setRemovedJars",
+      "getAccentInk",
+      "useEffect",
+      "catch",
+      "then",
+      "getItem",
+      "parse",
+      "isArray",
+      "setFavIds",
+      "setItem",
+      "stringify",
+      "has",
+      "toLowerCase",
+      "trim",
+      "isCartridgeProLocked",
+      "translateUi",
+      "map",
+      "onSelectJarGame",
+      "confirmDeleteJar",
+      "max",
+      "setSearchQuery",
+      "setFilter",
+      "create"
+    ],
+    "renders": [
+      "Pressable",
+      "View",
+      "Text",
+      "Ionicons",
+      "CartridgeCard",
+      "Image",
+      "TextInput",
+      "ScrollView",
+      "FlatList"
+    ]
+  },
+  "entities": [
+    {
+      "name": "CartridgeBayPage",
+      "type": "component",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "62bfbd44-4be2-4205-a408-ef02cd29d295",
+    "fileHash": "09edf72181eb0a2cd8414bf01ddf3793",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796229732525
+}

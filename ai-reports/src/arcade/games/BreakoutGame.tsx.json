@@ -1,0 +1,63 @@
+{
+  "file": "src/arcade/games/BreakoutGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 832,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "resetPaddle",
+      "buildLevel",
+      "min",
+      "random",
+      "floor",
+      "push",
+      "some",
+      "now",
+      "damageBrick",
+      "splice",
+      "abs",
+      "max",
+      "sqrt",
+      "sin",
+      "cos",
+      "spawnSparks",
+      "applyPowerUp",
+      "addFloatText",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "ce00db3f-91b7-451e-b55f-9d3eea758fa5",
+    "fileHash": "9b24b5d04a0bafc9067de65bda3bdc9d",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796228984512
+}

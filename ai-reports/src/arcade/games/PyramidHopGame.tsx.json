@@ -1,0 +1,58 @@
+{
+  "file": "src/arcade/games/PyramidHopGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 338,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "resetPyramid",
+      "push",
+      "fill",
+      "Array",
+      "every",
+      "updateInput",
+      "min",
+      "allLit",
+      "max",
+      "random",
+      "splice",
+      "filter",
+      "getCubePos",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "2469b9a4-bd98-400c-80b2-84ce22ecafe8",
+    "fileHash": "16e6cb868b8391fbd5039f99b6dbdad2",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796217975350
+}

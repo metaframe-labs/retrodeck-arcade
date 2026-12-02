@@ -1,0 +1,36 @@
+{
+  "file": "src/arcade/compiler/templates.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 592,
+    "jsx": false,
+    "imports": 0,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanan bir dosya."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native"
+    ],
+    "calls": [],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "c27f8dfb-c0ed-47b5-96ce-01cd3c72077f",
+    "fileHash": "bf44547d110ccbb8949d5e745ab3277b",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056283258
+}

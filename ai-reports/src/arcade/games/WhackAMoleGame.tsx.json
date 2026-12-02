@@ -1,0 +1,53 @@
+{
+  "file": "src/arcade/games/WhackAMoleGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 337,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak WhackAMoleGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "from",
+      "updateInput",
+      "max",
+      "min",
+      "filter",
+      "map",
+      "floor",
+      "random",
+      "ceil",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "e9aa89ed-cff3-41a2-8bbd-b007867bf79e",
+    "fileHash": "9fe112607bfd131b0841ed9a583d98bc",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056368600
+}

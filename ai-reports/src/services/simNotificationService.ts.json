@@ -1,0 +1,111 @@
+{
+  "file": "src/services/simNotificationService.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 354,
+    "jsx": false,
+    "imports": 5,
+    "exports": 0,
+    "functions": 4,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "normalizeWords, isTooSimilar, cloneSimState ve handleResponse işlemlerini yönetir."
+  },
+  "graph": {
+    "dependencies": [
+      "react-native",
+      "@react-native-async-storage/async-storage",
+      "expo-notifications",
+      "src/i18n/retroI18n.ts",
+      "src/os/engine/autonomousSmsSim.ts"
+    ],
+    "calls": [
+      "filter",
+      "split",
+      "replace",
+      "toLowerCase",
+      "trim",
+      "normalizeWords",
+      "includes",
+      "forEach",
+      "has",
+      "parse",
+      "stringify",
+      "setNotificationHandler",
+      "setNotificationChannelAsync",
+      "init",
+      "getPermissionsAsync",
+      "requestPermissionsAsync",
+      "Boolean",
+      "cancelAllScheduledNotificationsAsync",
+      "cancelPendingAsync",
+      "catch",
+      "removeItem",
+      "hasPermission",
+      "cloneSimState",
+      "now",
+      "floor",
+      "random",
+      "getHours",
+      "selectAutonomousSimTurn",
+      "map",
+      "find",
+      "isTooSimilar",
+      "push",
+      "getOrCreatePersonaState",
+      "pickLang",
+      "scheduleNotificationAsync",
+      "setItem",
+      "getItem",
+      "isArray",
+      "sort",
+      "add",
+      "onTapSimSms",
+      "then",
+      "getLastNotificationResponseAsync",
+      "handleResponse",
+      "addNotificationResponseReceivedListener",
+      "remove"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "normalizeWords",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "isTooSimilar",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "cloneSimState",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleResponse",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "c8f05fb5-3f09-4c3c-a705-835305f2e53e",
+    "fileHash": "26f4543331de80001673fc96ca8b22ef",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056409986
+}

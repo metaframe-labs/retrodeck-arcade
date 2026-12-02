@@ -1,0 +1,67 @@
+{
+  "file": "scripts/verifySokoban.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 175,
+    "jsx": false,
+    "imports": 0,
+    "exports": 0,
+    "functions": 3,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "solveLevel, serializeBoxes ve isWin fonksiyonlarını içeren doğrulama betiği."
+  },
+  "graph": {
+    "dependencies": [],
+    "calls": [
+      "forEach",
+      "add",
+      "push",
+      "join",
+      "sort",
+      "map",
+      "split",
+      "every",
+      "has",
+      "serializeBoxes",
+      "shift",
+      "isWin",
+      "log",
+      "solveLevel"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "solveLevel",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "serializeBoxes",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "isWin",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "60ce8700-918f-4066-aa68-b99494ac7be8",
+    "fileHash": "182b701b8b82dd7a4c69524c0b099c8e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056280087
+}

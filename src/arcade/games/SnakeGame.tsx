@@ -415,10 +415,10 @@ export class SnakeGame implements ArcadeGameInstance {
               },
             ]}
           >
-            <View style={[styles.bugBody, { backgroundColor: '#FFD700' }]}>
+            <View style={[styles.bugBody, { backgroundColor: palette.pixelOn }]}>
               {/* Antennae */}
-              <View style={[styles.bugAntenna, { left: 1 }]} />
-              <View style={[styles.bugAntenna, { right: 1 }]} />
+              <View style={[styles.bugAntenna, { left: 1, backgroundColor: palette.pixelOn }]} />
+              <View style={[styles.bugAntenna, { right: 1, backgroundColor: palette.pixelOn }]} />
             </View>
             {/* Countdown bar */}
             <View style={styles.bugBarWrap}>
@@ -427,7 +427,7 @@ export class SnakeGame implements ArcadeGameInstance {
                   styles.bugBarFill,
                   {
                     width: `${(this.bug.timeLeft / this.bug.maxTime) * 100}%`,
-                    backgroundColor: '#FFD700',
+                    backgroundColor: palette.pixelOn,
                   },
                 ]}
               />
@@ -435,10 +435,10 @@ export class SnakeGame implements ArcadeGameInstance {
           </View>
         )}
 
-        {/* Snake Body & Head */}
+        {/* Snake Body & Head (Crisp Segmented Classic Nokia 3310 Style) */}
         {this.snake.map((segment, index) => {
           const isHead = index === 0;
-          const isTail = index === this.snake.length - 1;
+          const isTail = index === this.snake.length - 1 && this.snake.length > 2;
 
           return (
             <View
@@ -450,18 +450,18 @@ export class SnakeGame implements ArcadeGameInstance {
                   top: `${(segment.y / GRID_ROWS) * 100}%`,
                   width: `${cellW}%`,
                   height: `${cellH}%`,
-                  backgroundColor: isHead ? '#FFFFFF' : palette.pixelOn,
-                  borderRadius: isHead ? 4 : isTail ? 2 : 1,
-                  opacity: isHead ? 1 : Math.max(0.65, 1 - index * 0.015),
+                  padding: isHead ? 0.5 : 1.2,
                 },
               ]}
             >
-              {isHead && (
-                <View style={styles.headEyeCluster}>
-                  <View style={[styles.headEye, { backgroundColor: '#000000' }]} />
-                  <View style={[styles.headEye, { backgroundColor: '#000000' }]} />
-                </View>
-              )}
+              <View
+                style={{
+                  width: isTail ? '74%' : '100%',
+                  height: isTail ? '74%' : '100%',
+                  backgroundColor: palette.pixelOn,
+                  borderRadius: isHead ? 3 : isTail ? 2 : 1.5,
+                }}
+              />
             </View>
           );
         })}
@@ -477,7 +477,7 @@ export class SnakeGame implements ArcadeGameInstance {
                 top: `${(p.y / ARENA_H) * 100}%`,
                 width: p.size,
                 height: p.size,
-                backgroundColor: p.color === 'PIXEL' ? palette.pixelOn : p.color,
+                backgroundColor: palette.pixelOn,
                 borderRadius: p.color === 'PIXEL' ? 0 : 1,
                 opacity: p.life,
               },
@@ -494,7 +494,7 @@ export class SnakeGame implements ArcadeGameInstance {
               {
                 left: `${(t.x / ARENA_W) * 100}%`,
                 top: `${(t.y / ARENA_H) * 100}%`,
-                color: t.color,
+                color: palette.pixelOn,
                 opacity: t.life,
               },
             ]}

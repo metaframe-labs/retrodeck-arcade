@@ -1,0 +1,101 @@
+{
+  "file": "src/components/ThemePickerModal.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 593,
+    "jsx": true,
+    "imports": 7,
+    "exports": 1,
+    "functions": 2,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "react-native-safe-area-context",
+      "@expo/vector-icons",
+      "@react-native-async-storage/async-storage",
+      "src/theme/palettes.ts",
+      "src/i18n/retroI18n.ts"
+    ],
+    "calls": [
+      "isLightBackground",
+      "memo",
+      "onSelect",
+      "mutedInk",
+      "getAccentInk",
+      "tUi",
+      "onToggleFav",
+      "readableInk",
+      "useSafeAreaInsets",
+      "useTranslation",
+      "useState",
+      "useEffect",
+      "catch",
+      "then",
+      "getItem",
+      "parse",
+      "isArray",
+      "setFavIds",
+      "useMemo",
+      "useCallback",
+      "includes",
+      "filter",
+      "setItem",
+      "stringify",
+      "map",
+      "has",
+      "isPaletteProLocked",
+      "max",
+      "translateUi",
+      "setCategory",
+      "create"
+    ],
+    "renders": [
+      "Pressable",
+      "View",
+      "Text",
+      "Ionicons",
+      "ThemeCard",
+      "Modal",
+      "ScrollView",
+      "FlatList"
+    ]
+  },
+  "entities": [
+    {
+      "name": "readableInk",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "mutedInk",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "ThemePickerModal",
+      "type": "component",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "c1186a10-09df-4fd0-96fe-12b3dd8b4813",
+    "fileHash": "16607dd3f67132e4b1361ae3fee2083e",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796216342626
+}

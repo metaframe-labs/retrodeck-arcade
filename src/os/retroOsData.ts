@@ -306,6 +306,42 @@ export interface StoreCatalogItem {
 
 export const STORE_CATALOG: StoreCatalogItem[] = [
   {
+    id: 'radio',
+    icon: 'radio',
+    sizeKb: 340,
+    version: 'v2.1',
+    categoryEn: 'MEDIA',
+    categoryTr: 'MEDYA',
+    titleEn: 'FM RADIO & STREAMS',
+    titleTr: 'FM RADYO & YAYIN',
+    descEn: 'Live synthwave, lo-fi & retro internet radio stations.',
+    descTr: 'Canli synthwave, lo-fi ve retro internet radyo istasyonlari.',
+  },
+  {
+    id: 'ai',
+    icon: 'chatbubble-ellipses',
+    sizeKb: 380,
+    version: 'v2.4',
+    categoryEn: 'AI',
+    categoryTr: 'YZ',
+    titleEn: 'AI CHAT MESSENGER',
+    titleTr: 'AI SOHBET (CHAT)',
+    descEn: 'Smart retro AI assistant & custom personas.',
+    descTr: 'Akilli retro yapay zeka asistani ve ozel kisilikler.',
+  },
+  {
+    id: 'wallpapers',
+    icon: 'image',
+    sizeKb: 290,
+    version: 'v1.6',
+    categoryEn: 'ART',
+    categoryTr: 'SANAT',
+    titleEn: 'WALLPAPER GALLERY',
+    titleTr: 'DUVAR KAGIDI GALERISI',
+    descEn: 'Animated pixel wallpapers & custom desktop art.',
+    descTr: 'Animasyonlu piksel duvar kagitlari ve masaustu sanati.',
+  },
+  {
     id: 'j2me',
     icon: 'cube',
     sizeKb: 420,
@@ -1784,6 +1820,7 @@ export const REAL_POSTCARDS: { id: string; title: string; image: any }[] = [
   { id: 'nyc_rain', title: 'NYC RAIN', image: require('../../assets/postcards/nyc_rain.jpg') },
   { id: 'lakeside_cafe', title: 'LAKESIDE CAFE', image: require('../../assets/postcards/lakeside_cafe.jpg') },
   { id: 'busan_neon', title: 'BUSAN NEON', image: require('../../assets/postcards/busan_neon.jpg') },
+  { id: 'pixel_mona_lisa', title: 'PIXEL MONA LISA', image: require('../../assets/postcards/pixel_mona_lisa.jpg') },
 ];
 
 export const POSTCARD_STAMPS: { icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
@@ -2162,7 +2199,7 @@ export const COMPOSER_KEYS: { label: string; token: string | 'PLAY' | 'SONG' | '
 export const CALC_KEYS = [
   ['7', '8', '9', '/', 'DEL'],
   ['4', '5', '6', '*', 'C'],
-  ['1', '2', '3', '-', '='],
+  ['1', '2', '3', '-', '%'],
   ['0', '.', '00', '+', '='],
 ];
 

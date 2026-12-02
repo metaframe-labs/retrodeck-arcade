@@ -1,0 +1,140 @@
+{
+  "file": "src/audio/RetroAudioEngine.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 1399,
+    "jsx": false,
+    "imports": 4,
+    "exports": 3,
+    "functions": 8,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react-native",
+      "@react-native-async-storage/async-storage",
+      "src/arcade/types.ts",
+      "src/core/base64.ts",
+      "expo-audio",
+      "expo-speech"
+    ],
+    "calls": [
+      "require",
+      "set",
+      "setUint32",
+      "setUint16",
+      "sin",
+      "exp",
+      "tanh",
+      "max",
+      "min",
+      "floor",
+      "cos",
+      "pow",
+      "sampleChimeWave",
+      "createWavBuffer16",
+      "round",
+      "setInt16",
+      "bytesToBase64",
+      "createWavBuffer",
+      "random",
+      "filter",
+      "split",
+      "trim",
+      "match",
+      "toLowerCase",
+      "parseInt",
+      "Boolean",
+      "push",
+      "parseNokiaMelody",
+      "reduce",
+      "fill",
+      "getEffectiveGain",
+      "synthesizeRetroSoundUri",
+      "forEach",
+      "remove",
+      "createAudioPlayer",
+      "warn",
+      "catch",
+      "setItem",
+      "String",
+      "stopNokiaMelody",
+      "keys",
+      "rebuildPoolForSound",
+      "stopGameBgm",
+      "pause",
+      "synthesizeNokiaMelodyUri",
+      "play",
+      "playNokiaMelody",
+      "synthesizePolyChimeUri",
+      "playRawUriOnMelodyPlayer",
+      "stop"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "createWavBuffer",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "createWavBuffer16",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "sampleChimeWave",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "synthesizePolyChimeUri",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "synthesizeRetroSoundUri",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "parseNokiaMelody",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "synthesizeNokiaMelodyUri",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "resolveId",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "20732183-a069-40e8-a80a-828c9f3707e2",
+    "fileHash": "53e6f459ffe55fbf82dc205e96b6fd2e",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796229592375
+}

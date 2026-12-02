@@ -50,7 +50,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
         <Text
           style={[
             styles.aiPromptTxt,
-            { color: isPlaying ? bg : fg, fontWeight: '900' },
+            { color: isPlaying ? bg : fg, fontSize: 9.5, fontWeight: '900' },
           ]}
         >
           {isPlaying ? tOs('radioOnAir', os.lang) : isLoading ? tOs('radioTuning', os.lang) : tOs('radioStandby', os.lang)} [{channel.freq}]
@@ -58,7 +58,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
         <Text
           style={[
             styles.aiPromptTxt,
-            { color: isPlaying ? bg : fg, fontWeight: '800' },
+            { color: isPlaying ? bg : fg, fontSize: 9.5, fontWeight: '800' },
           ]}
         >
           VOL {volPercent}%
@@ -74,8 +74,8 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            paddingVertical: 4,
-            height: 52,
+            paddingVertical: 5,
+            height: 60,
             marginBottom: 4,
           },
         ]}
@@ -83,7 +83,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
         <Text
           style={[
             styles.clockDate,
-            { color: fg, marginBottom: 1, letterSpacing: 1 },
+            { color: fg, fontSize: 9, marginBottom: 1, letterSpacing: 1 },
           ]}
         >
           SomaFM CH {channelIdx + 1}/{totalChannels} • {channel.genre}
@@ -91,7 +91,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
         <Text
           style={[
             styles.calcNum,
-            { color: fg, fontSize: 13, fontWeight: '900', letterSpacing: 0.5 },
+            { color: fg, fontSize: 15.5, lineHeight: 19, fontWeight: '900', letterSpacing: 0.5 },
           ]}
           numberOfLines={1}
         >
@@ -100,7 +100,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
         <Text
           style={[
             styles.miniHint,
-            { color: fg, fontSize: 7.5, opacity: 0.85, marginTop: 1 },
+            { color: fg, fontSize: 9, opacity: 0.85, marginTop: 1 },
           ]}
           numberOfLines={1}
         >
@@ -114,8 +114,8 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
           styles.aiChatBox,
           {
             borderColor: fg,
-            paddingVertical: 3,
-            paddingHorizontal: 6,
+            paddingVertical: 4,
+            paddingHorizontal: 7,
             marginBottom: 4,
             justifyContent: 'space-between',
           },
@@ -125,7 +125,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
           <Text
             style={[
               styles.miniHint,
-              { color: fg, fontSize: 7.5, fontWeight: '900' },
+              { color: fg, fontSize: 8.8, fontWeight: '900' },
             ]}
           >
             {tOs('radioNowPlaying', os.lang)}
@@ -133,7 +133,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
           <Text
             style={[
               styles.aiChatLine,
-              { color: fg, fontSize: 9.5, lineHeight: 13 },
+              { color: fg, fontSize: 11.5, lineHeight: 15 },
             ]}
             numberOfLines={1}
           >
@@ -143,7 +143,7 @@ export function renderRadio(os: RetroDeckOS, fg: string, bg: string) {
             <Text
               style={[
                 styles.miniHint,
-                { color: fg, fontSize: 8, opacity: 0.9 },
+                { color: fg, fontSize: 9.5, opacity: 0.9 },
               ]}
               numberOfLines={1}
             >
@@ -272,21 +272,88 @@ export function renderCalc(os: RetroDeckOS, fg: string, bg: string) {
     );
   }
 
+  const formatOp = (op: string | null) =>
+    op === '*' ? '×' : op === '/' ? '÷' : op === '-' ? '−' : op || '';
+
   return (
-    <View style={styles.calcWrap}>
-      <View style={[styles.calcScreen, { borderColor: fg }]}>
-        <Text style={[styles.calcModeTag, { color: fg }]}>
-          {os.calcOp ? `OP: ${os.calcOp}` : 'CALC'}
-        </Text>
-        <Text style={[styles.calcNum, { color: fg }]} numberOfLines={1}>
+    <View style={[styles.calcWrap, { gap: 5 }]}>
+      {/* Pro Two-Line Pocket Calculator LCD */}
+      <View
+        style={{
+          borderWidth: 1.8,
+          borderColor: fg,
+          borderRadius: 4,
+          paddingHorizontal: 10,
+          paddingVertical: 5,
+          justifyContent: 'space-between',
+          minHeight: 48,
+        }}
+      >
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <View
+            style={{
+              backgroundColor: os.calcOp ? fg : 'transparent',
+              borderWidth: 1,
+              borderColor: fg,
+              paddingHorizontal: 4,
+              paddingVertical: 0.5,
+              borderRadius: 2,
+            }}
+          >
+            <Text
+              style={{
+                fontFamily: 'monospace',
+                fontSize: 7.5,
+                fontWeight: '900',
+                color: os.calcOp ? bg : fg,
+                letterSpacing: 0.6,
+              }}
+            >
+              {os.calcOp ? `OP ${formatOp(os.calcOp)}` : 'RD-CALC'}
+            </Text>
+          </View>
+          <Text
+            style={{
+              fontFamily: 'monospace',
+              fontSize: 8.5,
+              fontWeight: '800',
+              color: fg,
+              opacity: 0.72,
+              fontVariant: ['tabular-nums'],
+            }}
+            numberOfLines={1}
+          >
+            {os.calcAcc !== null && os.calcOp ? `${os.calcAcc} ${formatOp(os.calcOp)}` : 'DEC'}
+          </Text>
+        </View>
+
+        <Text
+          style={{
+            fontFamily: 'monospace',
+            color: fg,
+            fontSize: os.calcDisplay.length > 10 ? 15 : 20,
+            lineHeight: 24,
+            fontWeight: '900',
+            textAlign: 'right',
+            letterSpacing: 1,
+            fontVariant: ['tabular-nums'],
+          }}
+          numberOfLines={1}
+        >
           {os.calcDisplay}
         </Text>
       </View>
-      <View style={styles.calcGrid}>
+
+      {/* Tactile Pro Keypad Grid */}
+      <View style={{ flex: 1, gap: 4 }}>
         {CALC_KEYS.map((row, r) => (
-          <View key={r} style={styles.calcRow}>
+          <View key={r} style={{ flex: 1, flexDirection: 'row', gap: 4 }}>
             {row.map((k, c) => {
               const sel = r === os.calcR && c === os.calcC;
+              const isOp = k === '+' || k === '-' || k === '*' || k === '/' || k === '=';
+              const isActiveOp = os.calcOp === k;
+              const label =
+                k === '*' ? '×' : k === '/' ? '÷' : k === '-' ? '−' : k;
               return (
                 <Pressable
                   key={`${r}-${c}`}
@@ -296,12 +363,26 @@ export function renderCalc(os: RetroDeckOS, fg: string, bg: string) {
                     os.pressCalcKey(k);
                     os.cb.onPlaySound?.('hit');
                   }}
-                  style={[
-                    styles.calcKey5,
-                    { borderColor: fg, backgroundColor: sel ? fg : 'transparent' },
-                  ]}
+                  style={{
+                    flex: 1,
+                    borderWidth: sel || isOp ? 1.6 : 1,
+                    borderColor: fg,
+                    borderRadius: 3,
+                    backgroundColor: sel || isActiveOp ? fg : 'transparent',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
                 >
-                  <Text style={[styles.compKeyTxt, { color: sel ? bg : fg }]}>{k}</Text>
+                  <Text
+                    style={{
+                      fontFamily: 'monospace',
+                      fontSize: isOp ? 12 : 11,
+                      fontWeight: '900',
+                      color: sel || isActiveOp ? bg : fg,
+                    }}
+                  >
+                    {label}
+                  </Text>
                 </Pressable>
               );
             })}
@@ -326,75 +407,94 @@ export function renderClock(os: RetroDeckOS, fg: string, bg: string) {
 
   const L = os.lang;
   return (
-    <View style={styles.listWrap}>
-      <View style={styles.aiTabsRow}>
+    <View style={[styles.listWrap, { gap: 4 }]}>
+      <View style={[styles.aiTabsRow, { marginBottom: 0 }]}>
         {[
-          { id: 'clk', label: tOs('clockTabClk', L) },
-          { id: 'sw', label: tOs('clockTabSw', L) },
-          { id: 'cd', label: tOs('clockTabCd', L) },
+          { id: 'clk' as const, label: tOs('clockTabClk', L) },
+          { id: 'sw' as const, label: tOs('clockTabSw', L) },
+          { id: 'cd' as const, label: tOs('clockTabCd', L) },
         ].map((t) => {
           const active = os.clockTab === t.id;
           return (
-            <View
+            <Pressable
               key={t.id}
+              onPress={() => {
+                os.clockTab = t.id;
+                os.cb.onPlaySound?.('hit');
+              }}
               style={[
                 styles.aiTabPill,
-                { borderColor: fg, backgroundColor: active ? fg : 'transparent' },
+                {
+                  borderColor: fg,
+                  borderRadius: 2,
+                  paddingVertical: 3,
+                  backgroundColor: active ? fg : 'transparent',
+                },
               ]}
             >
-              <Text style={[styles.aiTabTxt, { color: active ? bg : fg }]}>
+              <Text style={[styles.aiTabTxt, { fontSize: 8.8, color: active ? bg : fg }]}>
                 {t.label}
               </Text>
-            </View>
+            </Pressable>
           );
         })}
       </View>
 
       {os.clockTab === 'clk' ? (
-        <View style={styles.centerBox}>
-          {os.clockFace === 'analog' ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 4 }}>
-              {renderAnalogDial(fg, 84)}
+        <View style={[styles.centerBox, { justifyContent: 'space-between', paddingVertical: 4 }]}>
+          <View style={{ flex: 1, width: '100%', justifyContent: 'center', alignItems: 'center' }}>
+            {os.clockFace === 'analog' ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                {renderAnalogDial(fg, 92)}
 
-              {/* Digital & Date Side Readout */}
-              <View style={{ alignItems: 'flex-start', justifyContent: 'center' }}>
-                <Text style={[styles.swLbl, { color: fg, opacity: 0.75 }]}>{tOs('clockAnalogLbl', L)}</Text>
-                <Text style={[styles.swTime, { color: fg, fontSize: 16 }]}>
+                {/* Digital & Date Side Readout */}
+                <View style={{ alignItems: 'flex-start', justifyContent: 'center', gap: 2 }}>
+                  <Text style={[styles.swLbl, { color: fg, fontSize: 8.5, opacity: 0.75 }]}>
+                    {tOs('clockAnalogLbl', L)}
+                  </Text>
+                  <Text style={[styles.swTime, { color: fg, fontSize: 18, fontVariant: ['tabular-nums'] }]}>
+                    {hh}:{mm}:{ss}
+                  </Text>
+                  <Text style={[styles.clockDate, { color: fg, fontSize: 9.5, marginTop: 2, marginBottom: 0 }]}>
+                    {dateStr}
+                  </Text>
+                </View>
+              </View>
+            ) : (
+              <View style={[styles.swBox, { borderColor: fg, borderRadius: 4, width: '94%', paddingVertical: 12 }]}>
+                <Text style={[styles.swLbl, { color: fg, fontSize: 9, opacity: 0.8 }]}>
+                  {tOs('clockDigitalLbl', L)}
+                </Text>
+                <Text style={[styles.clockBig, { color: fg, fontSize: 28, lineHeight: 34, fontVariant: ['tabular-nums'], marginVertical: 2 }]}>
                   {hh}:{mm}:{ss}
                 </Text>
-                <Text style={[styles.clockDate, { color: fg, marginTop: 2, marginBottom: 0 }]}>
+                <Text style={[styles.clockDate, { color: fg, fontSize: 10, marginBottom: 0 }]}>
                   {dateStr}
                 </Text>
               </View>
-            </View>
-          ) : (
-            <View style={[styles.swBox, { borderColor: fg }]}>
-              <Text style={[styles.swLbl, { color: fg }]}>{tOs('clockDigitalLbl', L)}</Text>
-              <Text style={[styles.clockBig, { color: fg }]}>
-                {hh}:{mm}:{ss}
-              </Text>
-              <Text style={[styles.clockDate, { color: fg, marginBottom: 0 }]}>
-                {dateStr}
-              </Text>
-            </View>
-          )}
-          <Text style={[styles.miniHint, { color: fg }]}>
+            )}
+          </View>
+          <Text style={[styles.miniHint, { color: fg, fontSize: 8.5, fontWeight: '900', marginTop: 0 }]}>
             {tOs('clockClkHint', { next: os.clockFace === 'analog' ? tOs('digital', L) : tOs('analog', L) }, L)}
           </Text>
         </View>
       ) : (
-        <View style={styles.centerBox}>
-          <Text style={[styles.clockDate, { color: fg }]}>
+        <View style={[styles.centerBox, { justifyContent: 'space-between', paddingVertical: 4 }]}>
+          <Text style={[styles.clockDate, { color: fg, fontSize: 9.5, marginBottom: 0, fontVariant: ['tabular-nums'] }]}>
             {tOs('clockTimeHdr', L)} {hh}:{mm}:{ss}
           </Text>
           {os.clockTab === 'sw' ? (
-            <View style={[styles.swBox, { borderColor: fg }]}>
-              <Text style={[styles.swLbl, { color: fg }]}>
+            <View style={[styles.swBox, { borderColor: fg, borderRadius: 4, width: '94%', paddingVertical: 10 }]}>
+              <Text style={[styles.swLbl, { color: fg, fontSize: 9 }]}>
                 {tOs('clockSwHdr', L)} {os.swRunning ? tOs('clockRun', L) : tOs('clockStop', L)}
               </Text>
-              <Text style={[styles.swTime, { color: fg }]}>{os.swTime.toFixed(2)}s</Text>
+              <Text style={[styles.swTime, { color: fg, fontSize: 24, lineHeight: 30, fontVariant: ['tabular-nums'] }]}>
+                {os.swTime.toFixed(2)}s
+              </Text>
               {os.swLap > 0 && (
-                <Text style={[styles.swLap, { color: fg }]}>{tOs('clockLap', L)}: {os.swLap.toFixed(2)}s</Text>
+                <Text style={[styles.swLap, { color: fg, fontSize: 9.5, fontVariant: ['tabular-nums'] }]}>
+                  {tOs('clockLap', L)}: {os.swLap.toFixed(2)}s
+                </Text>
               )}
             </View>
           ) : (
@@ -403,21 +503,24 @@ export function renderClock(os: RetroDeckOS, fg: string, bg: string) {
                 styles.swBox,
                 {
                   borderColor: fg,
+                  borderRadius: 4,
+                  width: '94%',
+                  paddingVertical: 10,
                   backgroundColor: os.cdAlarmActive ? fg : 'transparent',
                 },
               ]}
             >
-              <Text style={[styles.swLbl, { color: os.cdAlarmActive ? bg : fg }]}>
+              <Text style={[styles.swLbl, { color: os.cdAlarmActive ? bg : fg, fontSize: 9 }]}>
                 {os.cdAlarmActive
                   ? tOs('clockCdAlarm', L)
                   : tOs('clockCdLabel', { sec: os.cdPresetSec }, L)}
               </Text>
-              <Text style={[styles.swTime, { color: os.cdAlarmActive ? bg : fg }]}>
+              <Text style={[styles.swTime, { color: os.cdAlarmActive ? bg : fg, fontSize: 24, lineHeight: 30, fontVariant: ['tabular-nums'] }]}>
                 {os.cdRemaining.toFixed(1)}s
               </Text>
             </View>
           )}
-          <Text style={[styles.miniHint, { color: fg }]}>
+          <Text style={[styles.miniHint, { color: fg, fontSize: 8.5, fontWeight: '900', marginTop: 0 }]}>
             {os.clockTab === 'sw'
               ? tOs('clockSwHint', L)
               : tOs('clockCdHint', L)}
@@ -432,18 +535,31 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
   const isPro = os.cb.getIsPro?.() ?? false;
 
   if (os.synthMode === 'list') {
-    const visibleCount = 7;
-    const start = Math.max(0, Math.min(os.songs.length - visibleCount, os.synthListIdx - 3));
+    const visibleCount = 5;
+    const start = Math.max(0, Math.min(os.songs.length - visibleCount, os.synthListIdx - 2));
     const slice = os.songs.slice(start, start + visibleCount);
     const selCustom = os.isCustomTune(os.synthListIdx);
 
     return (
-      <View style={styles.listWrap}>
-        <View style={styles.compHeader}>
-          <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]}>
-            {tOs('synthTunesTitle', { cur: os.synthListIdx + 1, total: os.songs.length }, os.lang)}
-          </Text>
-          <Text style={[styles.listMeta, { color: fg }]}>
+      <View style={[styles.listWrap, { gap: 4 }]}>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            backgroundColor: fg,
+            paddingHorizontal: 7,
+            paddingVertical: 3,
+            borderRadius: 2,
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flex: 1, marginRight: 6 }}>
+            <Ionicons name="musical-notes" size={11} color={bg} />
+            <Text style={[styles.subHeader, { color: bg, marginBottom: 0, fontSize: 9.5 }]} numberOfLines={1}>
+              {tOs('synthTunesTitle', { cur: os.synthListIdx + 1, total: os.songs.length }, os.lang)}
+            </Text>
+          </View>
+          <Text style={[styles.listMeta, { color: bg, fontSize: 8.2 }]}>
             {os.synthClearConfirm
               ? tOs('synthConfirmHdr', os.lang)
               : selCustom
@@ -452,7 +568,7 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
           </Text>
         </View>
 
-        <View style={{ flex: 1, justifyContent: 'flex-start', marginTop: 3, overflow: 'hidden' }}>
+        <View style={{ flex: 1, justifyContent: 'flex-start', gap: 3 }}>
           {slice.map((s, i) => {
             const realIdx = start + i;
             const sel = realIdx === os.synthListIdx;
@@ -474,14 +590,24 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
                 }}
                 style={[
                   styles.listRow,
-                  { backgroundColor: sel ? fg : 'transparent', borderColor: fg },
+                  {
+                    flex: 1,
+                    borderWidth: sel ? 1.5 : 1,
+                    borderRadius: 2,
+                    paddingHorizontal: 7,
+                    paddingVertical: 2,
+                    marginBottom: 0,
+                    backgroundColor: sel ? fg : 'transparent',
+                    borderColor: fg,
+                  },
                 ]}
               >
-                <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
+                <Text style={[styles.listTxt, { color: sel ? bg : fg, fontSize: 10, lineHeight: 13 }]} numberOfLines={1}>
+                  {sel ? '▶ ' : '  '}
                   {String(realIdx + 1).padStart(2, '0')}. {s.title.trim()}
                   {isRing ? ` ${tOs('synthRingTag', os.lang)}` : ''}
                 </Text>
-                <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>
+                <Text style={[styles.listMeta, { color: sel ? bg : fg, fontSize: 8.5 }]}>
                   {locked ? '[PRO]' : custom ? `${noteCount}N` : `${s.bpm}BPM`}
                 </Text>
               </Pressable>
@@ -489,7 +615,7 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
           })}
         </View>
 
-        <Text style={[styles.miniHint, { color: fg, textAlign: 'center', marginTop: 2 }]} numberOfLines={1}>
+        <Text style={[styles.miniHint, { color: fg, fontSize: 8.2, fontWeight: '900', textAlign: 'center', marginTop: 0 }]} numberOfLines={1}>
           {os.synthClearConfirm
             ? tOs('synthConfirmClear', os.lang)
             : tOs('synthListHint', os.lang)}
@@ -518,18 +644,31 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
   }
 
   return (
-    <View style={styles.listWrap}>
-      <View style={styles.compHeader}>
-        <Text style={[styles.compTitle, { color: fg }]} numberOfLines={1}>
-          ♪ {os.songIdx + 1}/{os.songs.length} {curSong.title.trim()}
-          {os.songIdx === os.ringtoneIdx ? ` ${tOs('synthRingTag', os.lang)}` : ''}
-        </Text>
-        <Text style={[styles.compBpm, { color: fg }]}>
+    <View style={[styles.listWrap, { gap: 4 }]}>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          backgroundColor: fg,
+          paddingHorizontal: 7,
+          paddingVertical: 3,
+          borderRadius: 2,
+        }}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flex: 1, marginRight: 6 }}>
+          <Ionicons name="musical-notes" size={11} color={bg} />
+          <Text style={[styles.compTitle, { color: bg, fontSize: 9.5, flex: 1 }]} numberOfLines={1}>
+            {os.songIdx + 1}/{os.songs.length} {curSong.title.trim()}
+            {os.songIdx === os.ringtoneIdx ? ` ${tOs('synthRingTag', os.lang)}` : ''}
+          </Text>
+        </View>
+        <Text style={[styles.compBpm, { color: bg, fontSize: 8.5 }]}>
           {isLocked ? '[PRO]' : (os.melodyPlaying ? tOs('synthPlaying', os.lang) : (isCustom ? tOs('synthSaved', os.lang) : `${curSong.bpm}BPM`))}
         </Text>
       </View>
 
-      <View style={[styles.compStaff, { borderColor: fg }]}>
+      <View style={[styles.compStaff, { borderColor: fg, borderRadius: 3 }]}>
         <View style={styles.compTokensWrap}>
           {isLocked ? (
             <Text style={[styles.compTokTxt, { color: fg }]}>
@@ -638,7 +777,7 @@ export function renderPaint(os: RetroDeckOS, fg: string, bg: string) {
         </Text>
       </View>
 
-      <View style={[styles.paintBoard, { borderColor: fg }]}>
+      <View style={[styles.paintBoard, { borderColor: fg, backgroundColor: bg, overflow: 'hidden' }]}>
         {os.paintGrid.map((row, r) => (
           <View key={r} style={{ flexDirection: 'row' }}>
             {row.map((on, c) => {
@@ -650,8 +789,9 @@ export function renderPaint(os: RetroDeckOS, fg: string, bg: string) {
                     width: 13,
                     height: 13,
                     backgroundColor: on ? fg : bg,
-                    borderWidth: isCur ? 2 : 0.3,
+                    borderWidth: isCur ? 2 : on ? 0.5 : 0.3,
                     borderColor: isCur ? (on ? bg : fg) : fg,
+                    transform: [{ scale: on && !isCur ? 1.04 : 1 }],
                   }}
                 />
               );
@@ -710,7 +850,7 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
   return (
     <View style={styles.listWrap}>
       <View style={[styles.compHeader, { marginBottom: 4 }]}>
-        <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]} numberOfLines={1}>
+        <Text style={[styles.subHeader, { color: fg, marginBottom: 0, fontSize: 10, flex: 1, marginRight: 6 }]} numberOfLines={1}>
           {os.multiTapKey !== null ||
           (data && os.weatherQuery.trim().toLowerCase() !== data.city.trim().toLowerCase())
             ? `> ${os.weatherQuery.toUpperCase()}_`
@@ -720,7 +860,7 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
               } ▶`
             : `◀ ${os.weatherQuery.toUpperCase()} ▶`}
         </Text>
-        <Text style={[styles.listMeta, { color: fg }]}>
+        <Text style={[styles.listMeta, { color: fg, fontSize: 8.2 }]}>
           {os.weatherLoading ? tOs('fetching', L) : 'OPEN-METEO'}
         </Text>
       </View>
@@ -873,11 +1013,11 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
                     })}
                 </View>
                 <View style={{ alignItems: 'flex-end', flex: 1, marginLeft: 8 }}>
-                  <Text style={[styles.clockBig, { color: boxFg, fontSize: 24, lineHeight: 26 }]}>
+                  <Text style={[styles.clockBig, { color: boxFg, fontSize: 25, lineHeight: 27 }]}>
                     {data.tempC}°C
                   </Text>
-                  <Text style={[styles.swLbl, { color: boxFg }]}>{cond.label}</Text>
-                  <Text style={[styles.miniHint, { color: boxFg, marginTop: 2 }]}>
+                  <Text style={[styles.swLbl, { color: boxFg, fontSize: 9.5 }]}>{cond.label}</Text>
+                  <Text style={[styles.miniHint, { color: boxFg, fontSize: 8.4, marginTop: 2 }]} numberOfLines={1}>
                     {tOs('weatherStats', { feels: data.feelsC, wind: data.windKmh, hum: data.humidity }, L)}
                   </Text>
                 </View>
@@ -886,7 +1026,7 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
           })()}
 
           {/* 3-Day Mini Forecast */}
-          <View style={{ flexDirection: 'row', gap: 4 }}>
+          <View style={{ flexDirection: 'row', gap: 5 }}>
             {data.daily.map((d, i) => {
               const dc = decodeWmoWeather(d.code);
               return (
@@ -896,16 +1036,16 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
                     flex: 1,
                     borderWidth: 1.5,
                     borderColor: fg,
-                    paddingVertical: 4,
+                    paddingVertical: 5,
                     paddingHorizontal: 4,
                     alignItems: 'center',
                   }}
                 >
-                  <Text style={[styles.swLbl, { color: fg }]}>{dayTags[i]}</Text>
-                  <Text style={[styles.miniHint, { color: fg, marginTop: 1 }]} numberOfLines={1}>
+                  <Text style={[styles.swLbl, { color: fg, fontSize: 9 }]}>{dayTags[i]}</Text>
+                  <Text style={[styles.miniHint, { color: fg, fontSize: 8.2, marginTop: 2 }]} numberOfLines={1}>
                     {dc.sprite}
                   </Text>
-                  <Text style={[styles.swLbl, { color: fg, marginTop: 1 }]}>
+                  <Text style={[styles.swLbl, { color: fg, fontSize: 9.5, marginTop: 2 }]}>
                     {d.minC}°/{d.maxC}°
                   </Text>
                 </View>
@@ -922,23 +1062,23 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
   const L = os.lang;
   const total = os.notes.length;
   const isTyping = os.noteDraft.length > 0 || os.multiTapKey !== null;
-  const visibleCount = isTyping ? 7 : 8;
+  const visibleCount = isTyping ? 4 : 5;
   const start = Math.max(0, Math.min(os.noteIdx - Math.floor((visibleCount - 1) / 2), Math.max(0, total - visibleCount)));
   const visible = os.notes.slice(start, start + visibleCount);
 
   return (
     <View style={styles.listWrap}>
       <View style={[styles.compHeader, { marginBottom: 4 }]}>
-        <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]}>
+        <Text style={[styles.subHeader, { color: fg, marginBottom: 0, fontSize: 10 }]}>
           {tOs('notesTitle', { total }, L)}
         </Text>
-        <Text style={[styles.listMeta, { color: fg }]}>
+        <Text style={[styles.listMeta, { color: fg, fontSize: 8.5 }]}>
           {os.noteDeleteConfirm ? tOs('notesConfirmDel', L) : tOs('notesNewBtn', L)}
         </Text>
       </View>
 
       {/* Scrollable Note Index */}
-      <View style={{ flex: 1, overflow: 'hidden' }}>
+      <View style={{ flex: 1, justifyContent: 'flex-start', gap: 3 }}>
         {visible.map((note, idx) => {
           const absIdx = start + idx;
           const sel = absIdx === os.noteIdx;
@@ -954,21 +1094,32 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
                   os.triggerPressA();
                 }
               }}
-              style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent' }]}
+              style={[
+                styles.listRow,
+                {
+                  flex: 1,
+                  borderWidth: sel ? 1.5 : 1,
+                  borderColor: fg,
+                  backgroundColor: sel ? fg : 'transparent',
+                  paddingHorizontal: 7,
+                  paddingVertical: 3,
+                  marginBottom: 0,
+                },
+              ]}
             >
-              <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
-                {sel ? '> ' : '  '}
+              <Text style={[styles.listTxt, { color: sel ? bg : fg, fontSize: 10, lineHeight: 13 }]} numberOfLines={1}>
+                {sel ? '▶ ' : '  '}
                 {note.text}
               </Text>
-              <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>{note.ts}</Text>
+              <Text style={[styles.listMeta, { color: sel ? bg : fg, fontSize: 8.2 }]}>{note.ts}</Text>
             </Pressable>
           );
         })}
       </View>
 
       {isTyping && (
-        <View style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg, marginTop: 2 }]}>
-          <Text style={[styles.aiPromptTxt, { color: bg }]} numberOfLines={1}>
+        <View style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg, marginTop: 4, paddingVertical: 4 }]}>
+          <Text style={[styles.aiPromptTxt, { color: bg, fontSize: 9.5 }]} numberOfLines={1}>
             {`> ${os.noteDraft}_`}
           </Text>
         </View>
@@ -1016,7 +1167,7 @@ export function renderStats(os: RetroDeckOS, fg: string, _bg: string) {
 export function renderTerm(os: RetroDeckOS, fg: string, bg: string) {
   const visibleLines = os.termShowLogo
     ? os.termOut.slice(0, 6)
-    : os.termOut.slice(os.termScroll, os.termScroll + 6);
+    : os.termOut.slice(os.termScroll, os.termScroll + 14);
 
   return (
     <View style={styles.listWrap}>
@@ -1049,9 +1200,28 @@ export function renderTerm(os: RetroDeckOS, fg: string, bg: string) {
             </View>
           </View>
         )}
-        <View style={{ flex: os.termShowLogo ? 0 : 1, justifyContent: 'center', maxWidth: '78%' }}>
+        <View
+          style={
+            os.termShowLogo
+              ? { justifyContent: 'center', flexShrink: 1 }
+              : { flex: 1, justifyContent: 'flex-start', width: '100%' }
+          }
+        >
           {visibleLines.map((line, i) => (
-            <Text key={i} style={[styles.termLine, { color: fg }]} numberOfLines={1}>
+            <Text
+              key={i}
+              style={[
+                styles.termLine,
+                {
+                  color: fg,
+                  flexShrink: 1,
+                  fontSize: 9.5,
+                  lineHeight: 11.5,
+                },
+              ]}
+              numberOfLines={os.termShowLogo ? 1 : 2}
+              ellipsizeMode="tail"
+            >
               {line}
             </Text>
           ))}
@@ -1061,9 +1231,9 @@ export function renderTerm(os: RetroDeckOS, fg: string, bg: string) {
       {/* Live Interactive Shell Prompt Bar */}
       <Pressable
         onPress={() => os.cb.onRequestKeyboard?.(true)}
-        style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg }]}
+        style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg, paddingVertical: 4 }]}
       >
-        <Text style={[styles.aiPromptTxt, { color: bg }]} numberOfLines={1}>
+        <Text style={[styles.aiPromptTxt, { color: bg, fontSize: 9.8 }]} numberOfLines={1}>
           {`root@rd:${os.termCwd}$ ${os.termInput || tOs('termPromptHint', os.lang)}`}
         </Text>
       </Pressable>

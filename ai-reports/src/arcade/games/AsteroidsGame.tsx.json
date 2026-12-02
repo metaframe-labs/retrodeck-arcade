@@ -1,0 +1,58 @@
+{
+  "file": "src/arcade/games/AsteroidsGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 562,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak AsteroidsGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnWave",
+      "min",
+      "random",
+      "hypot",
+      "push",
+      "cos",
+      "sin",
+      "pow",
+      "max",
+      "splice",
+      "createExplosion",
+      "splitAsteroid",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "0d8d9c0d-e3d8-4589-9571-876f9f7e759c",
+    "fileHash": "711b06624f4db11a5ead68435be54dd6",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056285936
+}

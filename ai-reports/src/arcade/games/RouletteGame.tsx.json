@@ -1,0 +1,49 @@
+{
+  "file": "src/arcade/games/RouletteGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 316,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanan bileşen."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "max",
+      "init",
+      "updateInput",
+      "random",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "05833817-5130-457e-9aea-99588f8841e7",
+    "fileHash": "3bbdea3895d479338b8306606c37211f",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056352064
+}

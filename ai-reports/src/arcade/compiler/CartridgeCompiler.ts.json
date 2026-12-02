@@ -1,0 +1,56 @@
+{
+  "file": "src/arcade/compiler/CartridgeCompiler.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 115,
+    "jsx": false,
+    "imports": 4,
+    "exports": 1,
+    "functions": 2,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "sucrase, react ve react-native kullanarak compileCustomCartridge ve sandboxRequire sağlar."
+  },
+  "graph": {
+    "dependencies": [
+      "sucrase",
+      "react",
+      "react-native",
+      "src/arcade/types.ts"
+    ],
+    "calls": [
+      "transform",
+      "fn",
+      "init",
+      "String"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "compileCustomCartridge",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "sandboxRequire",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "28fdf180-62c5-4eff-a7a9-28b9d81564ae",
+    "fileHash": "fde3be70b5ad88230b5ac10e5135961f",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056282644
+}

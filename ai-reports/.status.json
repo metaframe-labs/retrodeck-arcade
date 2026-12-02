@@ -1,0 +1,442 @@
+{
+  "totalFiles": 158,
+  "cycles": 3350,
+  "lastScanAt": 1796229732414,
+  "queue": [],
+  "current": null,
+  "completed": [
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229732526,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229732459,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229726244,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229726184,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229720396,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229720336,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229714581,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229714519,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229708766,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229708711,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229702952,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229702893,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229697124,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229697054,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229691308,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229691249,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229685478,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229685417,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229679634,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229679572,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229673811,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229673755,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229667993,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229667935,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229662182,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229662122,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229656356,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229656298,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "src/components/CartridgeBayPage.tsx",
+      "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md",
+      "finishedAt": 1796229650553,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    },
+    {
+      "file": "App.tsx",
+      "reportPath": "ai-reports/App.tsx.md",
+      "finishedAt": 1796229650496,
+      "preview": "> Hızlı indeksleme modu devrede. Mimari Markdown raporu oluşturulması es geçildi.\n\nSadece yapısal AST analizi ve semantik (JSON) kimlik oluşturuluyor..."
+    }
+  ],
+  "events": [
+    {
+      "time": 1796229732554,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229732526,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229732520,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229732515,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: src/components/CartridgeBayPage.tsx (0 fonksiyon, 1 entity)"
+    },
+    {
+      "time": 1796229732505,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229732492,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229732490,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: App.tsx"
+    },
+    {
+      "time": 1796229732459,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: App.tsx"
+    },
+    {
+      "time": 1796229732452,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: App.tsx"
+    },
+    {
+      "time": 1796229732449,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: App.tsx (3 fonksiyon, 5 entity)"
+    },
+    {
+      "time": 1796229732436,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: App.tsx"
+    },
+    {
+      "time": 1796229732417,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: App.tsx"
+    },
+    {
+      "time": 1796229726274,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229726244,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229726238,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229726234,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: src/components/CartridgeBayPage.tsx (0 fonksiyon, 1 entity)"
+    },
+    {
+      "time": 1796229726224,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229726209,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229726207,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: App.tsx"
+    },
+    {
+      "time": 1796229726184,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: App.tsx"
+    },
+    {
+      "time": 1796229726177,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: App.tsx"
+    },
+    {
+      "time": 1796229726174,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: App.tsx (3 fonksiyon, 5 entity)"
+    },
+    {
+      "time": 1796229726162,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: App.tsx"
+    },
+    {
+      "time": 1796229726142,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: App.tsx"
+    },
+    {
+      "time": 1796229720424,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229720396,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229720390,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229720386,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: src/components/CartridgeBayPage.tsx (0 fonksiyon, 1 entity)"
+    },
+    {
+      "time": 1796229720378,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229720363,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229720361,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: App.tsx"
+    },
+    {
+      "time": 1796229720336,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: App.tsx"
+    },
+    {
+      "time": 1796229720331,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: App.tsx"
+    },
+    {
+      "time": 1796229720327,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: App.tsx (3 fonksiyon, 5 entity)"
+    },
+    {
+      "time": 1796229720316,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: App.tsx"
+    },
+    {
+      "time": 1796229720300,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: App.tsx"
+    },
+    {
+      "time": 1796229714612,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229714581,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229714575,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229714570,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: src/components/CartridgeBayPage.tsx (0 fonksiyon, 1 entity)"
+    },
+    {
+      "time": 1796229714561,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229714546,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229714544,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: App.tsx"
+    },
+    {
+      "time": 1796229714519,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: App.tsx"
+    },
+    {
+      "time": 1796229714514,
+      "icon": "[SEMANTİK]",
+      "message": "Semantic bilgi çıkarıldı: App.tsx"
+    },
+    {
+      "time": 1796229714509,
+      "icon": "[AST]",
+      "message": "AST oluşturuldu: App.tsx (3 fonksiyon, 5 entity)"
+    },
+    {
+      "time": 1796229714499,
+      "icon": "[RAPOR]",
+      "message": "Rapor oluşturuldu: App.tsx"
+    },
+    {
+      "time": 1796229714485,
+      "icon": "✏️",
+      "message": "Değişiklik tespit edildi: App.tsx"
+    },
+    {
+      "time": 1796229708790,
+      "icon": "[GRAFİK]",
+      "message": "Bilgi grafiği güncellendi: src/components/CartridgeBayPage.tsx"
+    },
+    {
+      "time": 1796229708766,
+      "icon": "[TAMAM]",
+      "message": "Analiz tamamlandı: src/components/CartridgeBayPage.tsx"
+    }
+  ],
+  "idle": true
+}

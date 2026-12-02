@@ -395,19 +395,37 @@ export class HeliRescueGame implements ArcadeGameInstance {
           />
         ))}
 
-        {/* Survivors */}
+        {/* Survivors (Recognizable Parachutists to Rescue for +100 pts) */}
         {this.survivors.map((s) => (
           <View
             key={s.id}
-            style={[
-              styles.survivorWrap,
-              {
-                left: s.x - 4,
-                top: s.y - 6,
-              },
-            ]}
+            style={{
+              position: 'absolute',
+              left: s.x - 7,
+              top: s.y - 10,
+              width: 14,
+              height: 18,
+              alignItems: 'center',
+            }}
           >
-            {/* Tiny retro stick figure / parachute */}
+            {/* Parachute canopy */}
+            <View
+              style={{
+                width: 14,
+                height: 6,
+                borderTopLeftRadius: 7,
+                borderTopRightRadius: 7,
+                borderWidth: 1.5,
+                borderBottomWidth: 0,
+                borderColor: pixelColor,
+              }}
+            />
+            {/* Parachute cords */}
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: 9, height: 3 }}>
+              <View style={{ width: 1, height: 3, backgroundColor: pixelColor, opacity: 0.7 }} />
+              <View style={{ width: 1, height: 3, backgroundColor: pixelColor, opacity: 0.7 }} />
+            </View>
+            {/* Rescued person */}
             <View style={[styles.survivorHead, { backgroundColor: pixelColor }]} />
             <View style={[styles.survivorBody, { backgroundColor: pixelColor }]} />
           </View>

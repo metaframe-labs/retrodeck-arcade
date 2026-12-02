@@ -1,0 +1,78 @@
+{
+  "file": "src/os/render/winChromeHelper.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 296,
+    "jsx": true,
+    "imports": 4,
+    "exports": 4,
+    "functions": 5,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native ve @expo/vector-icons kullanarak isWinUiActive, getWinVariant, getWin_"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "Boolean",
+      "getPaletteId",
+      "max",
+      "round",
+      "renderFluentTile"
+    ],
+    "renders": [
+      "View",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "isWinUiActive",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getWinVariant",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getWinExplorerPalette",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderWinAppIconTile",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderFluentTile",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "9b34ff27-fe36-47eb-b27a-d63496ea12fb",
+    "fileHash": "c4e4a9d94aecf82f23a4fefd960c05dd",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056403927
+}

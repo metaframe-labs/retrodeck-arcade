@@ -185,7 +185,6 @@ class J2meModule(private val reactContext: ReactApplicationContext) :
     fun listInstalledJars(promise: Promise) {
         Thread {
             try {
-                ensureBundledSamples()
                 EmulatorApplication.init(reactContext)
                 val appsRoot = File(Config.getAppDir())
                 val dataRootPath = Config.getDataDir()

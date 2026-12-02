@@ -1,0 +1,33 @@
+{
+  "file": "src/i18n/locales/en.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 453,
+    "jsx": false,
+    "imports": 0,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [],
+    "calls": [],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "44935692-dc5d-4429-8e92-c7e418838b13",
+    "fileHash": "5dfb3b19237f70d815eb3263ff551637",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796224460580
+}

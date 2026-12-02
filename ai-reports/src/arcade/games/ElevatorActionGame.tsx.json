@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/ElevatorActionGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 489,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak ElevatorActionGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupBuilding",
+      "forEach",
+      "abs",
+      "max",
+      "min",
+      "nearestFloor",
+      "push",
+      "every",
+      "splice",
+      "filter",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "530966cf-3ade-4b85-bb2b-a1f5ae282972",
+    "fileHash": "4f12ab7ed910ff65c7067235ac063e32",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056307540
+}

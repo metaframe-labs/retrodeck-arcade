@@ -585,14 +585,9 @@ export class BreakoutGame implements ArcadeGameInstance {
               pwrTextColor = palette.pixelOn;
             }
           } else {
-            bg =
-              b.colorType === 'gold'
-                ? '#FFD700'
-                : b.colorType === 'accent'
-                ? palette.pixelOn
-                : palette.bezelAccent;
-            bBorder = '#FFFFFF33';
-            pwrTextColor = '#000000';
+            bg = palette.pixelOn;
+            bBorder = palette.screenBg;
+            pwrTextColor = palette.screenBg;
           }
 
           const opacity = isLight ? 1 : Math.max(0.45, b.hp / b.maxHp);
@@ -660,7 +655,7 @@ export class BreakoutGame implements ArcadeGameInstance {
               {
                 left: `${(l.x / ARENA_W) * 100}%`,
                 top: `${(l.y / ARENA_H) * 100}%`,
-                backgroundColor: isLight ? palette.pixelOn : '#FF0055',
+                backgroundColor: palette.pixelOn,
               },
             ]}
           />
@@ -685,13 +680,13 @@ export class BreakoutGame implements ArcadeGameInstance {
               <View
                 style={[
                   styles.gunMount,
-                  { left: 2, backgroundColor: isLight ? palette.screenBg : '#FF0055' },
+                  { left: 2, backgroundColor: palette.screenBg },
                 ]}
               />
               <View
                 style={[
                   styles.gunMount,
-                  { right: 2, backgroundColor: isLight ? palette.screenBg : '#FF0055' },
+                  { right: 2, backgroundColor: palette.screenBg },
                 ]}
               />
             </>
@@ -709,26 +704,25 @@ export class BreakoutGame implements ArcadeGameInstance {
                 top: `${((b.y - b.radius) / ARENA_H) * 100}%`,
                 width: `${((b.radius * 2) / ARENA_W) * 100}%`,
                 height: `${((b.radius * 2) / ARENA_H) * 100}%`,
-                backgroundColor: isLight ? palette.pixelOn : '#FFFFFF',
-                borderRadius: isLight ? 1.5 : 10,
+                backgroundColor: palette.pixelOn,
+                borderRadius: 999,
                 shadowColor: isLight ? 'transparent' : palette.pixelOn,
-                borderWidth: isLight ? 1 : 0,
-                borderColor: isLight ? palette.pixelOn : undefined,
+                borderWidth: 0,
                 alignItems: 'center',
                 justifyContent: 'center',
               },
             ]}
           >
-            {isLight && (
-              <View
-                style={{
-                  width: 2,
-                  height: 2,
-                  backgroundColor: palette.screenBg,
-                  borderRadius: 0.5,
-                }}
-              />
-            )}
+            <View
+              style={{
+                width: 2,
+                height: 2,
+                backgroundColor: palette.screenBg,
+                borderRadius: 999,
+                opacity: 0.75,
+                transform: [{ translateX: -1 }, { translateY: -1 }],
+              }}
+            />
           </View>
         ))}
 
@@ -743,7 +737,7 @@ export class BreakoutGame implements ArcadeGameInstance {
                 top: `${(p.y / ARENA_H) * 100}%`,
                 width: p.size,
                 height: p.size,
-                backgroundColor: isLight ? palette.pixelOn : p.color,
+                backgroundColor: palette.pixelOn,
                 opacity: isLight ? p.life * 0.9 : p.life,
               },
             ]}
@@ -759,7 +753,7 @@ export class BreakoutGame implements ArcadeGameInstance {
               {
                 left: `${(t.x / ARENA_W) * 100}%`,
                 top: `${(t.y / ARENA_H) * 100}%`,
-                color: isLight ? palette.pixelOn : t.color,
+                color: palette.pixelOn,
                 opacity: t.life,
               },
             ]}

@@ -1,0 +1,106 @@
+{
+  "file": "src/arcade/games/CraneClawGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 1030,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 5,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak pctX, pctY,  "
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupPit",
+      "random",
+      "push",
+      "cos",
+      "sin",
+      "max",
+      "min",
+      "round",
+      "round10",
+      "forEach",
+      "some",
+      "hypot",
+      "abs",
+      "sort",
+      "map",
+      "filter",
+      "reduce",
+      "slice",
+      "spawnWave",
+      "splice",
+      "emitSparks",
+      "addPopup",
+      "pctX",
+      "pctY",
+      "pctW",
+      "pctH",
+      "floor",
+      "Boolean",
+      "from",
+      "toFixed",
+      "renderPrizeSprite",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "pctX",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "pctY",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "pctW",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "pctH",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "round10",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "27a990d4-aa99-4e93-bcd5-bff9d772e333",
+    "fileHash": "4db74dfc20dfb4b1418b95382205ae0e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056303603
+}

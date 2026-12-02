@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/SumoRingGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 313,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak SumoRingGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupBout",
+      "hypot",
+      "max",
+      "pow",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "92054951-8503-48e3-9dab-c95212a64ee5",
+    "fileHash": "30eabb3429f2b1cbd800aefa5c9cc777",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056360149
+}

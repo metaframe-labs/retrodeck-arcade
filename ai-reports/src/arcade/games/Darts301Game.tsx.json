@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/Darts301Game.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 248,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak Darts301Game bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "cos",
+      "sin",
+      "max",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "bcafb915-62e5-4500-bb3c-58f4fc415a31",
+    "fileHash": "36126a80c9179187d43838a5f8116e5a",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056304422
+}

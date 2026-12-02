@@ -1,0 +1,61 @@
+{
+  "file": "src/arcade/games/TetrisGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 638,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "from",
+      "fill",
+      "Array",
+      "randomType",
+      "spawnPiece",
+      "floor",
+      "random",
+      "checkCollision",
+      "every",
+      "splice",
+      "unshift",
+      "max",
+      "lockPiece",
+      "updateInputStates",
+      "hardDrop",
+      "min",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "8f8458b3-f678-4247-8fe7-e8ca635bded4",
+    "fileHash": "39d0ae844546fc31e183180fa278116c",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796222737938
+}

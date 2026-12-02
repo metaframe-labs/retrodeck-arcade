@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/RetroSlotsGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 328,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak RetroSlotsGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "max",
+      "init",
+      "floor",
+      "random",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "881b4127-5a4f-4e88-9586-cd47f1bf549b",
+    "fileHash": "93f657b38405bebee576f7e57e713e6a",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056347780
+}

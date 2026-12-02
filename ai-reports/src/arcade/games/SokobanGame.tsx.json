@@ -1,0 +1,59 @@
+{
+  "file": "src/arcade/games/SokobanGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 542,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak Sokoban oyununu yapılandırır."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "loadLevel",
+      "forEach",
+      "min",
+      "floor",
+      "push",
+      "updateInputStates",
+      "isWall",
+      "findIndex",
+      "isBox",
+      "checkWin",
+      "some",
+      "every",
+      "filter",
+      "map",
+      "isTarget",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "af87e48a-63d6-42b4-aad8-663429a7e007",
+    "fileHash": "f21bde6bb115450e3d369c6451557b24",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056355870
+}

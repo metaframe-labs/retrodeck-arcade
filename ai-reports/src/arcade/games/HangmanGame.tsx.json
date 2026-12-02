@@ -1,0 +1,56 @@
+{
+  "file": "src/arcade/games/HangmanGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 339,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts içe aktarımları yapılmış"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "split",
+      "init",
+      "nextWord",
+      "floor",
+      "random",
+      "clear",
+      "updateInput",
+      "has",
+      "add",
+      "includes",
+      "every",
+      "max",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "427e99bb-9cc0-4d18-90eb-78b3c2535583",
+    "fileHash": "7864630524bcab4c7e98e52393c8ffb5",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056314600
+}

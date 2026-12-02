@@ -1,0 +1,58 @@
+{
+  "file": "src/arcade/games/ReversiGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 341,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak Reversi oyunu"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "from",
+      "fill",
+      "Array",
+      "push",
+      "getFlips",
+      "getValidMoves",
+      "countDiscs",
+      "updateInput",
+      "forEach",
+      "advanceTurn",
+      "sort",
+      "map",
+      "has",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "7d84d4ec-d049-4af4-b3ef-9baaf6345dae",
+    "fileHash": "4220d79717d44bc1915992161eba061e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056348720
+}

@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/JetpackJoyrideGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 281,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak Jetpack Joyride oyununu oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "max",
+      "min",
+      "floor",
+      "random",
+      "push",
+      "splice",
+      "hypot",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "00c72095-6c0f-4b3a-9e71-9a11e7f9a34f",
+    "fileHash": "6e49f1a3cf1efc533ff4fe076c38fda9",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056319832
+}

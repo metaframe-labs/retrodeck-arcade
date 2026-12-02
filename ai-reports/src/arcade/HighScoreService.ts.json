@@ -1,0 +1,47 @@
+{
+  "file": "src/arcade/HighScoreService.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 73,
+    "jsx": false,
+    "imports": 1,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "@react-native-async-storage/async-storage kullanarak yüksek skorları yönetir."
+  },
+  "graph": {
+    "dependencies": [
+      "@react-native-async-storage/async-storage"
+    ],
+    "calls": [
+      "loadFromStorage",
+      "getItem",
+      "parse",
+      "notifyListeners",
+      "setItem",
+      "stringify",
+      "add",
+      "cb",
+      "getAllScores",
+      "delete",
+      "forEach"
+    ],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "a61cc16d-3466-47f2-9b83-71079ed76e6d",
+    "fileHash": "6558c91c9e2b69df8ddfca3b9df0cbeb",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056370964
+}

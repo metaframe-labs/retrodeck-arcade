@@ -1,0 +1,63 @@
+{
+  "file": "src/arcade/games/ZombieSurvivalGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 777,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak ZombieSurvivalGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "startWave",
+      "max",
+      "floor",
+      "random",
+      "push",
+      "min",
+      "spawnWaveZombie",
+      "hypot",
+      "fireWeapon",
+      "splice",
+      "splat",
+      "maybeDropLoot",
+      "sin",
+      "collectDrop",
+      "cos",
+      "ceil",
+      "map",
+      "atan2",
+      "round",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "05d80881-125f-478d-923a-2b55a2b39414",
+    "fileHash": "e703c2214ff4587fcc95446deb14f3f3",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056370198
+}

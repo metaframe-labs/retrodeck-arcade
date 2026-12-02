@@ -1,0 +1,54 @@
+{
+  "file": "src/arcade/games/MissileCommandGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 345,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak MissileGame'i"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "map",
+      "max",
+      "min",
+      "push",
+      "filter",
+      "floor",
+      "random",
+      "hypot",
+      "splice",
+      "abs",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "e9362754-3559-4e00-a1aa-1ce6fdecde25",
+    "fileHash": "dd966f2eab3e36a81a6932988572e298",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056332245
+}

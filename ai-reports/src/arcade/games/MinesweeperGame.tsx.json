@@ -1,0 +1,57 @@
+{
+  "file": "src/arcade/games/MinesweeperGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 464,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts import eden bileşen."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "createEmptyGrid",
+      "push",
+      "random",
+      "abs",
+      "plantMines",
+      "forEach",
+      "openCell",
+      "max",
+      "updateInputStates",
+      "min",
+      "toggleFlag",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "867b7199-18de-47f9-8289-50104d354798",
+    "fileHash": "92084bf0452a9e56d51dd2b53ba4b7c4",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056331105
+}

@@ -345,58 +345,86 @@ export class DinoRunnerGame implements ArcadeGameInstance {
           );
         })}
 
-        {/* T-Rex Character */}
+        {/* Pixel-Perfect Iconic 8-bit Chrome T-Rex (2px grid) */}
         <View
           style={{
             position: 'absolute',
             left: this.dinoX,
-            top: this.dinoY - (ducking ? 15 : 26),
-            width: ducking ? 24 : 18,
-            height: ducking ? 15 : 26,
+            top: this.dinoY - (ducking ? 16 : 26),
+            width: ducking ? 30 : 22,
+            height: ducking ? 16 : 26,
           }}
         >
           {ducking ? (
             <>
-              {/* Ducking Dino */}
-              <View style={{ position: 'absolute', left: 0, top: 4, width: 16, height: 7, backgroundColor: pixelColor, borderRadius: 2 }} />
-              <View style={{ position: 'absolute', left: 13, top: 1, width: 11, height: 7, backgroundColor: pixelColor, borderRadius: 2 }}>
-                <View style={{ position: 'absolute', right: 3, top: 2, width: 2, height: 2, backgroundColor: bgColor }} />
-              </View>
-              <View style={{ position: 'absolute', left: 5, top: 11, width: 3, height: this.legFrame === 0 ? 4 : 2, backgroundColor: pixelColor }} />
-              <View style={{ position: 'absolute', left: 11, top: 11, width: 3, height: this.legFrame === 1 ? 4 : 2, backgroundColor: pixelColor }} />
+              {/* Ducking T-Rex: crisp horizontal 2px pixel rows */}
+              <View style={{ position: 'absolute', left: 18, top: 0, width: 10, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 16, top: 2, width: 4, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 22, top: 2, width: 8, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 0, top: 4, width: 2, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 4, top: 4, width: 26, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 0, top: 6, width: 22, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 2, top: 8, width: 26, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 4, top: 10, width: 14, height: 2, backgroundColor: pixelColor }} />
+              {/* Alternating running legs */}
+              <View style={{ position: 'absolute', left: 6, top: 12, width: 2, height: this.legFrame === 0 ? 4 : 2, backgroundColor: pixelColor }} />
+              {this.legFrame === 0 && <View style={{ position: 'absolute', left: 6, top: 14, width: 4, height: 2, backgroundColor: pixelColor }} />}
+              <View style={{ position: 'absolute', left: 12, top: 12, width: 2, height: this.legFrame === 1 ? 4 : 2, backgroundColor: pixelColor }} />
+              {this.legFrame === 1 && <View style={{ position: 'absolute', left: 12, top: 14, width: 4, height: 2, backgroundColor: pixelColor }} />}
             </>
           ) : (
             <>
-              {/* Standing / Jumping Dino */}
-              <View style={{ position: 'absolute', left: 7, top: 0, width: 11, height: 9, backgroundColor: pixelColor, borderRadius: 2 }}>
-                <View style={{ position: 'absolute', right: 3, top: 2, width: 2, height: 2, backgroundColor: bgColor }} />
-              </View>
-              <View style={{ position: 'absolute', left: 3, top: 8, width: 11, height: 11, backgroundColor: pixelColor, borderRadius: 2 }} />
-              {/* Tail */}
-              <View style={{ position: 'absolute', left: 0, top: 11, width: 4, height: 5, backgroundColor: pixelColor }} />
-              {/* Tiny arm */}
-              <View style={{ position: 'absolute', left: 14, top: 12, width: 3, height: 2, backgroundColor: pixelColor }} />
-              {/* Legs */}
+              {/* Row 0: Head crown */}
+              <View style={{ position: 'absolute', left: 10, top: 0, width: 10, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 1: Head + eye cutout (gap at left:12) */}
+              <View style={{ position: 'absolute', left: 8, top: 2, width: 4, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 14, top: 2, width: 8, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 2-3: Upper snout */}
+              <View style={{ position: 'absolute', left: 8, top: 4, width: 14, height: 4, backgroundColor: pixelColor }} />
+              {/* Row 4: Open mouth slit */}
+              <View style={{ position: 'absolute', left: 8, top: 8, width: 6, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 5: Lower jaw */}
+              <View style={{ position: 'absolute', left: 8, top: 10, width: 12, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 6: Tail tip + neck */}
+              <View style={{ position: 'absolute', left: 0, top: 12, width: 2, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 6, top: 12, width: 8, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 7: Tail + chest + tiny arm */}
+              <View style={{ position: 'absolute', left: 0, top: 14, width: 2, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 4, top: 14, width: 14, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 8: Tail + torso + claw */}
+              <View style={{ position: 'absolute', left: 0, top: 16, width: 14, height: 2, backgroundColor: pixelColor }} />
+              <View style={{ position: 'absolute', left: 16, top: 16, width: 2, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 9: Belly + tail base */}
+              <View style={{ position: 'absolute', left: 0, top: 18, width: 14, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 10: Hips */}
+              <View style={{ position: 'absolute', left: 2, top: 20, width: 10, height: 2, backgroundColor: pixelColor }} />
+              {/* Row 11-12: Animated Legs + Feet */}
               <View
                 style={{
                   position: 'absolute',
-                  left: 5,
-                  top: 19,
-                  width: 3,
-                  height: !this.isGrounded ? 6 : this.legFrame === 0 ? 7 : 4,
+                  left: 4,
+                  top: 22,
+                  width: 2,
+                  height: !this.isGrounded ? 4 : this.legFrame === 0 ? 4 : 2,
                   backgroundColor: pixelColor,
                 }}
               />
+              {(!this.isGrounded || this.legFrame === 0) && (
+                <View style={{ position: 'absolute', left: 4, top: 24, width: 4, height: 2, backgroundColor: pixelColor }} />
+              )}
               <View
                 style={{
                   position: 'absolute',
                   left: 10,
-                  top: 19,
-                  width: 3,
-                  height: !this.isGrounded ? 6 : this.legFrame === 1 ? 7 : 4,
+                  top: 22,
+                  width: 2,
+                  height: !this.isGrounded ? 4 : this.legFrame === 1 ? 4 : 2,
                   backgroundColor: pixelColor,
                 }}
               />
+              {(!this.isGrounded || this.legFrame === 1) && (
+                <View style={{ position: 'absolute', left: 10, top: 24, width: 4, height: 2, backgroundColor: pixelColor }} />
+              )}
             </>
           )}
         </View>

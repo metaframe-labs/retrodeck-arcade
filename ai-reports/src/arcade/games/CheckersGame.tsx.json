@@ -1,0 +1,60 @@
+{
+  "file": "src/arcade/games/CheckersGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 384,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak CheckersGame."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "from",
+      "fill",
+      "Array",
+      "abs",
+      "push",
+      "getMovesForPiece",
+      "filter",
+      "updateInput",
+      "find",
+      "applyMove",
+      "getAllMoves",
+      "random",
+      "flat",
+      "map",
+      "has",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "6566b173-4cc7-49a6-affd-7bb1374848c0",
+    "fileHash": "31cbf6a0744be083960e84b3de22c97b",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056300647
+}

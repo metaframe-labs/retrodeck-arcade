@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/BattleshipGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 424,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun geliştir"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupBoard",
+      "from",
+      "fill",
+      "Array",
+      "max",
+      "forEach",
+      "random",
+      "floor",
+      "push",
+      "every",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "e5f776d7-1e73-4a15-9d30-2273a1b92239",
+    "fileHash": "7711d93867c3604d8bf40b0c5773e013",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056287953
+}

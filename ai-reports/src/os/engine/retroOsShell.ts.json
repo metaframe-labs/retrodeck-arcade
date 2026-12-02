@@ -1,0 +1,106 @@
+{
+  "file": "src/os/engine/retroOsShell.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 452,
+    "jsx": false,
+    "imports": 8,
+    "exports": 2,
+    "functions": 2,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "src/arcade/types.ts",
+      "src/arcade/cartridges.ts",
+      "src/audio/RetroAudioEngine.ts",
+      "src/services/somaRadioService.ts",
+      "src/services/byokAiService.ts",
+      "src/os/retroOsData.ts",
+      "src/os/engine/formatSimEngine.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "slice",
+      "push",
+      "max",
+      "trim",
+      "getCartridges",
+      "getHighScores",
+      "getProviderMeta",
+      "split",
+      "toLowerCase",
+      "join",
+      "pushTermLines",
+      "getPaletteName",
+      "floor",
+      "setLang",
+      "toggleLang",
+      "toUpperCase",
+      "toUTCString",
+      "includes",
+      "sort",
+      "filter",
+      "entries",
+      "map",
+      "parseInt",
+      "isNaN",
+      "find",
+      "getIsPro",
+      "isCartridgeProLocked",
+      "onLaunchGame",
+      "random",
+      "findIndex",
+      "playNokiaMelody",
+      "playNokiaSmsTone",
+      "stopNokiaMelody",
+      "onCyclePalette",
+      "setMenuStyle",
+      "cycleMenuStyle",
+      "openWallpaperGallery",
+      "setWallpaperById",
+      "onRequestKeyboard",
+      "then",
+      "onResetProDebug",
+      "triggerPurchaseFailedSms",
+      "triggerPurchaseSuccessSms",
+      "markUserInteraction",
+      "triggerLivePersonaSms",
+      "openFormatSimulator",
+      "activatePostFormatWinTheme",
+      "fetchWapPage",
+      "catch",
+      "callBYOKAIChat"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "pushTermLinesImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "execTermCmdImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "6f192b7f-0f99-44cb-a366-38086067e5bf",
+    "fileHash": "3bc439f0b9781574c4b3494517b85d06",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796213456241
+}

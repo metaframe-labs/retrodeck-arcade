@@ -1,0 +1,48 @@
+{
+  "file": "src/services/otaUpdateService.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 61,
+    "jsx": false,
+    "imports": 1,
+    "exports": 1,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "expo-updates"
+    ],
+    "calls": [
+      "checkForUpdateAsync",
+      "fetchUpdateAsync",
+      "reloadAsync",
+      "String",
+      "slice"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "checkAndApplyOtaUpdate",
+      "type": "function",
+      "async": true,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "d8bac339-bd9c-4680-b58e-8ee26d948be6",
+    "fileHash": "51ff06e0cd53d9751efdbd614d372e95",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796209045955
+}

@@ -1,0 +1,63 @@
+{
+  "file": "src/components/RetroDisplay.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 235,
+    "jsx": true,
+    "imports": 4,
+    "exports": 1,
+    "functions": 1,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "RetroDisplay bileşeni, Chip8CPU ve paletleri kullanarak react-native ile layout yönetir."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/core/Chip8CPU.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "useState",
+      "setSize",
+      "useMemo",
+      "push",
+      "max",
+      "map",
+      "round",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "RetroDisplay",
+      "type": "component",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "handleLayout",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "f6b969df-d00f-4eb8-add5-e29aa965669f",
+    "fileHash": "c73f35b9eaa9fd140cc25df565b7442e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056375979
+}

@@ -1,0 +1,104 @@
+{
+  "file": "src/os/render/renderFormatApp.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 1992,
+    "jsx": true,
+    "imports": 7,
+    "exports": 5,
+    "functions": 5,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "renderFormatApp, renderWinPostFormatBoot, renderWinPostFormatTopBar, renderWinPostFormatTa"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/i18n/retroI18n.ts",
+      "src/os/engine/formatSimEngine.ts",
+      "src/os/RetroDeckOS.tsx",
+      "src/os/retroOsStyles.ts"
+    ],
+    "calls": [
+      "getFormatPresets",
+      "round",
+      "sin",
+      "cos",
+      "pickLang",
+      "map",
+      "floor",
+      "min",
+      "getWipeLogLines",
+      "from",
+      "getInstallEtaJoke",
+      "getInstallCdKeySlice",
+      "getInstallDriverChecklist",
+      "abs",
+      "getPaletteId",
+      "Boolean",
+      "max",
+      "ceil",
+      "toUpperCase",
+      "onPlaySound",
+      "goDesktop",
+      "launchDesktopApp",
+      "formatClock",
+      "getVisibleDesktopIcons",
+      "toLowerCase",
+      "dismissWinActivation"
+    ],
+    "renders": [
+      "View",
+      "Text",
+      "Pressable",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "renderFormatApp",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderWinPostFormatBoot",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderWinPostFormatTopBar",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderWinPostFormatTaskbar",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderWinActivationScreen",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "8e467cb7-8306-4f01-abad-bf568a9fbdde",
+    "fileHash": "662117a8f2f8fb7880ddd2efe9329e68",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056398477
+}

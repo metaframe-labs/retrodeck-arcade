@@ -1,0 +1,67 @@
+{
+  "file": "src/os/render/renderProgramsFolder.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 193,
+    "jsx": true,
+    "imports": 6,
+    "exports": 1,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "renderProgramsFolder bileşeni react, react-native ve gerekli modülleri kullanarak renderer"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/i18n/retroI18n.ts",
+      "src/os/RetroDeckOS.tsx",
+      "src/os/render/winChromeHelper.tsx"
+    ],
+    "calls": [
+      "getWinVariant",
+      "getWinExplorerPalette",
+      "getProgramsFolderItems",
+      "max",
+      "ceil",
+      "min",
+      "floor",
+      "pickLang",
+      "onPlaySound",
+      "from",
+      "getDesktopLabel",
+      "launchDesktopApp",
+      "renderWinAppIconTile",
+      "includes"
+    ],
+    "renders": [
+      "View",
+      "Ionicons",
+      "Text",
+      "Pressable"
+    ]
+  },
+  "entities": [
+    {
+      "name": "renderProgramsFolder",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "024ff57d-8467-4a8d-8428-70120681c0fe",
+    "fileHash": "ae46d9a55ea981812d18b3d69a139bb2",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056401974
+}

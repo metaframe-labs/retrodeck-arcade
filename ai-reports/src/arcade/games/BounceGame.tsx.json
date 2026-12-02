@@ -1,0 +1,84 @@
+{
+  "file": "src/arcade/games/BounceGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 1073,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 2,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak nextRand,next"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "loadLevel",
+      "push",
+      "generateProceduralLevel",
+      "nextRand",
+      "floor",
+      "nextRange",
+      "Number",
+      "toFixed",
+      "max",
+      "reset",
+      "pow",
+      "min",
+      "spawnSparkles",
+      "addFloatText",
+      "abs",
+      "spawnDust",
+      "sin",
+      "now",
+      "handleBallDie",
+      "hypot",
+      "splice",
+      "spawnExplosion",
+      "random",
+      "cos",
+      "filter",
+      "map",
+      "from",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "nextRand",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "nextRange",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "ef877640-d514-4245-bb50-aaab5bc6fbda",
+    "fileHash": "e3596c4a5fd39447bfd23f8d29c656ea",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056291414
+}

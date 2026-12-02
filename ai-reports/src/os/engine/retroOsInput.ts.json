@@ -1,0 +1,130 @@
+{
+  "file": "src/os/engine/retroOsInput.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 2536,
+    "jsx": false,
+    "imports": 14,
+    "exports": 4,
+    "functions": 5,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "@react-native-async-storage/async-storage",
+      "src/arcade/types.ts",
+      "src/arcade/cartridges.ts",
+      "src/theme/palettes.ts",
+      "src/audio/RetroAudioEngine.ts",
+      "src/services/somaRadioService.ts",
+      "src/services/otaUpdateService.ts",
+      "src/os/retroOsData.ts",
+      "src/i18n/retroI18n.ts",
+      "src/os/engine/autonomousSmsSim.ts",
+      "src/os/engine/formatSimEngine.ts",
+      "src/os/engine/storeSimEngine.ts",
+      "src/os/render/winChromeHelper.tsx",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "slice",
+      "trim",
+      "playNokiaMelody",
+      "replace",
+      "find",
+      "getAllContacts",
+      "playOutgoingRingback",
+      "playDialKey",
+      "openFormatSimulator",
+      "dismissPostFormatWinActivation",
+      "onPlaySound",
+      "updateFormatSimFrame",
+      "stopNokiaMelody",
+      "removeCustomWallpaper",
+      "cycleWallpaperDim",
+      "cycleWallpaperViewMode",
+      "pickAndCropCustomWallpaper",
+      "setWallpaperById",
+      "getActiveWallpaper",
+      "tOs",
+      "getKeyboardBinding",
+      "resetMultiTap",
+      "setKeyboardText",
+      "sendPictureSmsToAi",
+      "submitKeyboard",
+      "now",
+      "toUpperCase",
+      "pressCalcKey",
+      "indexOf",
+      "includes",
+      "togglePlay",
+      "getIsPlaying",
+      "setVolume",
+      "max",
+      "getVolume",
+      "min",
+      "parseInt",
+      "setChannel",
+      "playCurrentChannel",
+      "getArcadeCatalogEntries",
+      "launchArcadeEntry",
+      "removeSelectedJ2meGame",
+      "onLaunchJ2me",
+      "getWinStartLeftItems",
+      "getWinStartRightItems",
+      "launchDesktopApp",
+      "getVisibleDesktopIcons",
+      "getStoreVisibleItems",
+      "cancelStoreDownload",
+      "uninstallStoreApp"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "executePhoneKeyImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "pressNumericKeyImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "resetMultiTap",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "execPaintBarAction",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "updateOsFrameImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "f0e622d1-45d4-48b1-b6bd-48c4ff8079af",
+    "fileHash": "42da3bbbcb2a304e4e53db2cc0e4fade",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796228517226
+}

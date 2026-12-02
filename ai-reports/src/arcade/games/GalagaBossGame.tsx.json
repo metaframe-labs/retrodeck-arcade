@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/GalagaBossGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 371,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak GalagaBoss iç"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnBoss",
+      "max",
+      "min",
+      "push",
+      "hypot",
+      "splice",
+      "explode",
+      "cos",
+      "sin",
+      "map",
+      "floor",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "4643b78b-85d9-4758-86d8-4efead51b36c",
+    "fileHash": "33c84230f46184d7bdebd96da6e3479e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056311162
+}

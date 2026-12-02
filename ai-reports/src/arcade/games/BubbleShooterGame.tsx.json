@@ -1,0 +1,63 @@
+{
+  "file": "src/arcade/games/BubbleShooterGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 378,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak BubbleShooterGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupBoard",
+      "from",
+      "fill",
+      "Array",
+      "floor",
+      "random",
+      "max",
+      "min",
+      "add",
+      "shift",
+      "push",
+      "has",
+      "some",
+      "cos",
+      "sin",
+      "abs",
+      "hypot",
+      "snapAndMatch",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "6aabc956-3583-43a6-a3ab-d5677ea88dd4",
+    "fileHash": "0587fe1e880a42042a636eec53edd85b",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056295464
+}

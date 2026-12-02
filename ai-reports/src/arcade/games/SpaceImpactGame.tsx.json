@@ -1,0 +1,68 @@
+{
+  "file": "src/arcade/games/SpaceImpactGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 914,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "toFixed",
+      "push",
+      "compileSprite",
+      "init",
+      "random",
+      "max",
+      "min",
+      "now",
+      "spawnExplosion",
+      "handleEnemyDefeated",
+      "addFloatText",
+      "splice",
+      "some",
+      "sin",
+      "damagePlayer",
+      "cos",
+      "map",
+      "floor",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "compileSprite",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "948eefcb-8b68-4672-a12a-db63825f5838",
+    "fileHash": "a9d3f5b08287d765f6c4dba6024835bf",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796223284940
+}

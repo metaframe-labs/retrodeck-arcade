@@ -48,6 +48,9 @@ export interface RetroDeckOSCallbacks {
   getInstalledJ2meGames?: () => Promise<SavedJ2meGame[]>;
   deleteInstalledJ2meGame?: (appPath: string) => Promise<boolean>;
   onOpenCartVault: () => void;
+  onOpenDevCart?: () => void;
+  onOpenThemePicker?: () => void;
+  onResetConsoleSettings?: () => void;
   onCyclePalette: () => void;
   onSelectPalette?: (id: RetroPaletteId) => void;
   onSetTemporaryPalette?: (palette: RetroPalette | null) => void;
@@ -111,6 +114,7 @@ import {
 } from './render/renderFormatApp';
 import { renderStoreApp } from './render/renderStoreApp';
 import { renderProgramsFolder } from './render/renderProgramsFolder';
+import { renderBootScreen } from './render/renderBootScreen';
 import { getWinVariant, isWinUiActive } from './render/winChromeHelper';
 import { StoreDownloadState } from './engine/storeSimEngine';
 import {
@@ -268,6 +272,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ j2meGames: SavedJ2meGame[] = [];
   /** @internal */ j2meIdx = 0;
   /** @internal */ j2meDeleteConfirm = false;
+  /** @internal */ j2meShowInfo = false;
 
   /** @internal */ refreshJ2meGames() {
     this.cb.getInstalledJ2meGames?.()
@@ -296,13 +301,11 @@ export class RetroDeckOS implements ArcadeGameInstance {
     | { kind: 'jar'; jar: SavedJ2meGame }
     | { kind: 'cart'; cart: ArcadeCartridgeDef; cartIndex: number }
   )[] {
-    const jars = this.j2meGames.map((jar) => ({ kind: 'jar' as const, jar }));
-    const carts = this.cb.getCartridges().map((cart, cartIndex) => ({
+    return this.cb.getCartridges().map((cart, cartIndex) => ({
       kind: 'cart' as const,
       cart,
       cartIndex,
     }));
-    return [...jars, ...carts];
   }
 
   /** @internal */ launchArcadeEntry(
@@ -454,10 +457,10 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ termOut: string[] = [
     'root@retrodeck',
     '------------------',
-    'OS: RetroDeck v1.2',
-    'CPU: ARM64 @ 60Hz',
-    'ROMS: 100 + BYOK AI',
-    'TYPE "help" OR [KBD]',
+    'OS: RetroDeck OS 1.2',
+    'Kernel: 6.1.0-rd8',
+    'Shell: rdsh 1.2',
+    'Mem: 18KB / 64KB',
   ];
 
   // Setup, Wallpaper & Format Simulation state
@@ -468,6 +471,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ deviceScrollRef: React.ComponentRef<typeof ScrollView> | null = null;
   /** @internal */ deviceScrollY = 0;
   /** @internal */ menuStylePickerIdx = 0;
+  /** @internal */ setupResetConfirm = false;
   /** @internal */ startupSoundId: StartupSoundId = 'auto';
   /** @internal */ startupSoundPickerIdx = 0;
   /** @internal */ xboxBladeIdx = 0;
@@ -478,7 +482,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ wallpaperDimIdx = 1; // 0 = Bright, 1 = Balanced, 2 = Dark
   /** @internal */ wallpaperCleanPreview = false;
   /** @internal */ wallpaperViewMode: 'preview' | 'grid3x2' | 'grid4x3' = 'preview';
-  /** @internal */ menuStyle: DesktopMenuStyle = 'grid';
+  /** @internal */ menuStyle: DesktopMenuStyle = 'dock';
   /** @internal */ formatSim: FormatSimState = createInitialFormatState();
   /** @internal */ postFormatWinStyle: PostFormatWinStyle | null = null;
   /** @internal */ postFormatWinTimer = 0;
@@ -1298,6 +1302,29 @@ export class RetroDeckOS implements ArcadeGameInstance {
     this.reset();
   }
 
+  public resetSettingsToDefaults(): void {
+    this.clearPostFormatWinTheme?.();
+    this.menuStyle = 'dock';
+    this.wallpaperId = 'none';
+    this.wallpaperIdx = 0;
+    this.wallpaperDimIdx = 0;
+    this.startupSoundId = 'auto';
+    this.clockFace = 'analog';
+    this.liveAiSmsEnabled = false;
+    this.setupResetConfirm = false;
+    AsyncStorage.multiRemove([
+      MENU_STYLE_STORAGE_KEY,
+      WALLPAPER_STORAGE_KEY,
+      WALLPAPER_DIM_STORAGE_KEY,
+      STARTUP_SOUND_STORAGE_KEY,
+      CLOCK_FACE_STORAGE_KEY,
+      LIVE_AI_SMS_STORAGE_KEY,
+    ]).catch(() => {});
+    this.cb.onResetConsoleSettings?.();
+    this.smsBanner = tOs('setupResetDone', this.lang);
+    this.smsBannerTimer = 2.8;
+  }
+
   public reset() {
     if (this.postFormatWinActivationScreen) {
       this.dismissWinActivation(true);
@@ -1442,7 +1469,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
     if (this.chatLines.length > 60) {
       this.chatLines = this.chatLines.slice(this.chatLines.length - 60);
     }
-    this.chatScroll = Math.max(0, this.chatLines.length - 6);
+    this.chatScroll = Math.max(0, this.chatLines.length - 11);
   }
 
   /** @internal */ executeAiActions(rawReply: string): { displayText: string; actionLogs: string[] } {
@@ -1507,6 +1534,15 @@ export class RetroDeckOS implements ArcadeGameInstance {
       this.calcAcc = null;
       this.calcOp = null;
       this.calcFresh = true;
+      return;
+    }
+    if (k === '%') {
+      const cur = parseFloat(this.calcDisplay);
+      if (!Number.isNaN(cur)) {
+        const res = Number((cur / 100).toPrecision(10));
+        this.calcDisplay = String(res).slice(0, 12);
+        this.calcFresh = true;
+      }
       return;
     }
     if (k === '.' && !this.calcDisplay.includes('.')) {
@@ -1580,23 +1616,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
       if (this.postFormatWinStyle) {
         return renderWinPostFormatBoot(this);
       }
-      const pct = Math.min(100, Math.floor((this.bootTimer / 3.2) * 100));
-      return (
-        <View style={[styles.container, { backgroundColor: bg, justifyContent: 'center', alignItems: 'center' }]}>
-          <Text style={[styles.bootLogo, { color: fg }]}>RETRODECK OS</Text>
-          <Text style={[styles.bootSub, { color: fg }]}>{tOs('bootSub', this.lang)}</Text>
-          <View style={[styles.bootBar, { borderColor: fg }]}>
-            <View style={{ width: `${pct}%`, height: '100%', backgroundColor: fg }} />
-          </View>
-          <Text style={[styles.bootLog, { color: fg }]}>
-            {pct < 35
-              ? tOs('bootMemCheck', this.lang)
-              : pct < 75
-              ? tOs('bootMounting', { count: this.cb.getCartridges().length }, this.lang)
-              : tOs('bootStarting', this.lang)}
-          </Text>
-        </View>
-      );
+      return renderBootScreen(this, fg, bg);
     }
 
     // Dynamic Lock Screen adapted to active menu style / theme

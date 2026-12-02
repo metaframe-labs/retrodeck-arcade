@@ -265,6 +265,37 @@ export class TronCyclesGame implements ArcadeGameInstance {
           />
         ))}
 
+        {/* Legend */}
+        {!this.isMenu && (
+          <View
+            style={{
+              position: 'absolute',
+              top: 4,
+              left: 6,
+              right: 6,
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              opacity: 0.7,
+            }}
+          >
+            <Text style={{ fontFamily: 'monospace', fontSize: 8, fontWeight: '900', color: pixelColor }}>
+              ■ YOU
+            </Text>
+            <Text style={{ fontFamily: 'monospace', fontSize: 8, fontWeight: '900', color: pixelColor }}>
+              □ CPU
+            </Text>
+          </View>
+        )}
+
+        {/* Round Result Banner */}
+        {!this.isMenu && this.roundPause > 0 && this.roundMsg ? (
+          <View style={styles.menuOverlay}>
+            <View style={[styles.menuCard, { backgroundColor: isLight ? palette.screenBg : '#111', borderColor: pixelColor }]}>
+              <Text style={[styles.menuTitle, { color: pixelColor, fontSize: 13 }]}>{this.roundMsg}</Text>
+            </View>
+          </View>
+        ) : null}
+
         {this.isMenu && (
           <View style={styles.menuOverlay}>
             <View style={[styles.menuCard, { backgroundColor: isLight ? palette.screenBg : '#111', borderColor: pixelColor }]}>

@@ -1,0 +1,54 @@
+{
+  "file": "src/arcade/games/MathBlitzGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 321,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak MathBlitzGame"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "nextQuestion",
+      "floor",
+      "random",
+      "max",
+      "add",
+      "sort",
+      "from",
+      "indexOf",
+      "updateInput",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "da41ca1b-1bbc-4f5b-ae46-b828951c68a2",
+    "fileHash": "c101833437f17c4d7ee05c4a436d174d",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056327862
+}

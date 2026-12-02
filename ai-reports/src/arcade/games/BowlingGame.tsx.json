@@ -1,0 +1,54 @@
+{
+  "file": "src/arcade/games/BowlingGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 341,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts importlarını içeren bile"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "setupPins",
+      "resetBall",
+      "push",
+      "max",
+      "min",
+      "hypot",
+      "random",
+      "filter",
+      "some",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "ec28c7a5-93e6-412f-a0bc-fd4f154b8c35",
+    "fileHash": "ee78e26e0824cbd0b07dadbeaf924e9a",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056292412
+}

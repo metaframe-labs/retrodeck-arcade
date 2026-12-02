@@ -1,0 +1,51 @@
+{
+  "file": "src/arcade/games/PenaltyKickGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 339,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak PenaltyKickGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "resetKick",
+      "min",
+      "random",
+      "floor",
+      "sin",
+      "abs",
+      "max",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "475ddb6e-3287-4d42-b3aa-1aae48252272",
+    "fileHash": "bccb6f6cf81c2050bcb336ae4754d124",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056337464
+}

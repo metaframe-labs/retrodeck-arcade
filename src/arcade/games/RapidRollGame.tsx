@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import {
   ArcadeGameInstance,
   ArcadeInput,
@@ -194,13 +195,11 @@ export class RapidRollGame implements ArcadeGameInstance {
     this.ball.vx = Math.max(-maxVx, Math.min(maxVx, this.ball.vx));
     this.ball.x += this.ball.vx * dt;
 
-    // Screen walls
-    if (this.ball.x - this.ball.r < 4) {
-      this.ball.x = 4 + this.ball.r;
-      this.ball.vx = 0;
-    } else if (this.ball.x + this.ball.r > ARENA_W - 4) {
-      this.ball.x = ARENA_W - 4 - this.ball.r;
-      this.ball.vx = 0;
+    // Horizontal screen wrap-around so players can reach far platforms from either edge
+    if (this.ball.x < -this.ball.r) {
+      this.ball.x = ARENA_W + this.ball.r;
+    } else if (this.ball.x > ARENA_W + this.ball.r) {
+      this.ball.x = -this.ball.r;
     }
 
     // 2. Gravity & Vertical Movement
@@ -423,16 +422,8 @@ export class RapidRollGame implements ArcadeGameInstance {
                   top: `${(p.y / ARENA_H) * 100}%`,
                   width: `${(p.w / ARENA_W) * 100}%`,
                   height: `${(p.h / ARENA_H) * 100}%`,
-                  backgroundColor: p.isSpikes
-                    ? isLight
-                      ? palette.pixelOn
-                      : '#A82835'
-                    : palette.pixelOn,
-                  borderColor: isLight
-                    ? palette.pixelOn
-                    : p.isSpikes
-                    ? '#FF2A6D'
-                    : palette.pixelOn,
+                  backgroundColor: palette.pixelOn,
+                  borderColor: palette.pixelOn,
                 },
               ]}
             >
@@ -444,7 +435,7 @@ export class RapidRollGame implements ArcadeGameInstance {
                       key={idx}
                       style={[
                         styles.smallSpike,
-                        isLight && { borderBottomColor: palette.screenBg },
+                        { borderBottomColor: palette.pixelOn },
                       ]}
                     />
                   ))}
@@ -453,15 +444,8 @@ export class RapidRollGame implements ArcadeGameInstance {
 
               {/* Rare Heart Item */}
               {p.hasHeart && !p.heartCollected && (
-                <View style={styles.heartItem}>
-                  <Text
-                    style={[
-                      styles.heartText,
-                      isLight && { color: palette.screenBg },
-                    ]}
-                  >
-                    ♥
-                  </Text>
+                <View style={[styles.heartItem, { backgroundColor: 'transparent' }]}>
+                  <Ionicons name="heart" size={11} color={palette.pixelOn} />
                 </View>
               )}
             </View>
@@ -478,10 +462,10 @@ export class RapidRollGame implements ArcadeGameInstance {
                 top: `${((this.ball.y - this.ball.r) / ARENA_H) * 100}%`,
                 width: `${((this.ball.r * 2) / ARENA_W) * 100}%`,
                 height: `${((this.ball.r * 2) / ARENA_H) * 100}%`,
-                backgroundColor: isLight ? palette.pixelOn : '#FF3B30',
-                shadowColor: isLight ? 'transparent' : '#FF3B30',
-                borderWidth: isLight ? 1.5 : 0,
-                borderColor: isLight ? palette.pixelOn : undefined,
+                backgroundColor: palette.pixelOn,
+                shadowColor: isLight ? 'transparent' : palette.pixelOn,
+                borderWidth: 1.5,
+                borderColor: palette.pixelOn,
               },
             ]}
           >
@@ -509,7 +493,7 @@ export class RapidRollGame implements ArcadeGameInstance {
                 top: `${(pt.y / ARENA_H) * 100}%`,
                 width: pt.size,
                 height: pt.size,
-                backgroundColor: pt.color,
+                backgroundColor: palette.pixelOn,
                 opacity: pt.life,
               },
             ]}
@@ -529,7 +513,6 @@ const styles = StyleSheet.create({
     height: CEILING_SPIKE_H,
     flexDirection: 'row',
     zIndex: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.25)',
   },
   ceilingSpike: {
     position: 'absolute',

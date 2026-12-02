@@ -1,0 +1,65 @@
+{
+  "file": "src/core/disassembler.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 79,
+    "jsx": false,
+    "imports": 0,
+    "exports": 1,
+    "functions": 4,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "hex2, hex3, reg ve disassembleOpcode içeren bir disassembler modülüdür."
+  },
+  "graph": {
+    "dependencies": [],
+    "calls": [
+      "padStart",
+      "toUpperCase",
+      "toString",
+      "hex3",
+      "reg",
+      "hex2"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "hex2",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "hex3",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "reg",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "disassembleOpcode",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "2f8d5659-acb0-48a8-80a3-5691d820c6d1",
+    "fileHash": "944cbf02385dd873e954200bf6a66108",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056383994
+}

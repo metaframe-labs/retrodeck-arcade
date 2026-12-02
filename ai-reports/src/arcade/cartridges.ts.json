@@ -1,0 +1,76 @@
+{
+  "file": "src/arcade/cartridges.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 658,
+    "jsx": false,
+    "imports": 26,
+    "exports": 1,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "src/arcade/types.ts",
+      "src/arcade/games/SnakeGame.tsx",
+      "src/arcade/games/RapidRollGame.tsx",
+      "src/arcade/games/SpaceImpactGame.tsx",
+      "src/arcade/games/BreakoutGame.tsx",
+      "src/arcade/games/TetrisGame.tsx",
+      "src/arcade/games/SpaceInvadersGame.tsx",
+      "src/arcade/games/HeliRescueGame.tsx",
+      "src/arcade/games/MinesweeperGame.tsx",
+      "src/arcade/games/BrickRacingGame.tsx",
+      "src/arcade/games/Game2048.tsx",
+      "src/arcade/games/DinoRunnerGame.tsx",
+      "src/arcade/games/PongGame.tsx",
+      "src/arcade/games/TankBattleGame.tsx",
+      "src/arcade/games/BombermanGame.tsx",
+      "src/arcade/games/SimonMemoryGame.tsx",
+      "src/arcade/games/Connect4Game.tsx",
+      "src/arcade/games/Puzzle15Game.tsx",
+      "src/arcade/games/TronCyclesGame.tsx",
+      "src/arcade/games/BlackjackGame.tsx",
+      "src/arcade/games/TicTacToeGame.tsx",
+      "src/arcade/games/SudokuMiniGame.tsx",
+      "src/arcade/games/PianoTilesGame.tsx",
+      "src/arcade/games/CheckersGame.tsx",
+      "src/arcade/games/Match3Game.tsx",
+      "src/arcade/games/CraneClawGame.tsx"
+    ],
+    "calls": [
+      "init",
+      "setHighScore",
+      "filter",
+      "map",
+      "find",
+      "Boolean",
+      "has",
+      "startsWith"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "isCartridgeProLocked",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "21a42b23-210b-4d94-8b2a-6e299e01c528",
+    "fileHash": "ce17d6c62b9628563b95e8c65647ce73",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796227998793
+}

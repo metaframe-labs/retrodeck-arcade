@@ -145,22 +145,44 @@ export class PinballGame implements ArcadeGameInstance {
       }
     }
 
-    // Left Flipper (TABLE_L+12 .. 152, y ~ 202)
-    if (this.by >= 186 && this.by <= 212 && this.bx >= TABLE_L + 4 && this.bx <= 156 && this.bvy > 0) {
-      this.by = 186;
-      const boosted = this.leftUp && !prevLeft ? 1.45 : this.leftUp ? 1.18 : 0.8;
-      this.bvy = -215 * boosted;
-      this.bvx += 75;
-      sound = this.leftUp ? 'powerup' : 'hit';
+    // Left Flipper (TABLE_L+6 .. 148)
+    if (this.bx >= TABLE_L + 4 && this.bx <= 150) {
+      const t = Math.max(0, Math.min(1, (this.bx - (TABLE_L + 6)) / (148 - (TABLE_L + 6))));
+      const flipY = this.leftUp ? 202 - t * 18 : 194 + t * 16;
+      if (this.by + this.br >= flipY && this.by - this.br <= flipY + 14 && this.bvy >= -20) {
+        this.by = flipY - this.br;
+        if (this.leftUp) {
+          const freshFlip = !prevLeft;
+          const power = freshFlip ? 275 + t * 90 : 210 + t * 40;
+          this.bvy = -power;
+          this.bvx = (t - 0.35) * 240;
+          sound = freshFlip ? 'powerup' : 'hit';
+        } else {
+          // Roll cleanly along the top of the resting sloped flipper toward center
+          this.bvy = 18;
+          this.bvx = Math.max(this.bvx + 180 * dt, 65);
+        }
+      }
     }
 
-    // Right Flipper (168 .. TABLE_R-12, y ~ 202)
-    if (this.by >= 186 && this.by <= 212 && this.bx >= 164 && this.bx <= TABLE_R - 4 && this.bvy > 0) {
-      this.by = 186;
-      const boosted = this.rightUp && !prevRight ? 1.45 : this.rightUp ? 1.18 : 0.8;
-      this.bvy = -215 * boosted;
-      this.bvx -= 75;
-      sound = this.rightUp ? 'powerup' : 'hit';
+    // Right Flipper (172 .. TABLE_R-6)
+    if (this.bx >= 170 && this.bx <= TABLE_R - 4) {
+      const t = Math.max(0, Math.min(1, (TABLE_R - 6 - this.bx) / (TABLE_R - 6 - 172)));
+      const flipY = this.rightUp ? 202 - t * 18 : 194 + t * 16;
+      if (this.by + this.br >= flipY && this.by - this.br <= flipY + 14 && this.bvy >= -20) {
+        this.by = flipY - this.br;
+        if (this.rightUp) {
+          const freshFlip = !prevRight;
+          const power = freshFlip ? 275 + t * 90 : 210 + t * 40;
+          this.bvy = -power;
+          this.bvx = -(t - 0.35) * 240;
+          sound = freshFlip ? 'powerup' : 'hit';
+        } else {
+          // Roll cleanly along the top of the resting sloped flipper toward center
+          this.bvy = 18;
+          this.bvx = Math.min(this.bvx - 180 * dt, -65);
+        }
+      }
     }
 
     // Drain between flippers
@@ -196,64 +218,247 @@ export class PinballGame implements ArcadeGameInstance {
     const isLight = !!palette.isLightLcd;
     const pixelColor = palette.pixelOn;
     const bg = isLight ? palette.screenBg : '#000';
+    const tableW = TABLE_R - TABLE_L;
 
     return (
       <View style={StyleSheet.absoluteFill}>
-        {/* Table Frame */}
-        <View style={{ position: 'absolute', left: TABLE_L, top: 8, width: TABLE_R - TABLE_L, bottom: 8, borderTopWidth: 2, borderLeftWidth: 2, borderRightWidth: 2, borderColor: pixelColor, borderTopLeftRadius: 24, borderTopRightRadius: 24 }} />
+        {/* Left Cabinet Margin Telemetry */}
+        <View style={{ position: 'absolute', left: 4, top: 18, width: TABLE_L - 8, alignItems: 'center', gap: 12 }}>
+          <View style={{ borderWidth: 1, borderColor: pixelColor, paddingHorizontal: 3, paddingVertical: 3, width: '100%', alignItems: 'center', opacity: 0.85 }}>
+            <Text style={{ fontFamily: 'monospace', fontSize: 6.5, fontWeight: '900', color: pixelColor }}>BALL</Text>
+            <Text style={{ fontFamily: 'monospace', fontSize: 11, fontWeight: '900', color: pixelColor }}>{this.lives}</Text>
+          </View>
+          <View style={{ borderWidth: 1, borderColor: pixelColor, paddingHorizontal: 3, paddingVertical: 3, width: '100%', alignItems: 'center', opacity: 0.75 }}>
+            <Text style={{ fontFamily: 'monospace', fontSize: 6, fontWeight: '900', color: pixelColor }}>MULT</Text>
+            <Text style={{ fontFamily: 'monospace', fontSize: 9, fontWeight: '900', color: pixelColor }}>x{Math.floor(this.score / 1000) + 1}</Text>
+          </View>
+        </View>
 
-        {/* Bumpers */}
+        {/* Right Cabinet Margin Telemetry */}
+        <View style={{ position: 'absolute', right: 4, top: 18, width: TABLE_L - 8, alignItems: 'center', gap: 12 }}>
+          <View style={{ borderWidth: 1, borderColor: pixelColor, paddingHorizontal: 3, paddingVertical: 3, width: '100%', alignItems: 'center', opacity: 0.85 }}>
+            <Text style={{ fontFamily: 'monospace', fontSize: 6, fontWeight: '900', color: pixelColor }}>SCORE</Text>
+            <Text style={{ fontFamily: 'monospace', fontSize: 8, fontWeight: '900', color: pixelColor }} numberOfLines={1}>
+              {this.score}
+            </Text>
+          </View>
+          <View style={{ borderWidth: 1, borderColor: pixelColor, paddingHorizontal: 3, paddingVertical: 3, width: '100%', alignItems: 'center', opacity: 0.75 }}>
+            <Text style={{ fontFamily: 'monospace', fontSize: 6, fontWeight: '900', color: pixelColor }}>BEST</Text>
+            <Text style={{ fontFamily: 'monospace', fontSize: 8, fontWeight: '900', color: pixelColor }} numberOfLines={1}>
+              {this.highScore}
+            </Text>
+          </View>
+        </View>
+
+        {/* Outer Table Cabinet */}
+        <View
+          style={{
+            position: 'absolute',
+            left: TABLE_L - 3,
+            top: 5,
+            width: tableW + 6,
+            bottom: 5,
+            borderTopWidth: 2,
+            borderLeftWidth: 2,
+            borderRightWidth: 2,
+            borderColor: pixelColor,
+            borderTopLeftRadius: 30,
+            borderTopRightRadius: 30,
+            opacity: 0.35,
+          }}
+        />
+
+        {/* Inner Playfield Wall */}
+        <View
+          style={{
+            position: 'absolute',
+            left: TABLE_L,
+            top: 8,
+            width: tableW,
+            bottom: 8,
+            borderTopWidth: 2,
+            borderLeftWidth: 2,
+            borderRightWidth: 2,
+            borderColor: pixelColor,
+            borderTopLeftRadius: 26,
+            borderTopRightRadius: 26,
+          }}
+        />
+
+        {/* Top Rollover Lanes (R • D • 8) */}
+        <View
+          style={{
+            position: 'absolute',
+            left: TABLE_L + 34,
+            top: 16,
+            width: tableW - 68,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            opacity: 0.55,
+          }}
+        >
+          {['R', 'D', '8'].map((ch) => (
+            <View key={ch} style={{ alignItems: 'center', gap: 2 }}>
+              <View style={{ width: 2, height: 10, backgroundColor: pixelColor }} />
+              <Text style={{ fontFamily: 'monospace', fontSize: 7, fontWeight: '900', color: pixelColor }}>{ch}</Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Center Playfield Diamond Emblem */}
+        <View
+          style={{
+            position: 'absolute',
+            left: 146,
+            top: 132,
+            width: 28,
+            height: 28,
+            borderWidth: 1.2,
+            borderColor: pixelColor,
+            opacity: 0.18,
+            transform: [{ rotate: '45deg' }],
+          }}
+        />
+
+        {/* Left & Right Angled Slingshot Guides */}
+        <View
+          style={{
+            position: 'absolute',
+            left: TABLE_L + 8,
+            top: 148,
+            width: 22,
+            height: 36,
+            borderLeftWidth: 2,
+            borderBottomWidth: 2,
+            borderColor: pixelColor,
+            opacity: 0.45,
+            transform: [{ skewY: '24deg' }],
+          }}
+        />
+        <View
+          style={{
+            position: 'absolute',
+            right: 320 - TABLE_R + 8,
+            top: 148,
+            width: 22,
+            height: 36,
+            borderRightWidth: 2,
+            borderBottomWidth: 2,
+            borderColor: pixelColor,
+            opacity: 0.45,
+            transform: [{ skewY: '-24deg' }],
+          }}
+        />
+
+        {/* Multi-Ring Illuminated Pop Bumpers */}
         {this.bumpers.map((b, i) => (
           <View
             key={`bp-${i}`}
             style={{
               position: 'absolute',
-              left: b.x - b.r,
-              top: b.y - b.r,
-              width: b.r * 2,
-              height: b.r * 2,
-              borderRadius: b.r,
-              borderWidth: 2,
+              left: b.x - b.r - 2,
+              top: b.y - b.r - 2,
+              width: (b.r + 2) * 2,
+              height: (b.r + 2) * 2,
+              borderRadius: b.r + 2,
+              borderWidth: 1.5,
               borderColor: pixelColor,
               backgroundColor: b.flash > 0 ? pixelColor : 'transparent',
               justifyContent: 'center',
               alignItems: 'center',
             }}
           >
-            <Text style={{ fontSize: 7, fontWeight: '900', color: b.flash > 0 ? bg : pixelColor }}>{b.pts}</Text>
+            <View
+              style={{
+                width: b.r * 2 - 4,
+                height: b.r * 2 - 4,
+                borderRadius: b.r - 2,
+                borderWidth: 1.5,
+                borderColor: b.flash > 0 ? bg : pixelColor,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <Text style={{ fontFamily: 'monospace', fontSize: 7, fontWeight: '900', color: b.flash > 0 ? bg : pixelColor }}>
+                {b.pts}
+              </Text>
+            </View>
           </View>
         ))}
 
-        {/* Left Flipper */}
+        {/* Left Flipper + Pivot Cap */}
         <View
           style={{
             position: 'absolute',
-            left: TABLE_L + 8,
-            top: 200,
+            left: TABLE_L + 6,
+            top: 198,
             width: 82,
-            height: 8,
-            borderRadius: 4,
+            height: 9,
+            borderRadius: 5,
             backgroundColor: pixelColor,
-            transform: [{ rotate: this.leftUp ? '-22deg' : '16deg' }],
+            justifyContent: 'center',
+            paddingLeft: 3,
+            transform: [{ rotate: this.leftUp ? '-24deg' : '16deg' }],
           }}
-        />
+        >
+          <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: bg }} />
+        </View>
 
-        {/* Right Flipper */}
+        {/* Right Flipper + Pivot Cap */}
         <View
           style={{
             position: 'absolute',
-            left: 170,
-            top: 200,
+            left: 172,
+            top: 198,
             width: 82,
-            height: 8,
-            borderRadius: 4,
+            height: 9,
+            borderRadius: 5,
             backgroundColor: pixelColor,
-            transform: [{ rotate: this.rightUp ? '22deg' : '-16deg' }],
+            justifyContent: 'center',
+            alignItems: 'flex-end',
+            paddingRight: 3,
+            transform: [{ rotate: this.rightUp ? '24deg' : '-16deg' }],
           }}
-        />
+        >
+          <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: bg }} />
+        </View>
 
-        {/* Pinball */}
-        <View style={{ position: 'absolute', left: this.bx - this.br, top: this.by - this.br, width: this.br * 2, height: this.br * 2, borderRadius: this.br, backgroundColor: pixelColor }} />
+        {/* Drain Warning Marker */}
+        <Text
+          style={{
+            position: 'absolute',
+            bottom: 8,
+            left: 0,
+            right: 0,
+            textAlign: 'center',
+            fontFamily: 'monospace',
+            fontSize: 6.5,
+            fontWeight: '900',
+            color: pixelColor,
+            opacity: 0.45,
+          }}
+        >
+          ▼ ▼
+        </Text>
+
+        {/* Metallic Pinball with Specular Highlight */}
+        <View
+          style={{
+            position: 'absolute',
+            left: this.bx - this.br,
+            top: this.by - this.br,
+            width: this.br * 2,
+            height: this.br * 2,
+            borderRadius: this.br,
+            backgroundColor: pixelColor,
+            justifyContent: 'flex-start',
+            alignItems: 'flex-start',
+            padding: 2,
+          }}
+        >
+          <View style={{ width: 2.5, height: 2.5, borderRadius: 1.5, backgroundColor: bg, opacity: 0.8 }} />
+        </View>
 
         {this.isMenu && (
           <View style={styles.menuOverlay}>

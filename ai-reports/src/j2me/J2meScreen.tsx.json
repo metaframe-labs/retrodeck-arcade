@@ -1,0 +1,48 @@
+{
+  "file": "src/j2me/J2meScreen.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 20,
+    "jsx": true,
+    "imports": 2,
+    "exports": 1,
+    "functions": 0,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak J2meScreen bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native"
+    ],
+    "calls": [
+      "requireNativeComponent"
+    ],
+    "renders": [
+      "View",
+      "NativeJ2meScreen"
+    ]
+  },
+  "entities": [
+    {
+      "name": "J2meScreen",
+      "type": "component",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "bb2082d8-228c-48c3-8067-06ca2c065bec",
+    "fileHash": "d1c7c914fed81d2fab1145e64c083172",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056389668
+}

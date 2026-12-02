@@ -1,0 +1,49 @@
+{
+  "file": "src/arcade/games/TowerStackerGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 265,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak TowerStackerGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "max",
+      "min",
+      "abs",
+      "push",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "ef87ef90-7dce-4715-b1cf-508c8771e40f",
+    "fileHash": "70bb61350305e7770c0d2c8a03535ca6",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056365330
+}

@@ -1,0 +1,47 @@
+{
+  "file": "src/arcade/games/CoinClickerGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 311,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak CoinClickerGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "updateInput",
+      "floor",
+      "max",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "2a9775ee-74d2-42eb-a16d-b1fe9c62f9ca",
+    "fileHash": "ddabcc9616885879f4600ce849a118f0",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056301310
+}

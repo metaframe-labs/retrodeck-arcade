@@ -1,0 +1,74 @@
+{
+  "file": "src/components/CpuDebuggerHud.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 118,
+    "jsx": true,
+    "imports": 3,
+    "exports": 1,
+    "functions": 3,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native ve Chip8CPU kullanarak h2, h3, h4 içeren CpuDebuggerHud bileşeni."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/core/Chip8CPU.ts"
+    ],
+    "calls": [
+      "padStart",
+      "toUpperCase",
+      "toString",
+      "h4",
+      "h3",
+      "h2",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "h2",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "h3",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "h4",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "CpuDebuggerHud",
+      "type": "component",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "0c3ecc18-b8ba-483c-9758-ed4021aa09f0",
+    "fileHash": "25468d84ec9cf4ab5542b4b7924d3f6b",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056374201
+}

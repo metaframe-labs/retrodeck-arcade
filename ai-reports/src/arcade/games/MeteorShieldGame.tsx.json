@@ -1,0 +1,59 @@
+{
+  "file": "src/arcade/games/MeteorShieldGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 331,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun oluştur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "random",
+      "push",
+      "cos",
+      "sin",
+      "normAngle",
+      "sign",
+      "min",
+      "abs",
+      "spawnMeteor",
+      "max",
+      "hypot",
+      "atan2",
+      "splice",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "e19ab5e2-bf2e-40c2-b3b7-f9f4d09fe149",
+    "fileHash": "c0ac2bf9192ecb8ee7534c1e9a76c4d0",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056330243
+}

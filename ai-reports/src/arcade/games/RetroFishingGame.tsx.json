@@ -1,0 +1,53 @@
+{
+  "file": "src/arcade/games/RetroFishingGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 435,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun oluştur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnFish",
+      "random",
+      "push",
+      "max",
+      "min",
+      "splice",
+      "hypot",
+      "ceil",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "b8024ac3-fb31-4ae7-8d4e-aa51751682f5",
+    "fileHash": "7396549c5544111f1559eaedb6f16966",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056347062
+}

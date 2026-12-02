@@ -1,0 +1,61 @@
+{
+  "file": "src/i18n/I18nService.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 129,
+    "jsx": false,
+    "imports": 4,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "@react-native-async-storage/async-storage ve locale dosyalarıyla interpolate işlemini yürü"
+  },
+  "graph": {
+    "dependencies": [
+      "@react-native-async-storage/async-storage",
+      "src/i18n/locales/en.ts",
+      "src/i18n/locales/tr.ts",
+      "src/i18n/types.ts"
+    ],
+    "calls": [
+      "replace",
+      "String",
+      "keys",
+      "catch",
+      "setItem",
+      "forEach",
+      "fn",
+      "getAvailableLangs",
+      "indexOf",
+      "setLang",
+      "getItem",
+      "add",
+      "delete",
+      "getBundle",
+      "interpolate"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "interpolate",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "4df3a97f-bf22-42d7-9b34-dbc69786ab62",
+    "fileHash": "fddc9ec6dcffa7c114edbd0ae29f4fbb",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056384997
+}

@@ -1,0 +1,62 @@
+{
+  "file": "scripts/testCpu.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 80,
+    "jsx": false,
+    "imports": 3,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "Chip8CPU, base64 ve cartridges kullanarak assert ile testCpu.ts test eder."
+  },
+  "graph": {
+    "dependencies": [
+      "src/core/Chip8CPU.ts",
+      "src/core/base64.ts",
+      "src/core/cartridges.ts"
+    ],
+    "calls": [
+      "error",
+      "exit",
+      "log",
+      "bytesToBase64",
+      "base64ToBytes",
+      "assert",
+      "loadRom",
+      "cycle",
+      "toString",
+      "loadRomBase64",
+      "tickTimers",
+      "getSnapshot",
+      "getPixelRuns",
+      "padEnd",
+      "toUpperCase",
+      "find",
+      "trim"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "assert",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "e126f208-815e-43ab-a3a8-6b8546104d23",
+    "fileHash": "f4c42d453e2305231ca357e4bf3e548e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056279262
+}

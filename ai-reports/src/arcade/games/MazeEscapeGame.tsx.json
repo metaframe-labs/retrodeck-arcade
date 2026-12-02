@@ -1,0 +1,56 @@
+{
+  "file": "src/arcade/games/MazeEscapeGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 298,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak MazeEscapeGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "generateMaze",
+      "from",
+      "fill",
+      "Array",
+      "sort",
+      "random",
+      "push",
+      "pop",
+      "max",
+      "ceil",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "6fcab7f1-cece-4abd-b824-06308505f3c6",
+    "fileHash": "67a5c1e3ffb08702bc7aabc8fc5f9b18",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056328513
+}

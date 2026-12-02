@@ -4172,9 +4172,9 @@ export function renderArcadeBrowser(os: RetroDeckOS, fg: string, bg: string) {
     );
   }
 
-  // STYLE 3: Classic 7-Row Retro List (with JAR icons + Cartridges)
-  const visibleCount = 7;
-  const start = Math.max(0, Math.min(totalEntries - visibleCount, safeGameIdx - 3));
+  // STYLE 3: Classic Full-Height Retro List (with JAR icons + Cartridges)
+  const visibleCount = 6;
+  const start = Math.max(0, Math.min(totalEntries - visibleCount, safeGameIdx - 2));
   const slice = entries.slice(start, start + visibleCount);
 
   return (
@@ -4185,6 +4185,8 @@ export function renderArcadeBrowser(os: RetroDeckOS, fg: string, bg: string) {
           styles.subHeader,
           {
             color: fg,
+            fontSize: 10,
+            marginBottom: 4,
             backgroundColor: activeWall ? hexWithAlpha(bg, 0.78) : 'transparent',
             paddingHorizontal: activeWall ? 4 : 0,
           },
@@ -4192,48 +4194,56 @@ export function renderArcadeBrowser(os: RetroDeckOS, fg: string, bg: string) {
       >
         {tOs('arcadeHeader', { cur: safeGameIdx + 1, total: totalEntries }, os.lang)}
       </Text>
-      {slice.map((entry, i) => {
-        const realIdx = start + i;
-        const sel = realIdx === safeGameIdx;
-        const ink = sel ? bg : fg;
-        return (
-          <Pressable
-            key={entry.kind === 'jar' ? entry.jar.appPath : entry.cart.id}
-            onPress={() => {
-              if (os.gameIdx !== realIdx) {
-                os.gameIdx = realIdx;
-                os.cb.onPlaySound?.('hit');
-              } else {
-                const s = os.launchArcadeEntry(entry);
-                os.cb.onPlaySound?.(s);
-              }
-            }}
-            style={[
-              styles.listRow,
-              {
-                backgroundColor: sel
-                  ? fg
-                  : activeWall
-                  ? hexWithAlpha(bg, 0.74)
-                  : 'transparent',
-                borderColor: fg,
-              },
-            ]}
-          >
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flex: 1 }}>
-              {entry.kind === 'jar' && renderEntryIcon(entry, 13, ink, 2)}
-              <Text style={[styles.listTxt, { color: ink, flex: 1 }]} numberOfLines={1}>
-                {entry.kind === 'jar'
-                  ? entry.jar.name
-                  : `${String(entry.cartIndex + 1).padStart(3, '0')}. ${entry.cart.title}`}
+      <View style={{ flex: 1, gap: 3 }}>
+        {slice.map((entry, i) => {
+          const realIdx = start + i;
+          const sel = realIdx === safeGameIdx;
+          const ink = sel ? bg : fg;
+          return (
+            <Pressable
+              key={entry.kind === 'jar' ? entry.jar.appPath : entry.cart.id}
+              onPress={() => {
+                if (os.gameIdx !== realIdx) {
+                  os.gameIdx = realIdx;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  const s = os.launchArcadeEntry(entry);
+                  os.cb.onPlaySound?.(s);
+                }
+              }}
+              style={[
+                styles.listRow,
+                {
+                  flex: 1,
+                  borderWidth: sel ? 1.5 : 1,
+                  paddingHorizontal: 7,
+                  paddingVertical: 2,
+                  marginBottom: 0,
+                  backgroundColor: sel
+                    ? fg
+                    : activeWall
+                    ? hexWithAlpha(bg, 0.74)
+                    : 'transparent',
+                  borderColor: fg,
+                },
+              ]}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flex: 1, marginRight: 6 }}>
+                {entry.kind === 'jar' && renderEntryIcon(entry, 14, ink, 2)}
+                <Text style={[styles.listTxt, { color: ink, flex: 1, fontSize: 10, lineHeight: 13 }]} numberOfLines={1}>
+                  {sel ? '▶ ' : '  '}
+                  {entry.kind === 'jar'
+                    ? entry.jar.name
+                    : `${String(entry.cartIndex + 1).padStart(3, '0')}. ${entry.cart.title}`}
+                </Text>
+              </View>
+              <Text style={[styles.listMeta, { color: ink, fontSize: 8.5 }]}>
+                {getEntryTag(entry)}
               </Text>
-            </View>
-            <Text style={[styles.listMeta, { color: ink }]}>
-              {getEntryTag(entry)}
-            </Text>
-          </Pressable>
-        );
-      })}
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -4338,9 +4348,11 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   styles.setupRow,
                   {
                     borderColor: fg,
+                    borderWidth: isSelected ? 1.5 : 1,
                     backgroundColor: isSelected ? fg : 'transparent',
-                    marginBottom: 3,
-                    paddingVertical: 3.5,
+                    marginBottom: 3.5,
+                    paddingHorizontal: 7,
+                    paddingVertical: 4,
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     alignItems: 'center',
@@ -4350,7 +4362,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                 <Text
                   style={[
                     styles.setupTxt,
-                    { color: isSelected ? bg : fg, flex: 1 },
+                    { color: isSelected ? bg : fg, flex: 1, fontSize: 10, lineHeight: 13 },
                     isSelected && { fontWeight: '900' },
                   ]}
                   numberOfLines={1}
@@ -4359,7 +4371,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   {label}
                 </Text>
                 {!isApplied && isMenuStyleProLocked(styleKey, isPro) && (
-                  <Text style={{ fontFamily: monoFont, fontSize: 6.5, fontWeight: '900', color: isSelected ? bg : fg, marginRight: 2 }}>
+                  <Text style={{ fontFamily: monoFont, fontSize: 8, fontWeight: '900', color: isSelected ? bg : fg, marginRight: 2 }}>
                     [PRO]
                   </Text>
                 )}
@@ -4367,8 +4379,8 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   <View
                     style={{
                       backgroundColor: isSelected ? bg : fg,
-                      paddingHorizontal: 4,
-                      paddingVertical: 1,
+                      paddingHorizontal: 5,
+                      paddingVertical: 1.5,
                       borderRadius: 2,
                       marginRight: 2,
                     }}
@@ -4376,7 +4388,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                     <Text
                       style={{
                         fontFamily: monoFont,
-                        fontSize: 6.5,
+                        fontSize: 7.8,
                         fontWeight: '900',
                         color: isSelected ? fg : bg,
                       }}
@@ -4409,23 +4421,23 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     const curSound = STARTUP_SOUND_OPTIONS[os.startupSoundPickerIdx] || STARTUP_SOUND_OPTIONS[0];
     const isCurApplied = curSound.id === os.startupSoundId;
 
-    const PAGE_SIZE = 7;
+    const PAGE_SIZE = 5;
     const maxStart = Math.max(0, totalSounds - PAGE_SIZE);
-    const startIdx = Math.max(0, Math.min(os.startupSoundPickerIdx - 3, maxStart));
+    const startIdx = Math.max(0, Math.min(os.startupSoundPickerIdx - 2, maxStart));
     const visibleSounds = STARTUP_SOUND_OPTIONS.slice(startIdx, startIdx + PAGE_SIZE);
 
     return (
       <View style={styles.listWrap}>
-        <View style={[styles.compHeader, { marginBottom: 3 }]}>
-          <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]}>
+        <View style={[styles.compHeader, { marginBottom: 4 }]}>
+          <Text style={[styles.subHeader, { color: fg, marginBottom: 0, fontSize: 10 }]}>
             {pickLang(L, 'STARTUP CHIME', 'ACILIS SESI')}
           </Text>
-          <Text style={[styles.listMeta, { color: fg }]}>
+          <Text style={[styles.listMeta, { color: fg, fontSize: 8.5 }]}>
             {os.startupSoundPickerIdx + 1}/{totalSounds}
           </Text>
         </View>
 
-        <View style={{ flex: 1, justifyContent: 'flex-start', overflow: 'hidden' }}>
+        <View style={{ flex: 1, justifyContent: 'flex-start', gap: 3 }}>
           {visibleSounds.map((item, i) => {
             const actualIdx = startIdx + i;
             const isSelected = actualIdx === os.startupSoundPickerIdx;
@@ -4446,9 +4458,11 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   styles.setupRow,
                   {
                     borderColor: fg,
+                    borderWidth: isSelected ? 1.5 : 1,
                     backgroundColor: isSelected ? fg : 'transparent',
-                    marginBottom: 2,
-                    paddingVertical: 2,
+                    marginBottom: 3.5,
+                    paddingHorizontal: 7,
+                    paddingVertical: 4,
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     alignItems: 'center',
@@ -4458,7 +4472,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                 <Text
                   style={[
                     styles.setupTxt,
-                    { color: isSelected ? bg : fg, flex: 1 },
+                    { color: isSelected ? bg : fg, flex: 1, fontSize: 10, lineHeight: 13 },
                     isSelected && { fontWeight: '900' },
                   ]}
                   numberOfLines={1}
@@ -4467,7 +4481,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   {item.name}
                 </Text>
                 {!isApplied && isStartupSoundProLocked(item.id, isPro) && (
-                  <Text style={{ fontFamily: monoFont, fontSize: 6.5, fontWeight: '900', color: isSelected ? bg : fg, marginRight: 2 }}>
+                  <Text style={{ fontFamily: monoFont, fontSize: 8, fontWeight: '900', color: isSelected ? bg : fg, marginRight: 2 }}>
                     [PRO]
                   </Text>
                 )}
@@ -4475,8 +4489,8 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                   <View
                     style={{
                       backgroundColor: isSelected ? bg : fg,
-                      paddingHorizontal: 4,
-                      paddingVertical: 1,
+                      paddingHorizontal: 5,
+                      paddingVertical: 1.5,
                       borderRadius: 2,
                       marginRight: 2,
                     }}
@@ -4484,7 +4498,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                     <Text
                       style={{
                         fontFamily: monoFont,
-                        fontSize: 6.5,
+                        fontSize: 7.8,
                         fontWeight: '900',
                         color: isSelected ? fg : bg,
                       }}
@@ -4521,6 +4535,8 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     `${tOs('setupLiveSms', L)}: ${os.liveAiSmsEnabled ? tOs('on', L) : tOs('off', L)}`,
     tOs('setupLanguage', L),
     tOs('setupVault', L),
+    tOs('setupDevStudio', L),
+    tOs('setupThemePicker', L),
     tOs('setupReboot', L),
     tOs('setupFormatSim', L),
     os.otaChecking
@@ -4528,26 +4544,29 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
       : os.otaStatusMsg
         ? `OTA: ${os.otaStatusMsg}`
         : pickLang(L, 'OTA Update Check', 'OTA Guncelleme'),
+    os.setupResetConfirm && os.setupIdx === 15
+      ? tOs('setupResetConfirm', L)
+      : tOs('setupResetDefaults', L),
   ];
 
-  // Virtual windowed scroll: compact rows so settings fit cleanly above hints
-  const PAGE_SIZE = 7;
+  // Virtual windowed scroll: 5 spacious, readable rows with zero clipping
+  const PAGE_SIZE = 5;
   const maxStart = Math.max(0, items.length - PAGE_SIZE);
   const startIdx = Math.max(0, Math.min(os.setupIdx - Math.floor(PAGE_SIZE / 2), maxStart));
   const visibleItems = items.slice(startIdx, startIdx + PAGE_SIZE);
 
   return (
     <View style={styles.listWrap}>
-      <View style={[styles.compHeader, { marginBottom: 3 }]}>
-        <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]}>
+      <View style={[styles.compHeader, { marginBottom: 4 }]}>
+        <Text style={[styles.subHeader, { color: fg, marginBottom: 0, fontSize: 10 }]}>
           {tOs('setupTitle', L)}
         </Text>
-        <Text style={[styles.listMeta, { color: fg }]}>
+        <Text style={[styles.listMeta, { color: fg, fontSize: 8.5 }]}>
           {os.setupIdx + 1}/{items.length}
         </Text>
       </View>
 
-      <View style={{ flex: 1, justifyContent: 'flex-start', overflow: 'hidden' }}>
+      <View style={{ flex: 1, justifyContent: 'flex-start', gap: 3 }}>
         {visibleItems.map((label, i) => {
           const actualIdx = startIdx + i;
           const sel = actualIdx === os.setupIdx;
@@ -4566,17 +4585,21 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
               style={[
                 styles.setupRow,
                 {
+                  flex: 1,
+                  justifyContent: 'center',
                   borderColor: fg,
+                  borderWidth: sel ? 1.5 : 1,
                   backgroundColor: sel ? fg : 'transparent',
-                  marginBottom: 2,
-                  paddingVertical: 2,
+                  marginBottom: 0,
+                  paddingHorizontal: 7,
+                  paddingVertical: 3,
                 },
               ]}
             >
               <Text
                 style={[
                   styles.setupTxt,
-                  { color: sel ? bg : fg },
+                  { color: sel ? bg : fg, fontSize: 10, lineHeight: 13 },
                   isProRow && { fontWeight: '900' },
                 ]}
                 numberOfLines={1}
@@ -5123,61 +5146,71 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
 export function renderThemes(os: RetroDeckOS, fg: string, bg: string) {
   const isPro = os.cb.getIsPro?.() ?? false;
   const activeId = os.cb.getPaletteId?.();
-  const visibleCount = 7;
-  const start = Math.max(0, Math.min(PALETTE_ORDER.length - visibleCount, os.themeIdx - 3));
+  const visibleCount = 5;
+  const start = Math.max(0, Math.min(PALETTE_ORDER.length - visibleCount, os.themeIdx - 2));
   const slice = PALETTE_ORDER.slice(start, start + visibleCount);
 
   return (
     <View style={styles.listWrap}>
-      <Text style={[styles.subHeader, { color: fg }]}>
+      <Text style={[styles.subHeader, { color: fg, fontSize: 10, marginBottom: 4 }]}>
         {tOs('themesHeader', { cur: os.themeIdx + 1, total: PALETTE_ORDER.length }, os.lang)}
       </Text>
-      {slice.map((id, i) => {
-        const realIdx = start + i;
-        const t = RETRO_PALETTES[id];
-        const sel = realIdx === os.themeIdx;
-        const active = id === activeId;
-        const locked = isPaletteProLocked(id, isPro);
-        return (
-          <Pressable
-            key={id}
-            onPress={() => {
-              if (os.themeIdx !== realIdx) {
-                os.themeIdx = realIdx;
-                os.cb.onPlaySound?.('hit');
-              } else {
-                os.triggerPressA();
-              }
-            }}
-            style={[
-              styles.listRow,
-              { backgroundColor: sel ? fg : 'transparent', borderColor: fg },
-            ]}
-          >
-            <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, marginRight: 4, gap: 4 }}>
-              <View
-                style={{
-                  width: 8,
-                  height: 8,
-                  backgroundColor: t.screenBg,
-                  borderWidth: 1,
-                  borderColor: sel ? bg : fg,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <View style={{ width: 4, height: 4, backgroundColor: t.pixelOn }} />
+      <View style={{ flex: 1, justifyContent: 'flex-start', gap: 3 }}>
+        {slice.map((id, i) => {
+          const realIdx = start + i;
+          const t = RETRO_PALETTES[id];
+          const sel = realIdx === os.themeIdx;
+          const active = id === activeId;
+          const locked = isPaletteProLocked(id, isPro);
+          return (
+            <Pressable
+              key={id}
+              onPress={() => {
+                if (os.themeIdx !== realIdx) {
+                  os.themeIdx = realIdx;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  os.triggerPressA();
+                }
+              }}
+              style={[
+                styles.listRow,
+                {
+                  flex: 1,
+                  borderWidth: sel ? 1.5 : 1,
+                  borderColor: fg,
+                  backgroundColor: sel ? fg : 'transparent',
+                  paddingHorizontal: 7,
+                  paddingVertical: 3,
+                  marginBottom: 0,
+                },
+              ]}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, marginRight: 6, gap: 6 }}>
+                <View
+                  style={{
+                    width: 12,
+                    height: 12,
+                    backgroundColor: t.screenBg,
+                    borderWidth: 1.2,
+                    borderColor: sel ? bg : fg,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
+                >
+                  <View style={{ width: 6, height: 6, backgroundColor: t.pixelOn }} />
+                </View>
+                <Text style={[styles.listTxt, { color: sel ? bg : fg, fontSize: 10, lineHeight: 13 }]} numberOfLines={1}>
+                  {String(realIdx + 1).padStart(2, '0')}. {t.name}
+                </Text>
               </View>
-              <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
-                {String(realIdx + 1).padStart(3, '0')}. {t.name}
+              <Text style={[styles.listMeta, { color: sel ? bg : fg, fontSize: 8.2 }]}>
+                {active ? tOs('active', os.lang) : (locked ? '[PRO]' : t.category.slice(0, 6))}
               </Text>
-            </View>
-            <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>
-              {active ? tOs('active', os.lang) : (locked ? '[PRO]' : t.category.slice(0, 6))}
-            </Text>
-          </Pressable>
-        );
-      })}
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -5187,7 +5220,7 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
   const expiration = os.cb.getProExpirationDate?.();
   const pkgs = os.cb.getProPackages?.() ?? [
     { type: 'monthly', title: 'MONTHLY ACCESS', priceString: '$2.99 / MO', badge: 'FLEXIBLE' },
-    { type: 'yearly', title: 'YEARLY PASS', priceString: '$19.99 / YR', badge: 'SAVE 45%' },
+    { type: 'yearly', title: 'YEARLY PASS', priceString: '$19.99 / YR', badge: 'FREE TRIAL' },
     { type: 'lifetime', title: 'LIFETIME VIP', priceString: '$49.99', badge: 'BEST VALUE' },
   ];
 
@@ -5218,152 +5251,230 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
   ];
   const safeProIdx = Math.max(0, Math.min(os.proIdx, menuItems.length - 1));
 
+  const monoFont = Platform.OS === 'ios' ? 'Courier' : 'monospace';
+  const tr = os.lang === 'tr';
+  const perks = tr
+    ? ['25 OYUN', '50+ TEMA', 'J2ME + DEV']
+    : ['25 GAMES', '50+ THEMES', 'J2ME + DEV'];
+
   return (
-    <View style={[styles.listWrap, { paddingVertical: 2, paddingHorizontal: 4 }]}>
-      {/* Header Bar */}
-      <View style={[styles.compHeader, { marginBottom: 2, paddingBottom: 2, borderBottomWidth: 1, borderBottomColor: fg }]}>
-        <Text style={[styles.subHeader, { color: fg, marginBottom: 0, fontSize: 10, letterSpacing: 1 }]}>
-          {isPro ? tOs('setupProActive', os.lang) : tOs('proTitleUpgrade', os.lang)}
-        </Text>
-        <Text style={[styles.listMeta, { color: fg, fontSize: 8 }]}>
+    <View style={[styles.listWrap, { paddingVertical: 3, paddingHorizontal: 5, gap: 4 }]}>
+      {/* Premium Inverted Header Bar */}
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          backgroundColor: fg,
+          paddingHorizontal: 7,
+          paddingVertical: 3.5,
+        }}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+          <Ionicons name={isPro ? 'checkmark-circle' : 'diamond'} size={12} color={bg} />
+          <Text
+            style={{
+              fontFamily: monoFont,
+              color: bg,
+              fontSize: 9.8,
+              fontWeight: '900',
+              letterSpacing: 1,
+            }}
+          >
+            {isPro ? tOs('setupProActive', os.lang) : tOs('proTitleUpgrade', os.lang)}
+          </Text>
+        </View>
+        <Text style={{ fontFamily: monoFont, color: bg, fontSize: 8.2, fontWeight: '900' }}>
           {safeProIdx + 1}/{menuItems.length}
         </Text>
       </View>
 
-      {/* Status / Perks Banner */}
-      <View
-        style={{
-          borderWidth: 1,
-          borderColor: fg,
-          paddingVertical: 2,
-          paddingHorizontal: 4,
-          marginBottom: 3,
-          backgroundColor: isPro ? fg : 'transparent',
-        }}
-      >
-        <Text
+      {/* Perks Pill Strip OR Active Membership Banner */}
+      {isPro ? (
+        <View
           style={{
-            fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-            fontSize: 8,
-            fontWeight: 'bold',
-            color: isPro ? bg : fg,
-            textAlign: 'center',
+            borderWidth: 1.2,
+            borderColor: fg,
+            paddingVertical: 3,
+            paddingHorizontal: 6,
+            alignItems: 'center',
           }}
-          numberOfLines={1}
         >
-          {isPro
-            ? (expiration ? `${tOs('active', os.lang)}: ${new Date(expiration).toLocaleDateString()}` : tOs('proHeaderLifetime', os.lang))
-            : tOs('proHeaderUnlockTag', os.lang)}
-        </Text>
-      </View>
-
-      {/* Package Rows */}
-      <View style={{ flex: 1, justifyContent: 'flex-start', overflow: 'hidden' }}>
-        {(() => {
-          const PRO_PAGE_SIZE = 5;
-          const maxStart = Math.max(0, menuItems.length - PRO_PAGE_SIZE);
-          const startIdx = Math.max(0, Math.min(safeProIdx - 2, maxStart));
-          return menuItems.slice(startIdx, startIdx + PRO_PAGE_SIZE).map((item, i) => {
-          const idx = startIdx + i;
-          const sel = idx === safeProIdx;
-          return (
-            <Pressable
-              key={item.id}
-              onPress={() => {
-                if (os.proIdx !== idx) {
-                  os.proIdx = idx;
-                  os.cb.onPlaySound?.('hit');
-                } else {
-                  os.triggerPressA();
-                }
+          <Text
+            style={{
+              fontFamily: monoFont,
+              fontSize: 8.5,
+              fontWeight: '900',
+              color: fg,
+              letterSpacing: 0.5,
+            }}
+            numberOfLines={1}
+          >
+            {expiration
+              ? `${tOs('active', os.lang)}: ${new Date(expiration).toLocaleDateString()}`
+              : tOs('proHeaderLifetime', os.lang)}
+          </Text>
+        </View>
+      ) : (
+        <View style={{ flexDirection: 'row', gap: 4 }}>
+          {perks.map((perk) => (
+            <View
+              key={perk}
+              style={{
+                flex: 1,
+                borderWidth: 1,
+                borderColor: fg,
+                paddingVertical: 2.5,
+                paddingHorizontal: 3,
+                alignItems: 'center',
               }}
-              style={[
-                styles.setupRow,
-                {
+            >
+              <Text
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: 7.4,
+                  fontWeight: '900',
+                  color: fg,
+                  letterSpacing: 0.3,
+                }}
+                numberOfLines={1}
+              >
+                ✓ {perk}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
+
+      {/* Package Cards */}
+      <View style={{ flex: 1, justifyContent: 'flex-start', gap: 3.5 }}>
+        {(() => {
+          const PRO_PAGE_SIZE = 4;
+          const maxStart = Math.max(0, menuItems.length - PRO_PAGE_SIZE);
+          const startIdx = Math.max(0, Math.min(safeProIdx - 1, maxStart));
+          return menuItems.slice(startIdx, startIdx + PRO_PAGE_SIZE).map((item, i) => {
+            const idx = startIdx + i;
+            const sel = idx === safeProIdx;
+            const ink = sel ? bg : fg;
+            return (
+              <Pressable
+                key={item.id}
+                onPress={() => {
+                  if (os.proIdx !== idx) {
+                    os.proIdx = idx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    os.triggerPressA();
+                  }
+                }}
+                style={{
+                  flex: 1,
+                  borderWidth: sel ? 1.8 : 1,
                   borderColor: fg,
                   backgroundColor: sel ? fg : 'transparent',
-                  marginBottom: 2,
-                  paddingVertical: 2.5,
-                  paddingHorizontal: 4,
+                  paddingVertical: 3,
+                  paddingHorizontal: 7,
                   flexDirection: 'row',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                },
-              ]}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, marginRight: 4 }}>
-                <Text
-                  style={{
-                    fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-                    fontSize: 9,
-                    fontWeight: 'bold',
-                    color: sel ? bg : fg,
-                  }}
-                  numberOfLines={1}
-                >
-                  {sel ? '▶ ' : '  '}
-                  {item.label}
-                </Text>
-              </View>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {item.badge ? (
+                }}
+              >
+                <View style={{ flex: 1, marginRight: 6, justifyContent: 'center' }}>
                   <Text
                     style={{
-                      fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-                      fontSize: 7,
-                      color: sel ? bg : fg,
-                      opacity: 0.85,
-                      marginRight: 4,
-                      borderWidth: 0.5,
-                      borderColor: sel ? bg : fg,
-                      paddingHorizontal: 2,
+                      fontFamily: monoFont,
+                      fontSize: 9.8,
+                      lineHeight: 12,
+                      fontWeight: '900',
+                      color: ink,
+                    }}
+                    numberOfLines={1}
+                  >
+                    {sel ? '▶ ' : '  '}
+                    {item.label}
+                  </Text>
+                </View>
+
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  {item.badge ? (
+                    <View
+                      style={{
+                        borderWidth: 1,
+                        borderColor: ink,
+                        backgroundColor: sel ? bg : 'transparent',
+                        paddingHorizontal: 4,
+                        paddingVertical: 1,
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: monoFont,
+                          fontSize: 7.2,
+                          fontWeight: '900',
+                          color: sel ? fg : fg,
+                        }}
+                      >
+                        {item.badge}
+                      </Text>
+                    </View>
+                  ) : null}
+                  <Text
+                    style={{
+                      fontFamily: monoFont,
+                      fontSize: 9.5,
+                      fontWeight: '900',
+                      color: ink,
+                      fontVariant: ['tabular-nums'],
                     }}
                   >
-                    {item.badge}
+                    {item.price}
                   </Text>
-                ) : null}
-                <Text
-                  style={{
-                    fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-                    fontSize: 8.5,
-                    fontWeight: '900',
-                    color: sel ? bg : fg,
-                  }}
-                >
-                  {item.price}
-                </Text>
-              </View>
-            </Pressable>
-          );
-        });
+                </View>
+              </Pressable>
+            );
+          });
         })()}
       </View>
 
       {/* Action Prompt / Status Message */}
-      <View style={{ borderTopWidth: 1, borderTopColor: fg, paddingTop: 2, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <View
+        style={{
+          borderTopWidth: 1,
+          borderTopColor: fg,
+          paddingTop: 3,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
         <Text
           style={{
-            fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-            fontSize: 7.5,
-            fontWeight: 'bold',
+            flex: 1,
+            marginRight: 6,
+            fontFamily: monoFont,
+            fontSize: 8.2,
+            fontWeight: '900',
             color: fg,
           }}
           numberOfLines={1}
         >
           {os.proStatusMsg
             ? os.proStatusMsg
-            : (os.proIdx === 4
-                ? tOs('proHintReset', os.lang)
-                : (os.proIdx === 3
-                    ? tOs('proHintRestore', os.lang)
-                    : (isPro ? tOs('proHintDetails', os.lang) : tOs('proHintBuy', os.lang))))}
+            : os.proIdx === 4
+            ? tOs('proHintReset', os.lang)
+            : os.proIdx === 3
+            ? tOs('proHintRestore', os.lang)
+            : isPro
+            ? tOs('proHintDetails', os.lang)
+            : tOs('proHintBuy', os.lang)}
         </Text>
         <Text
           style={{
-            fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-            fontSize: 7.5,
+            fontFamily: monoFont,
+            fontSize: 8.2,
+            fontWeight: '800',
             color: fg,
-            opacity: 0.8,
+            opacity: 0.85,
           }}
         >
           [B] {tOs('back', os.lang)}
@@ -5380,7 +5491,7 @@ export function renderJ2meInfo(os: RetroDeckOS, fg: string, bg: string) {
   const totalSlots = games.length + 1;
   const safeIdx = Math.max(0, Math.min(os.j2meIdx, totalSlots - 1));
 
-  if (games.length === 0) {
+  if (games.length === 0 || os.j2meShowInfo) {
     const cards = [
       {
         icon: 'code-slash-outline' as const,
@@ -5410,9 +5521,24 @@ export function renderJ2meInfo(os: RetroDeckOS, fg: string, bg: string) {
               {tr ? 'Gömülü Java ME çalışma zamanı' : 'Embedded Java ME runtime'}
             </Text>
           </View>
-          <Text style={{ color: fg, fontFamily: monoFont, fontSize: 7, fontWeight: '900', borderWidth: 1, borderColor: fg, paddingHorizontal: 4, paddingVertical: 2 }}>
-            ANDROID
-          </Text>
+          {games.length > 0 ? (
+            <Pressable
+              onPress={() => {
+                os.j2meShowInfo = false;
+                os.cb.onPlaySound?.('hit');
+              }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: fg, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2.5 }}
+            >
+              <Ionicons name="grid-outline" size={9} color={bg} />
+              <Text style={{ color: bg, fontFamily: monoFont, fontSize: 7, fontWeight: '900' }}>
+                {tr ? `OYUNLAR (${games.length})` : `GAMES (${games.length})`}
+              </Text>
+            </Pressable>
+          ) : (
+            <Text style={{ color: fg, fontFamily: monoFont, fontSize: 7, fontWeight: '900', borderWidth: 1, borderColor: fg, paddingHorizontal: 4, paddingVertical: 2 }}>
+              ANDROID
+            </Text>
+          )}
         </View>
 
         <View style={{ flexDirection: 'row', gap: 5 }}>
@@ -5487,6 +5613,19 @@ export function renderJ2meInfo(os: RetroDeckOS, fg: string, bg: string) {
               </Text>
             </Pressable>
           )}
+          <Pressable
+            onPress={() => {
+              os.j2meShowInfo = true;
+              os.j2meDeleteConfirm = false;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 2.5, borderWidth: 1, borderColor: hexWithAlpha(fg, 0.7), borderRadius: 4, paddingHorizontal: 5, paddingVertical: 1.5 }}
+          >
+            <Ionicons name="information-circle-outline" size={10} color={fg} />
+            <Text style={{ color: fg, fontFamily: monoFont, fontSize: 7, fontWeight: '900' }}>
+              {tr ? 'BİLGİ' : 'INFO'}
+            </Text>
+          </Pressable>
           <Pressable
             onPress={() => {
               os.j2meDeleteConfirm = false;
@@ -5781,42 +5920,42 @@ export function renderDeviceInfo(os: RetroDeckOS, fg: string, bg: string) {
           <Ionicons name="hardware-chip-outline" size={15} color={fg} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: fg, fontFamily: monoFont, fontSize: 9, fontWeight: '900', letterSpacing: 0.7 }} numberOfLines={1}>
+          <Text style={{ color: fg, fontFamily: monoFont, fontSize: 10.5, fontWeight: '900', letterSpacing: 0.7 }} numberOfLines={1}>
             {tr ? 'CIHAZ HAKKINDA' : 'ABOUT THIS DEVICE'}
           </Text>
-          <Text style={{ color: fg, fontFamily: monoFont, fontSize: 7, opacity: 0.72 }} numberOfLines={1}>
+          <Text style={{ color: fg, fontFamily: monoFont, fontSize: 8.5, opacity: 0.78 }} numberOfLines={1}>
             {manufacturer} · {brand}
           </Text>
         </View>
-        <Ionicons name="shield-checkmark-outline" size={13} color={fg} />
+        <Ionicons name="shield-checkmark-outline" size={15} color={fg} />
       </View>
 
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 5 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 6 }}>
         {cards.map((card) => (
           <View
             key={card.label}
             style={{
               width: '48.5%',
-              minHeight: 48,
-              paddingHorizontal: 5,
-              paddingVertical: 4,
-              borderWidth: 1,
-              borderColor: hexWithAlpha(fg, 0.42),
+              minHeight: 54,
+              paddingHorizontal: 7,
+              paddingVertical: 5,
+              borderWidth: 1.2,
+              borderColor: hexWithAlpha(fg, 0.55),
               borderRadius: 5,
-              backgroundColor: hexWithAlpha(fg, 0.045),
+              backgroundColor: hexWithAlpha(fg, 0.05),
               justifyContent: 'center',
             }}
           >
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3, marginBottom: 2 }}>
-              <Ionicons name={card.icon} size={9} color={fg} />
-              <Text style={{ color: fg, fontFamily: monoFont, fontSize: 6.5, fontWeight: '900', letterSpacing: 0.6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 }}>
+              <Ionicons name={card.icon} size={11} color={fg} />
+              <Text style={{ color: fg, fontFamily: monoFont, fontSize: 8, fontWeight: '900', letterSpacing: 0.5 }}>
                 {card.label}
               </Text>
             </View>
-            <Text style={{ color: fg, fontFamily: monoFont, fontSize: 8, fontWeight: '900' }} numberOfLines={1}>
+            <Text style={{ color: fg, fontFamily: monoFont, fontSize: 10, fontWeight: '900' }} numberOfLines={1}>
               {card.value}
             </Text>
-            <Text style={{ color: fg, fontFamily: monoFont, fontSize: 6.2, opacity: 0.72 }} numberOfLines={1}>
+            <Text style={{ color: fg, fontFamily: monoFont, fontSize: 7.8, opacity: 0.78, marginTop: 1 }} numberOfLines={1}>
               {card.detail}
             </Text>
           </View>

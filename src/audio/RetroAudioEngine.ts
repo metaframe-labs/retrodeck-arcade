@@ -286,20 +286,25 @@ export function synthesizeRetroSoundUri(
         break;
       }
       case 'score': {
-        const freq = progress < 0.5 ? 880 : 1320;
-        const noteProgress = (progress % 0.5) * 2;
-        const env = Math.max(0, 1 - noteProgress * 1.2);
-        const wave = Math.sin(2 * Math.PI * freq * t) > 0 ? 1 : -1;
-        sample = Math.floor(128 + wave * 105 * env);
+        // Warm, soft retro coin/eat chime (smooth sine blend, zero harsh square edge)
+        const freq = progress < 0.45 ? 660 : 990;
+        const noteProgress = progress < 0.45 ? progress / 0.45 : (progress - 0.45) / 0.55;
+        const env = Math.sin(noteProgress * Math.PI) * Math.max(0.2, 1 - noteProgress * 0.45);
+        const s1 = Math.sin(2 * Math.PI * freq * t);
+        const s2 = Math.sin(4 * Math.PI * freq * t) * 0.12;
+        sample = Math.floor(128 + (s1 * 0.88 + s2) * 76 * env);
         break;
       }
       case 'powerup': {
+        // Warm, smooth 4-note rising retro chime (zero harsh square buzz)
         const notes = [523, 659, 784, 1046];
         const noteIdx = Math.min(3, Math.floor(progress * 4));
+        const noteProgress = (progress % 0.25) * 4;
         const freq = notes[noteIdx];
-        const env = Math.max(0, 1 - (progress % 0.25) * 2.8);
-        const wave = Math.sin(2 * Math.PI * freq * t) > 0 ? 1 : -1;
-        sample = Math.floor(128 + wave * 110 * env);
+        const env = Math.sin(noteProgress * Math.PI) * Math.max(0.25, 1 - noteProgress * 0.4);
+        const s1 = Math.sin(2 * Math.PI * freq * t);
+        const s2 = Math.sin(4 * Math.PI * freq * t) * 0.12;
+        sample = Math.floor(128 + (s1 * 0.88 + s2) * 78 * env);
         break;
       }
       case 'explode':
@@ -312,10 +317,13 @@ export function synthesizeRetroSoundUri(
       }
       case 'die':
       case 'gameover': {
-        const freq = Math.max(65, 440 - progress * 360);
-        const env = Math.max(0, 1 - progress * 0.95);
-        const wave = Math.sin(2 * Math.PI * freq * t) > 0 ? 1 : -1;
-        sample = Math.floor(128 + wave * 105 * env);
+        // Warm, soft descending tone (smooth sine, gentle attack/release, no harsh square)
+        const freq = Math.max(110, 440 - progress * 300);
+        const attack = Math.min(1, progress / 0.06);
+        const env = attack * Math.pow(Math.max(0, 1 - progress), 1.3);
+        const s1 = Math.sin(2 * Math.PI * freq * t);
+        const s2 = Math.sin(4 * Math.PI * freq * t) * 0.12;
+        sample = Math.floor(128 + (s1 * 0.88 + s2) * 76 * env);
         break;
       }
       default: {
@@ -400,7 +408,8 @@ export function parseNokiaMelody(notation: string, bpm: number = 160): NokiaNote
 export function synthesizeNokiaMelodyUri(
   notation: string,
   bpm: number = 160,
-  gain: number = 1.0
+  gain: number = 1.0,
+  softWave: boolean = false
 ): {
   uri: string;
   events: NokiaNoteEvent[];
@@ -418,14 +427,32 @@ export function synthesizeNokiaMelodyUri(
     if (ev.freq <= 0) continue;
     const startSample = Math.floor(ev.startSec * SAMPLE_RATE);
     // Leave tiny 14ms articulation gap between notes like a real 3310 buzzer
-    const gapSec = Math.min(0.014, ev.durationSec * 0.15);
+    const gapSec = Math.min(softWave ? 0.022 : 0.014, ev.durationSec * 0.18);
     const toneSamples = Math.floor((ev.durationSec - gapSec) * SAMPLE_RATE);
     const endSample = Math.min(numSamples, startSample + toneSamples);
+    const attackSamples = softWave ? Math.min(Math.floor(0.014 * SAMPLE_RATE), Math.floor(toneSamples * 0.25)) : 0;
+    const releaseSamples = softWave ? Math.min(Math.floor(0.045 * SAMPLE_RATE), Math.floor(toneSamples * 0.45)) : 0;
 
     for (let i = startSample; i < endSample; i++) {
-      const localT = (i - startSample) / SAMPLE_RATE;
-      const wave = Math.sin(2 * Math.PI * ev.freq * localT) >= 0 ? 1 : -1;
-      buffer[dataOffset + i] = Math.round(128 + wave * 98 * gain);
+      const localIdx = i - startSample;
+      const localT = localIdx / SAMPLE_RATE;
+      if (softWave) {
+        // Warm, gentle retro sine+soft-harmonic tone with smooth envelope (never harsh)
+        const s1 = Math.sin(2 * Math.PI * ev.freq * localT);
+        const s2 = Math.sin(4 * Math.PI * ev.freq * localT) * 0.14;
+        let env = 1.0;
+        if (attackSamples > 0 && localIdx < attackSamples) {
+          env = localIdx / attackSamples;
+        }
+        const rem = endSample - i;
+        if (releaseSamples > 0 && rem < releaseSamples) {
+          env *= rem / releaseSamples;
+        }
+        buffer[dataOffset + i] = Math.round(128 + (s1 * 0.85 + s2) * env * 64 * gain);
+      } else {
+        const wave = Math.sin(2 * Math.PI * ev.freq * localT) >= 0 ? 1 : -1;
+        buffer[dataOffset + i] = Math.round(128 + wave * 98 * gain);
+      }
     }
   }
 
@@ -436,16 +463,118 @@ export function synthesizeNokiaMelodyUri(
   };
 }
 
+const GAME_BGM_TRACKS: Record<string, { notes: string; bpm: number }> = {
+  'snake-3310': {
+    bpm: 162,
+    notes: '8c2 8e2 8g2 8e2 8f2 8d2 8b1 8g1 8c2 8d2 8e2 8g2 4a2 8g2 8e2 8d2 8c2 8- 8g1 8c2 8e2 8c2 4d2',
+  },
+  'tetris-brick': {
+    bpm: 152,
+    notes: '4e2 8b1 8c2 4d2 8c2 8b1 4a1 8a1 8c2 4e2 8d2 8c2 4b1 8- 8c2 4d2 4e2 4c2 4a1 4a1 4- 4d2 8f2 4a2 8g2 8f2 4e2 8- 8c2 4e2 8d2 8c2 4b1 8b1 8c2 4d2 4e2 4c2 4a1 4a1',
+  },
+  'space-impact': {
+    bpm: 176,
+    notes: '8e1 8b1 8e2 8b1 8g2 8f#2 8e2 8d2 8c2 8g1 8c2 8d2 4e2 8d2 8c2 8b1 8a1 8e1 8a1 8c2 8b1 8a1 4g#1 4b1',
+  },
+  'cyber-breakout': {
+    bpm: 166,
+    notes: '8c2 8g1 8c2 8d2 8e2 8g2 8f2 8d2 8e2 8c2 8a1 8c2 8d2 8f2 8e2 8d2 8c2 8e2 8g2 8a2 4g2 4e2',
+  },
+  'dino-runner': {
+    bpm: 174,
+    notes: '8d2 8- 8d2 8f2 8a2 8- 8g2 8f2 8e2 8- 8c2 8e2 4g2 8f2 8e2 8d2 8a1 8d2 8e2 8f2 8g2 8a2 4d2',
+  },
+  'rapid-roll': {
+    bpm: 168,
+    notes: '8g2 8e2 8c2 8g2 8a2 8f2 8d2 8a2 8b2 8g2 8e2 8c2 4d2 8e2 8f2 8g2 8e2 8c2 8d2 4b1 4c2',
+  },
+  'heli-rescue': {
+    bpm: 158,
+    notes: '8a1 8c2 8e2 8a2 8g2 8e2 8c2 8a1 8f1 8a1 8c2 8f2 8e2 8c2 4b1 8e1 8g#1 8b1 8e2 8d2 8c2 4b1 4a1',
+  },
+  'space-invaders': {
+    bpm: 148,
+    notes: '4c1 4d1 4e1 4f1 8g1 8g1 4a1 4g1 4f1 4e1 4d1 4c1 8g1 8e1 4c1 4-',
+  },
+  'tank-1990': {
+    bpm: 160,
+    notes: '8d1 8d1 8a1 8d1 8f1 8e1 8d1 8c1 8d1 8f1 8a1 8g1 4f1 8e1 8d1 8c1 8e1 8g1 8f1 8e1 4d1',
+  },
+  'bomberman-dx': {
+    bpm: 164,
+    notes: '8c2 8d2 8e2 8c2 8f2 8e2 8d2 8b1 8c2 8e2 8g2 8e2 4f2 8d2 8b1 8g1 8a1 8b1 4c2 4-',
+  },
+  'brick-racing': {
+    bpm: 182,
+    notes: '8e2 8e2 8g2 8e2 8a2 8e2 8g2 8f#2 8e2 8b1 8e2 8g2 8a2 8b2 4a2 8g2 8f#2 8e2 8d2 4e2',
+  },
+  'tron-cycles': {
+    bpm: 178,
+    notes: '8a1 8e2 8a2 8e2 8g2 8e2 8f#2 8d2 8e2 8b1 8e2 8g2 8f#2 8d2 8e2 8c2 8b1 8g1 4a1 4e2',
+  },
+  'crane-claw-dx': {
+    bpm: 144,
+    notes: '8c2 8e2 8g2 4a2 8g2 8e2 8d2 8f2 8a2 4g2 8f2 8d2 8e2 8g2 8c3 4b2 8a2 8g2 4c2',
+  },
+  'pong-dx': {
+    bpm: 150,
+    notes: '8e2 8- 8g2 8- 8c2 8- 8d2 8- 8e2 8g2 8a2 8g2 4e2 8d2 8c2 4d2 4-',
+  },
+  'minesweeper-dx': {
+    bpm: 122,
+    notes: '8a1 8e2 8c2 8e2 8g1 8d2 8b1 8d2 8f1 8c2 8a1 8c2 8e1 8b1 4e2 4-',
+  },
+  'retro-2048': {
+    bpm: 132,
+    notes: '8c2 8g2 8e2 8g2 8d2 8a2 8f2 8a2 8e2 8b2 8g2 8b2 4c3 8g2 8e2 4c2',
+  },
+  'puzzle-15': {
+    bpm: 136,
+    notes: '8d2 8f#2 8a2 8f#2 8e2 8g2 8b2 8g2 8f#2 8a2 8d3 8a2 4g2 8e2 8c#2 4d2',
+  },
+  'sudoku-mini': {
+    bpm: 118,
+    notes: '4c2 8e2 8g2 4f2 8a2 8c3 4b2 8g2 8d2 4e2 4c2 8g1 8a1 4b1 4c2',
+  },
+  'match-3': {
+    bpm: 154,
+    notes: '8e2 8g#2 8b2 8e2 8f#2 8a2 8c#3 8a2 8g#2 8b2 8e3 8b2 4a2 8f#2 8d#2 4e2',
+  },
+  'connect-4': {
+    bpm: 138,
+    notes: '8f1 8a1 8c2 8f2 8e2 8c2 8a1 8f1 8g1 8b1 8d2 8g2 4c2 8a1 8g1 4f1',
+  },
+  'checkers-dx': {
+    bpm: 124,
+    notes: '4a1 8c2 8e2 4d2 8f2 8d2 4e2 8c2 8a1 4b1 8g#1 8b1 4a1 4-',
+  },
+  'tic-tac-toe': {
+    bpm: 140,
+    notes: '8c2 8d2 8e2 4g2 8e2 8d2 4c2 8d2 8e2 8f2 4a2 8g2 8f2 4e2',
+  },
+  'blackjack-21': {
+    bpm: 116,
+    notes: '8e2 8g2 8b2 4d3 8c3 8b2 4a2 8f2 8a2 8c3 4b2 8g2 8e2 4d2 4e2',
+  },
+  'simon-memory': {
+    bpm: 134,
+    notes: '4c2 4e2 4g2 4c3 8b2 8g2 4a2 4f2 4d2 4g2 4c2 4-',
+  },
+};
+
 export class RetroAudioEngine {
   private static pools: Partial<Record<ArcadeSound, any[]>> = {};
   private static poolIndex: Partial<Record<ArcadeSound, number>> = {};
   private static soundUris: Partial<Record<ArcadeSound, string>> = {};
   private static isInitialized = false;
   private static isMuted = false;
+  private static bgmEnabled = true;
   private static masterVolume = 1.0; // 0.0 to 1.0
   private static keySoundStyle: KeypadSoundStyle = 'silent';
   private static melodyPlayer: any = null;
   private static notePlayer: any = null;
+  private static bgmPlayer: any = null;
+  private static bgmActiveKey: string | null = null;
 
   public static getEffectiveGain(): number {
     if (this.masterVolume <= 0) return 0;
@@ -546,11 +675,82 @@ export class RetroAudioEngine {
     this.isMuted = muted;
     if (muted) {
       this.stopNokiaMelody();
+      this.stopGameBgm();
     }
   }
 
   public static getMuted(): boolean {
     return this.isMuted;
+  }
+
+  public static getBgmEnabled(): boolean {
+    return this.bgmEnabled;
+  }
+
+  public static setBgmEnabled(enabled: boolean): void {
+    this.bgmEnabled = enabled;
+    if (!enabled) {
+      this.stopGameBgm();
+    }
+  }
+
+  public static stopGameBgm(): void {
+    this.bgmActiveKey = null;
+    try {
+      if (this.bgmPlayer) {
+        if (typeof this.bgmPlayer.pause === 'function') this.bgmPlayer.pause();
+        if (typeof this.bgmPlayer.remove === 'function') this.bgmPlayer.remove();
+        this.bgmPlayer = null;
+      }
+    } catch {
+      this.bgmPlayer = null;
+    }
+  }
+
+  public static startGameBgm(cartId: string): void {
+    // Piano Tiles plays its own real melody notes per tap
+    if (cartId === 'piano-tiles' || cartId === 'piano-tiles-dx') {
+      this.stopGameBgm();
+      return;
+    }
+    const gain = this.getEffectiveGain();
+    if (this.isMuted || !this.bgmEnabled || gain <= 0) {
+      this.stopGameBgm();
+      return;
+    }
+    if (this.bgmActiveKey === cartId && this.bgmPlayer) return;
+
+    this.stopGameBgm();
+    this.bgmActiveKey = cartId;
+
+    const track = GAME_BGM_TRACKS[cartId] ?? {
+      bpm: 155,
+      notes: '8e2 8e2 8- 8e2 8- 8c2 8e2 4g2 4- 4g1 4- 8c2 4- 8g1 4- 8e1 4- 8a1 8b1 8a#1 4a1 8g1 8e2 8g2 4a2 8f2 8g2 8- 8e2 8c2 8d2 4b1',
+    };
+    const { uri } = synthesizeNokiaMelodyUri(track.notes, track.bpm, gain * 0.28, true);
+    if (Platform.OS !== 'web' && SafeExpoAudio?.createAudioPlayer) {
+      try {
+        const p = SafeExpoAudio.createAudioPlayer(uri, { keepAudioSessionActive: true });
+        if (p) {
+          p.loop = true;
+          p.volume = Math.min(1, gain * 0.28);
+          this.bgmPlayer = p;
+          p.play();
+        }
+      } catch {
+        // ignore
+      }
+    } else if (Platform.OS === 'web' && typeof Audio !== 'undefined') {
+      try {
+        const a = new Audio(uri);
+        a.loop = true;
+        a.volume = Math.min(1, gain * 0.25);
+        this.bgmPlayer = a;
+        a.play().catch(() => {});
+      } catch {
+        // ignore
+      }
+    }
   }
 
   public static stopNokiaMelody(): void {
@@ -601,10 +801,10 @@ export class RetroAudioEngine {
     return { events, totalSec };
   }
 
-  public static playNokiaNote(token: string, bpm: number = 160): void {
+  public static playNokiaNote(token: string, bpm: number = 160, softWave: boolean = false): void {
     const gain = this.getEffectiveGain();
     if (this.isMuted || gain <= 0) return;
-    const { uri } = synthesizeNokiaMelodyUri(token, bpm, gain);
+    const { uri } = synthesizeNokiaMelodyUri(token, bpm, gain, softWave);
     if (Platform.OS !== 'web' && SafeExpoAudio?.createAudioPlayer) {
       try {
         if (this.notePlayer && typeof this.notePlayer.remove === 'function') {
@@ -636,6 +836,66 @@ export class RetroAudioEngine {
       '16e2 32- 16e2 32- 16e2 8- 8e2 32- 8e2 8- 16e2 32- 16e2 32- 16e2',
       170
     );
+  }
+
+  /** Plays a classic 425 Hz dual-pulse outgoing phone ringback tone ("tuuu... tuuu...") */
+  public static playOutgoingRingback(): void {
+    const gain = this.getEffectiveGain();
+    if (this.isMuted || gain <= 0) return;
+    const uri = synthesizePolyChimeUri(
+      [
+        {
+          startSec: 0.05,
+          durSec: 0.75,
+          freq: 425,
+          wave: 'sine',
+          amp: 0.42,
+          attackSec: 0.02,
+          releaseSec: 0.04,
+        },
+        {
+          startSec: 2.0,
+          durSec: 0.75,
+          freq: 425,
+          wave: 'sine',
+          amp: 0.42,
+          attackSec: 0.02,
+          releaseSec: 0.04,
+        },
+      ],
+      3.1,
+      gain,
+      0.03
+    );
+    this.playRawUriOnMelodyPlayer(uri, gain);
+  }
+
+  /** Speaks an operator voice message using device TTS when not muted */
+  public static speakPhoneOperator(text: string, lang: 'en' | 'tr' = 'en'): void {
+    const gain = this.getEffectiveGain();
+    if (this.isMuted || gain <= 0) return;
+    try {
+      const Speech = require('expo-speech');
+      Speech.stop?.();
+      Speech.speak?.(text, {
+        language: lang === 'tr' ? 'tr-TR' : 'en-US',
+        pitch: 0.96,
+        rate: 0.95,
+        volume: Math.min(1, gain),
+      });
+    } catch {
+      // ignore if native speech module is unavailable
+    }
+  }
+
+  /** Stops any active operator voice message */
+  public static stopPhoneOperator(): void {
+    try {
+      const Speech = require('expo-speech');
+      Speech.stop?.();
+    } catch {
+      // ignore
+    }
   }
 
   private static playRawUriOnMelodyPlayer(uri: string, gain: number): void {

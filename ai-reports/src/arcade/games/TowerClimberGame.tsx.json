@@ -1,0 +1,67 @@
+{
+  "file": "src/arcade/games/TowerClimberGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 546,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak toScreenY ent"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnNextPlatform",
+      "random",
+      "max",
+      "min",
+      "floor",
+      "push",
+      "pow",
+      "abs",
+      "createSparks",
+      "filter",
+      "splice",
+      "createExplosion",
+      "cos",
+      "sin",
+      "map",
+      "toScreenY",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "toScreenY",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "6498040a-bc66-446d-b6b2-dc587fdc8995",
+    "fileHash": "69a2dd30dde22baad3d3327587aa527c",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056363888
+}

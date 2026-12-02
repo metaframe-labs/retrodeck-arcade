@@ -1,0 +1,102 @@
+{
+  "file": "src/components/RetroKeyboardDeck.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 390,
+    "jsx": true,
+    "imports": 6,
+    "exports": 1,
+    "functions": 5,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "RetroKeyboardDeck bileşeni, tapHaptic, handleKey, handleBackspace, handleClear ve handleEn"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "expo-haptics",
+      "src/i18n/retroI18n.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "useTranslation",
+      "isLightBackground",
+      "useState",
+      "tUi",
+      "catch",
+      "impactAsync",
+      "tapHaptic",
+      "toUpperCase",
+      "onChangeText",
+      "slice",
+      "notificationAsync",
+      "onSubmit",
+      "map",
+      "handleKey",
+      "setShift",
+      "onSwitchToGamepad",
+      "setSymMode",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text",
+      "TextInput",
+      "Pressable",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "RetroKeyboardDeck",
+      "type": "component",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "tapHaptic",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleKey",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleBackspace",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleClear",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleEnter",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "e21a990e-541a-4b24-aea9-13e236d39931",
+    "fileHash": "73b8dd48ee89eb1170f120d693a4230d",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056376990
+}

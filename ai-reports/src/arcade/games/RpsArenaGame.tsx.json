@@ -1,0 +1,48 @@
+{
+  "file": "src/arcade/games/RpsArenaGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 314,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak RpsArenaGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "updateInput",
+      "floor",
+      "random",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "9402eb21-9829-4d4e-8591-db251d225350",
+    "fileHash": "bac39a61a1504843a5c89b2b507e62b6",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056352787
+}

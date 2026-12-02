@@ -1,0 +1,51 @@
+{
+  "file": "src/arcade/games/FruitCatcherGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 435,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun oluştur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "max",
+      "min",
+      "floor",
+      "random",
+      "push",
+      "splice",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "6918d6df-b3e5-49c8-8462-23990328ce16",
+    "fileHash": "5032daaca5122eeca583888855cc17b0",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056310145
+}

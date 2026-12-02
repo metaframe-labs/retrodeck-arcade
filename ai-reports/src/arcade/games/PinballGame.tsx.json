@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/PinballGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 512,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "launchBall",
+      "random",
+      "hypot",
+      "abs",
+      "max",
+      "min",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "626295c3-9f30-410d-9190-29fe333f9a9e",
+    "fileHash": "8596a4abeb7ca7311230398e3e0eaa3a",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796218437602
+}

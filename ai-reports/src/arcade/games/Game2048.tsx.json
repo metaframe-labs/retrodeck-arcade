@@ -1,0 +1,60 @@
+{
+  "file": "src/arcade/games/Game2048.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 328,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun oluştur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "from",
+      "fill",
+      "Array",
+      "spawnTile",
+      "push",
+      "random",
+      "filter",
+      "some",
+      "slideLine",
+      "updateInput",
+      "move",
+      "canMove",
+      "max",
+      "log2",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "c09fdd20-e078-4f31-9571-fd0075737d66",
+    "fileHash": "589a6e9952269d456c33ea3a14334493",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056312099
+}

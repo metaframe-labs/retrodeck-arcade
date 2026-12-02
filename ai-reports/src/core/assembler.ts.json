@@ -1,0 +1,45 @@
+{
+  "file": "src/core/assembler.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 122,
+    "jsx": false,
+    "imports": 2,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "src/core/base64.ts ve src/core/Chip8CPU.ts dosyalarını kullanan bir assembler."
+  },
+  "graph": {
+    "dependencies": [
+      "src/core/base64.ts",
+      "src/core/Chip8CPU.ts"
+    ],
+    "calls": [
+      "push",
+      "emit16",
+      "set",
+      "emitAddrOp",
+      "label",
+      "get",
+      "bytesToBase64",
+      "compile"
+    ],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "3be19108-f301-4dfa-bb40-a748dd322c33",
+    "fileHash": "b5c53d4dce957a31efba17a9e20a68a8",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056380508
+}

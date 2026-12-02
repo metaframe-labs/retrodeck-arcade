@@ -1,0 +1,49 @@
+{
+  "file": "src/core/Chip8CPU.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 471,
+    "jsx": false,
+    "imports": 2,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "base64.ts ve disassembler.ts dosyalarını kullanan bir dosyadır."
+  },
+  "graph": {
+    "dependencies": [
+      "src/core/base64.ts",
+      "src/core/disassembler.ts"
+    ],
+    "calls": [
+      "reset",
+      "fill",
+      "set",
+      "min",
+      "base64ToBytes",
+      "loadRom",
+      "step",
+      "floor",
+      "random",
+      "push",
+      "from",
+      "disassembleOpcode"
+    ],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "520b7cc8-eb32-4992-a94a-fd94a2ff63b3",
+    "fileHash": "6eb8189d5c38f8f67a400aae36ce55b8",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056383178
+}

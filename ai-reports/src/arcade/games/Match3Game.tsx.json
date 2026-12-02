@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/Match3Game.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 333,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "fillInitialBoard",
+      "from",
+      "random",
+      "resolveMatches",
+      "add",
+      "map",
+      "split",
+      "push",
+      "updateInput",
+      "abs",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "7a9f5da6-35bf-4af2-8001-d5b945e6a736",
+    "fileHash": "53b507b6a48da664bbfa33d7085e1b2c",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796222999538
+}

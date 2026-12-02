@@ -1,0 +1,792 @@
+{
+  ".agents/repo-intelligence-layer/analysis.tsx": {
+    "hash": "d6ba11a8c2fc027189476314f04d47a4",
+    "lastAnalyzed": 1796056276926,
+    "reportPath": "ai-reports/.agents/repo-intelligence-layer/analysis.tsx.md"
+  },
+  "App.tsx": {
+    "hash": "cc450f21b53c56ed89e331df8ca72408",
+    "lastAnalyzed": 1796229732459,
+    "reportPath": "ai-reports/App.tsx.md"
+  },
+  "index.ts": {
+    "hash": "829d47c34c79ad0512d9efb8602e9b2e",
+    "lastAnalyzed": 1796056278501,
+    "reportPath": "ai-reports/index.ts.md"
+  },
+  "scripts/testCpu.ts": {
+    "hash": "f4c42d453e2305231ca357e4bf3e548e",
+    "lastAnalyzed": 1796056279263,
+    "reportPath": "ai-reports/scripts/testCpu.ts.md"
+  },
+  "scripts/verifySokoban.ts": {
+    "hash": "182b701b8b82dd7a4c69524c0b099c8e",
+    "lastAnalyzed": 1796056280087,
+    "reportPath": "ai-reports/scripts/verifySokoban.ts.md"
+  },
+  "src/arcade/ArcadeScreen.tsx": {
+    "hash": "6195a9059433fee0a6743a0098e29448",
+    "lastAnalyzed": 1796228065158,
+    "reportPath": "ai-reports/src/arcade/ArcadeScreen.tsx.md"
+  },
+  "src/arcade/cartridges.ts": {
+    "hash": "ce17d6c62b9628563b95e8c65647ce73",
+    "lastAnalyzed": 1796227998793,
+    "reportPath": "ai-reports/src/arcade/cartridges.ts.md"
+  },
+  "src/arcade/compiler/CartridgeCompiler.ts": {
+    "hash": "fde3be70b5ad88230b5ac10e5135961f",
+    "lastAnalyzed": 1796056282645,
+    "reportPath": "ai-reports/src/arcade/compiler/CartridgeCompiler.ts.md"
+  },
+  "src/arcade/compiler/templates.ts": {
+    "hash": "bf44547d110ccbb8949d5e745ab3277b",
+    "lastAnalyzed": 1796056283259,
+    "reportPath": "ai-reports/src/arcade/compiler/templates.ts.md"
+  },
+  "src/arcade/games/AirHockeyGame.tsx": {
+    "hash": "fae10a5d0455ca8a982e1f866fdcfecd",
+    "lastAnalyzed": 1796056284164,
+    "reportPath": "ai-reports/src/arcade/games/AirHockeyGame.tsx.md"
+  },
+  "src/arcade/games/ArcheryGame.tsx": {
+    "hash": "6e8037ac38e83b130802dedee46c5d6a",
+    "lastAnalyzed": 1796056285227,
+    "reportPath": "ai-reports/src/arcade/games/ArcheryGame.tsx.md"
+  },
+  "src/arcade/games/AsteroidsGame.tsx": {
+    "hash": "711b06624f4db11a5ead68435be54dd6",
+    "lastAnalyzed": 1796056285937,
+    "reportPath": "ai-reports/src/arcade/games/AsteroidsGame.tsx.md"
+  },
+  "src/arcade/games/BalloonPopGame.tsx": {
+    "hash": "9473b2bca1e25cb69c5a01f8f5cfad99",
+    "lastAnalyzed": 1796056286966,
+    "reportPath": "ai-reports/src/arcade/games/BalloonPopGame.tsx.md"
+  },
+  "src/arcade/games/BattleshipGame.tsx": {
+    "hash": "7711d93867c3604d8bf40b0c5773e013",
+    "lastAnalyzed": 1796056287954,
+    "reportPath": "ai-reports/src/arcade/games/BattleshipGame.tsx.md"
+  },
+  "src/arcade/games/BlackjackGame.tsx": {
+    "hash": "4d92bc63d48c5de21503b13e962e8e6d",
+    "lastAnalyzed": 1796223092741,
+    "reportPath": "ai-reports/src/arcade/games/BlackjackGame.tsx.md"
+  },
+  "src/arcade/games/BombermanGame.tsx": {
+    "hash": "0fee358cdb085a4f4f8190bd1f6efb55",
+    "lastAnalyzed": 1796056289668,
+    "reportPath": "ai-reports/src/arcade/games/BombermanGame.tsx.md"
+  },
+  "src/arcade/games/BossRushGame.tsx": {
+    "hash": "f9551de5462902b9ceeebcf627bf71c0",
+    "lastAnalyzed": 1796056290387,
+    "reportPath": "ai-reports/src/arcade/games/BossRushGame.tsx.md"
+  },
+  "src/arcade/games/BounceGame.tsx": {
+    "hash": "e3596c4a5fd39447bfd23f8d29c656ea",
+    "lastAnalyzed": 1796056291415,
+    "reportPath": "ai-reports/src/arcade/games/BounceGame.tsx.md"
+  },
+  "src/arcade/games/BowlingGame.tsx": {
+    "hash": "ee78e26e0824cbd0b07dadbeaf924e9a",
+    "lastAnalyzed": 1796056292413,
+    "reportPath": "ai-reports/src/arcade/games/BowlingGame.tsx.md"
+  },
+  "src/arcade/games/BoxingRingGame.tsx": {
+    "hash": "15e0544861b10a5b3c27af63e8d5979f",
+    "lastAnalyzed": 1796217526672,
+    "reportPath": "ai-reports/src/arcade/games/BoxingRingGame.tsx.md"
+  },
+  "src/arcade/games/BreakoutGame.tsx": {
+    "hash": "9b24b5d04a0bafc9067de65bda3bdc9d",
+    "lastAnalyzed": 1796228984512,
+    "reportPath": "ai-reports/src/arcade/games/BreakoutGame.tsx.md"
+  },
+  "src/arcade/games/BrickRacingGame.tsx": {
+    "hash": "06dca40d3ea4f53d5fe13fea505ecd0a",
+    "lastAnalyzed": 1796056294719,
+    "reportPath": "ai-reports/src/arcade/games/BrickRacingGame.tsx.md"
+  },
+  "src/arcade/games/BubbleShooterGame.tsx": {
+    "hash": "0587fe1e880a42042a636eec53edd85b",
+    "lastAnalyzed": 1796056295464,
+    "reportPath": "ai-reports/src/arcade/games/BubbleShooterGame.tsx.md"
+  },
+  "src/arcade/games/BumperCarsGame.tsx": {
+    "hash": "fed6669a3836129eaeb187a0d1d71a84",
+    "lastAnalyzed": 1796056296466,
+    "reportPath": "ai-reports/src/arcade/games/BumperCarsGame.tsx.md"
+  },
+  "src/arcade/games/CannonArtilleryGame.tsx": {
+    "hash": "18e2fda4a085473ab04e6c7b4a02d0f4",
+    "lastAnalyzed": 1796056297449,
+    "reportPath": "ai-reports/src/arcade/games/CannonArtilleryGame.tsx.md"
+  },
+  "src/arcade/games/CardWarGame.tsx": {
+    "hash": "5b81b1ba74a3b74cde5858f68ea0f8b2",
+    "lastAnalyzed": 1796056298532,
+    "reportPath": "ai-reports/src/arcade/games/CardWarGame.tsx.md"
+  },
+  "src/arcade/games/CentipedeGame.tsx": {
+    "hash": "cd764d94dd905f42954530db566c0ef9",
+    "lastAnalyzed": 1796056299634,
+    "reportPath": "ai-reports/src/arcade/games/CentipedeGame.tsx.md"
+  },
+  "src/arcade/games/CheckersGame.tsx": {
+    "hash": "31cbf6a0744be083960e84b3de22c97b",
+    "lastAnalyzed": 1796056300647,
+    "reportPath": "ai-reports/src/arcade/games/CheckersGame.tsx.md"
+  },
+  "src/arcade/games/CoinClickerGame.tsx": {
+    "hash": "ddabcc9616885879f4600ce849a118f0",
+    "lastAnalyzed": 1796056301311,
+    "reportPath": "ai-reports/src/arcade/games/CoinClickerGame.tsx.md"
+  },
+  "src/arcade/games/Connect4Game.tsx": {
+    "hash": "9e7a040315a2555a55aec13e920f2eaf",
+    "lastAnalyzed": 1796056302405,
+    "reportPath": "ai-reports/src/arcade/games/Connect4Game.tsx.md"
+  },
+  "src/arcade/games/CraneClawGame.tsx": {
+    "hash": "4db74dfc20dfb4b1418b95382205ae0e",
+    "lastAnalyzed": 1796056303605,
+    "reportPath": "ai-reports/src/arcade/games/CraneClawGame.tsx.md"
+  },
+  "src/arcade/games/Darts301Game.tsx": {
+    "hash": "36126a80c9179187d43838a5f8116e5a",
+    "lastAnalyzed": 1796056304423,
+    "reportPath": "ai-reports/src/arcade/games/Darts301Game.tsx.md"
+  },
+  "src/arcade/games/DinoRunnerGame.tsx": {
+    "hash": "0d5268947fbaec2714e40fbb2594ef6b",
+    "lastAnalyzed": 1796224198594,
+    "reportPath": "ai-reports/src/arcade/games/DinoRunnerGame.tsx.md"
+  },
+  "src/arcade/games/DodgeRainGame.tsx": {
+    "hash": "0540b5a185f160c66e9f3f7f1cec9def",
+    "lastAnalyzed": 1796056305827,
+    "reportPath": "ai-reports/src/arcade/games/DodgeRainGame.tsx.md"
+  },
+  "src/arcade/games/DuckHuntGame.tsx": {
+    "hash": "80535da2cc4fe320d516f60cdb203554",
+    "lastAnalyzed": 1796056306814,
+    "reportPath": "ai-reports/src/arcade/games/DuckHuntGame.tsx.md"
+  },
+  "src/arcade/games/ElevatorActionGame.tsx": {
+    "hash": "4f12ab7ed910ff65c7067235ac063e32",
+    "lastAnalyzed": 1796056307540,
+    "reportPath": "ai-reports/src/arcade/games/ElevatorActionGame.tsx.md"
+  },
+  "src/arcade/games/FlappyPixelGame.tsx": {
+    "hash": "11cd350511606238a25c1c7b35a52a35",
+    "lastAnalyzed": 1796056308317,
+    "reportPath": "ai-reports/src/arcade/games/FlappyPixelGame.tsx.md"
+  },
+  "src/arcade/games/FroggerGame.tsx": {
+    "hash": "54dfb9edabf9699606200d5146e6637e",
+    "lastAnalyzed": 1796056309227,
+    "reportPath": "ai-reports/src/arcade/games/FroggerGame.tsx.md"
+  },
+  "src/arcade/games/FruitCatcherGame.tsx": {
+    "hash": "5032daaca5122eeca583888855cc17b0",
+    "lastAnalyzed": 1796056310146,
+    "reportPath": "ai-reports/src/arcade/games/FruitCatcherGame.tsx.md"
+  },
+  "src/arcade/games/GalagaBossGame.tsx": {
+    "hash": "33c84230f46184d7bdebd96da6e3479e",
+    "lastAnalyzed": 1796056311166,
+    "reportPath": "ai-reports/src/arcade/games/GalagaBossGame.tsx.md"
+  },
+  "src/arcade/games/Game2048.tsx": {
+    "hash": "589a6e9952269d456c33ea3a14334493",
+    "lastAnalyzed": 1796056312099,
+    "reportPath": "ai-reports/src/arcade/games/Game2048.tsx.md"
+  },
+  "src/arcade/games/GolfPuttGame.tsx": {
+    "hash": "b5b1594ee12183394b2007422ce24086",
+    "lastAnalyzed": 1796056312874,
+    "reportPath": "ai-reports/src/arcade/games/GolfPuttGame.tsx.md"
+  },
+  "src/arcade/games/GravityFlipGame.tsx": {
+    "hash": "8e3771fea424e15aa1708ee68f18765b",
+    "lastAnalyzed": 1796056313540,
+    "reportPath": "ai-reports/src/arcade/games/GravityFlipGame.tsx.md"
+  },
+  "src/arcade/games/HangmanGame.tsx": {
+    "hash": "7864630524bcab4c7e98e52393c8ffb5",
+    "lastAnalyzed": 1796056314601,
+    "reportPath": "ai-reports/src/arcade/games/HangmanGame.tsx.md"
+  },
+  "src/arcade/games/HeliRescueGame.tsx": {
+    "hash": "4beb75bcb3311aa5e947a313ac1edb7d",
+    "lastAnalyzed": 1796223936794,
+    "reportPath": "ai-reports/src/arcade/games/HeliRescueGame.tsx.md"
+  },
+  "src/arcade/games/HiLoCardsGame.tsx": {
+    "hash": "cf42cef5b05d7f824bbe025c63851ca4",
+    "lastAnalyzed": 1796056316485,
+    "reportPath": "ai-reports/src/arcade/games/HiLoCardsGame.tsx.md"
+  },
+  "src/arcade/games/HoopsShotGame.tsx": {
+    "hash": "dd455c00ac34e363e5310945c4276bd8",
+    "lastAnalyzed": 1796056317381,
+    "reportPath": "ai-reports/src/arcade/games/HoopsShotGame.tsx.md"
+  },
+  "src/arcade/games/HurdlesSprintGame.tsx": {
+    "hash": "d69a117e497a35e76af4b0210c8039c3",
+    "lastAnalyzed": 1796056318251,
+    "reportPath": "ai-reports/src/arcade/games/HurdlesSprintGame.tsx.md"
+  },
+  "src/arcade/games/IceSliderGame.tsx": {
+    "hash": "7c1bd8d4fcfb54a8dbfa6065c1fb0791",
+    "lastAnalyzed": 1796056319126,
+    "reportPath": "ai-reports/src/arcade/games/IceSliderGame.tsx.md"
+  },
+  "src/arcade/games/JetpackJoyrideGame.tsx": {
+    "hash": "6e49f1a3cf1efc533ff4fe076c38fda9",
+    "lastAnalyzed": 1796056319833,
+    "reportPath": "ai-reports/src/arcade/games/JetpackJoyrideGame.tsx.md"
+  },
+  "src/arcade/games/JoustKnightsGame.tsx": {
+    "hash": "045b7f5cca82d194dcf686c2b4f375aa",
+    "lastAnalyzed": 1796056320834,
+    "reportPath": "ai-reports/src/arcade/games/JoustKnightsGame.tsx.md"
+  },
+  "src/arcade/games/LaserDodgeGame.tsx": {
+    "hash": "4edc9ba4a4d50d952ecbfb79427c6464",
+    "lastAnalyzed": 1796056321572,
+    "reportPath": "ai-reports/src/arcade/games/LaserDodgeGame.tsx.md"
+  },
+  "src/arcade/games/LaserMirrorGame.tsx": {
+    "hash": "0dbc00a54904d81bfbc44008eaf96b14",
+    "lastAnalyzed": 1796056322470,
+    "reportPath": "ai-reports/src/arcade/games/LaserMirrorGame.tsx.md"
+  },
+  "src/arcade/games/LightsOutGame.tsx": {
+    "hash": "737f1d918c87a940cc6b7271f23c9c1e",
+    "lastAnalyzed": 1796056323400,
+    "reportPath": "ai-reports/src/arcade/games/LightsOutGame.tsx.md"
+  },
+  "src/arcade/games/LockpickVaultGame.tsx": {
+    "hash": "b03d6547a55f96813d0c170e5ecc0ec4",
+    "lastAnalyzed": 1796056324160,
+    "reportPath": "ai-reports/src/arcade/games/LockpickVaultGame.tsx.md"
+  },
+  "src/arcade/games/LunarLanderGame.tsx": {
+    "hash": "2b8245676288856ca8e914f3d6816c83",
+    "lastAnalyzed": 1796056325222,
+    "reportPath": "ai-reports/src/arcade/games/LunarLanderGame.tsx.md"
+  },
+  "src/arcade/games/MastermindGame.tsx": {
+    "hash": "54c8a8b6182299b014825046df71acd8",
+    "lastAnalyzed": 1796056325938,
+    "reportPath": "ai-reports/src/arcade/games/MastermindGame.tsx.md"
+  },
+  "src/arcade/games/Match3Game.tsx": {
+    "hash": "53b507b6a48da664bbfa33d7085e1b2c",
+    "lastAnalyzed": 1796222999539,
+    "reportPath": "ai-reports/src/arcade/games/Match3Game.tsx.md"
+  },
+  "src/arcade/games/MathBlitzGame.tsx": {
+    "hash": "c101833437f17c4d7ee05c4a436d174d",
+    "lastAnalyzed": 1796056327862,
+    "reportPath": "ai-reports/src/arcade/games/MathBlitzGame.tsx.md"
+  },
+  "src/arcade/games/MazeEscapeGame.tsx": {
+    "hash": "67a5c1e3ffb08702bc7aabc8fc5f9b18",
+    "lastAnalyzed": 1796056328514,
+    "reportPath": "ai-reports/src/arcade/games/MazeEscapeGame.tsx.md"
+  },
+  "src/arcade/games/MemoryPairsGame.tsx": {
+    "hash": "dd02a5ab33ab00eca08324f2e67e4e9e",
+    "lastAnalyzed": 1796056329311,
+    "reportPath": "ai-reports/src/arcade/games/MemoryPairsGame.tsx.md"
+  },
+  "src/arcade/games/MeteorShieldGame.tsx": {
+    "hash": "c0ac2bf9192ecb8ee7534c1e9a76c4d0",
+    "lastAnalyzed": 1796056330243,
+    "reportPath": "ai-reports/src/arcade/games/MeteorShieldGame.tsx.md"
+  },
+  "src/arcade/games/MinesweeperGame.tsx": {
+    "hash": "92084bf0452a9e56d51dd2b53ba4b7c4",
+    "lastAnalyzed": 1796056331105,
+    "reportPath": "ai-reports/src/arcade/games/MinesweeperGame.tsx.md"
+  },
+  "src/arcade/games/MissileCommandGame.tsx": {
+    "hash": "dd966f2eab3e36a81a6932988572e298",
+    "lastAnalyzed": 1796056332245,
+    "reportPath": "ai-reports/src/arcade/games/MissileCommandGame.tsx.md"
+  },
+  "src/arcade/games/MoleMinerGame.tsx": {
+    "hash": "d8a66b0de82b0e1d116aa39f6f5e5f95",
+    "lastAnalyzed": 1796056333235,
+    "reportPath": "ai-reports/src/arcade/games/MoleMinerGame.tsx.md"
+  },
+  "src/arcade/games/MorseCodeGame.tsx": {
+    "hash": "0d09591af78f6bbd04f1483d77e66f2e",
+    "lastAnalyzed": 1796056334240,
+    "reportPath": "ai-reports/src/arcade/games/MorseCodeGame.tsx.md"
+  },
+  "src/arcade/games/NumberRushGame.tsx": {
+    "hash": "a93b401fa80f76d6414f5a73b2598fb2",
+    "lastAnalyzed": 1796056335014,
+    "reportPath": "ai-reports/src/arcade/games/NumberRushGame.tsx.md"
+  },
+  "src/arcade/games/PacBoyGame.tsx": {
+    "hash": "22c42650a2d6db7a807eb2b0ff1e2505",
+    "lastAnalyzed": 1796056335764,
+    "reportPath": "ai-reports/src/arcade/games/PacBoyGame.tsx.md"
+  },
+  "src/arcade/games/ParachuteRescueGame.tsx": {
+    "hash": "390863cea2d8303122caafd868d6d40e",
+    "lastAnalyzed": 1796056336729,
+    "reportPath": "ai-reports/src/arcade/games/ParachuteRescueGame.tsx.md"
+  },
+  "src/arcade/games/PenaltyKickGame.tsx": {
+    "hash": "bccb6f6cf81c2050bcb336ae4754d124",
+    "lastAnalyzed": 1796056337464,
+    "reportPath": "ai-reports/src/arcade/games/PenaltyKickGame.tsx.md"
+  },
+  "src/arcade/games/PianoTilesGame.tsx": {
+    "hash": "8eaca8f2f0d798b2f3d34861b968c032",
+    "lastAnalyzed": 1796229423091,
+    "reportPath": "ai-reports/src/arcade/games/PianoTilesGame.tsx.md"
+  },
+  "src/arcade/games/PinballGame.tsx": {
+    "hash": "8596a4abeb7ca7311230398e3e0eaa3a",
+    "lastAnalyzed": 1796218437602,
+    "reportPath": "ai-reports/src/arcade/games/PinballGame.tsx.md"
+  },
+  "src/arcade/games/PipeConnectGame.tsx": {
+    "hash": "1612d453bc485a72852e6da1622892a1",
+    "lastAnalyzed": 1796056340397,
+    "reportPath": "ai-reports/src/arcade/games/PipeConnectGame.tsx.md"
+  },
+  "src/arcade/games/PlinkoDropGame.tsx": {
+    "hash": "a6676241123cf97a1b94bef252d51014",
+    "lastAnalyzed": 1796056341383,
+    "reportPath": "ai-reports/src/arcade/games/PlinkoDropGame.tsx.md"
+  },
+  "src/arcade/games/PongGame.tsx": {
+    "hash": "199c7a87c53bb1bc2eed534fb9d58a43",
+    "lastAnalyzed": 1796056342339,
+    "reportPath": "ai-reports/src/arcade/games/PongGame.tsx.md"
+  },
+  "src/arcade/games/PoolShotGame.tsx": {
+    "hash": "24dc9420f4eacbc8baa3467e9b5a8040",
+    "lastAnalyzed": 1796056343257,
+    "reportPath": "ai-reports/src/arcade/games/PoolShotGame.tsx.md"
+  },
+  "src/arcade/games/Puzzle15Game.tsx": {
+    "hash": "019f728a19fa31cce274a2b15592c84d",
+    "lastAnalyzed": 1796056343967,
+    "reportPath": "ai-reports/src/arcade/games/Puzzle15Game.tsx.md"
+  },
+  "src/arcade/games/PyramidHopGame.tsx": {
+    "hash": "16e6cb868b8391fbd5039f99b6dbdad2",
+    "lastAnalyzed": 1796217975350,
+    "reportPath": "ai-reports/src/arcade/games/PyramidHopGame.tsx.md"
+  },
+  "src/arcade/games/QuickDrawGame.tsx": {
+    "hash": "161a8c75b92934d42056e04778e19c53",
+    "lastAnalyzed": 1796056345421,
+    "reportPath": "ai-reports/src/arcade/games/QuickDrawGame.tsx.md"
+  },
+  "src/arcade/games/RapidRollGame.tsx": {
+    "hash": "5de28a78eee0d30f17b9a3afdee1befe",
+    "lastAnalyzed": 1796224035736,
+    "reportPath": "ai-reports/src/arcade/games/RapidRollGame.tsx.md"
+  },
+  "src/arcade/games/RetroFishingGame.tsx": {
+    "hash": "7396549c5544111f1559eaedb6f16966",
+    "lastAnalyzed": 1796056347062,
+    "reportPath": "ai-reports/src/arcade/games/RetroFishingGame.tsx.md"
+  },
+  "src/arcade/games/RetroSlotsGame.tsx": {
+    "hash": "93f657b38405bebee576f7e57e713e6a",
+    "lastAnalyzed": 1796056347783,
+    "reportPath": "ai-reports/src/arcade/games/RetroSlotsGame.tsx.md"
+  },
+  "src/arcade/games/ReversiGame.tsx": {
+    "hash": "4220d79717d44bc1915992161eba061e",
+    "lastAnalyzed": 1796056348721,
+    "reportPath": "ai-reports/src/arcade/games/ReversiGame.tsx.md"
+  },
+  "src/arcade/games/RhythmBeatGame.tsx": {
+    "hash": "25fddc1f6e7cab0cf3ca253a58122f54",
+    "lastAnalyzed": 1796056349450,
+    "reportPath": "ai-reports/src/arcade/games/RhythmBeatGame.tsx.md"
+  },
+  "src/arcade/games/RiverRaidGame.tsx": {
+    "hash": "d294982d2b754bc12b7841c7102f2e83",
+    "lastAnalyzed": 1796056350391,
+    "reportPath": "ai-reports/src/arcade/games/RiverRaidGame.tsx.md"
+  },
+  "src/arcade/games/RooftopRunGame.tsx": {
+    "hash": "dbe251be71af547b96adf1997b64cf15",
+    "lastAnalyzed": 1796056351126,
+    "reportPath": "ai-reports/src/arcade/games/RooftopRunGame.tsx.md"
+  },
+  "src/arcade/games/RouletteGame.tsx": {
+    "hash": "3bbdea3895d479338b8306606c37211f",
+    "lastAnalyzed": 1796056352064,
+    "reportPath": "ai-reports/src/arcade/games/RouletteGame.tsx.md"
+  },
+  "src/arcade/games/RpsArenaGame.tsx": {
+    "hash": "bac39a61a1504843a5c89b2b507e62b6",
+    "lastAnalyzed": 1796056352788,
+    "reportPath": "ai-reports/src/arcade/games/RpsArenaGame.tsx.md"
+  },
+  "src/arcade/games/SimonMemoryGame.tsx": {
+    "hash": "07cfea928ab9ea865541e18daec44c43",
+    "lastAnalyzed": 1796056353694,
+    "reportPath": "ai-reports/src/arcade/games/SimonMemoryGame.tsx.md"
+  },
+  "src/arcade/games/SkiSlalomGame.tsx": {
+    "hash": "a6dd382abfed4589504e74ce9ac04dc8",
+    "lastAnalyzed": 1796056354411,
+    "reportPath": "ai-reports/src/arcade/games/SkiSlalomGame.tsx.md"
+  },
+  "src/arcade/games/SnakeGame.tsx": {
+    "hash": "269164480c89e89dbe2b3e73424f9c31",
+    "lastAnalyzed": 1796223378374,
+    "reportPath": "ai-reports/src/arcade/games/SnakeGame.tsx.md"
+  },
+  "src/arcade/games/SokobanGame.tsx": {
+    "hash": "f21bde6bb115450e3d369c6451557b24",
+    "lastAnalyzed": 1796056355870,
+    "reportPath": "ai-reports/src/arcade/games/SokobanGame.tsx.md"
+  },
+  "src/arcade/games/SpaceImpactGame.tsx": {
+    "hash": "a9d3f5b08287d765f6c4dba6024835bf",
+    "lastAnalyzed": 1796223284941,
+    "reportPath": "ai-reports/src/arcade/games/SpaceImpactGame.tsx.md"
+  },
+  "src/arcade/games/SpaceInvadersGame.tsx": {
+    "hash": "5dff2f6b933ce951673de40c2490d067",
+    "lastAnalyzed": 1796056357504,
+    "reportPath": "ai-reports/src/arcade/games/SpaceInvadersGame.tsx.md"
+  },
+  "src/arcade/games/SubmarineHuntGame.tsx": {
+    "hash": "bbfddb199364c65e80460ce033ad2025",
+    "lastAnalyzed": 1796056358441,
+    "reportPath": "ai-reports/src/arcade/games/SubmarineHuntGame.tsx.md"
+  },
+  "src/arcade/games/SudokuMiniGame.tsx": {
+    "hash": "dfc1f333bf6c56afdb8e2a0e10233da3",
+    "lastAnalyzed": 1796056359429,
+    "reportPath": "ai-reports/src/arcade/games/SudokuMiniGame.tsx.md"
+  },
+  "src/arcade/games/SumoRingGame.tsx": {
+    "hash": "30eabb3429f2b1cbd800aefa5c9cc777",
+    "lastAnalyzed": 1796056360149,
+    "reportPath": "ai-reports/src/arcade/games/SumoRingGame.tsx.md"
+  },
+  "src/arcade/games/TankBattleGame.tsx": {
+    "hash": "dc744e3bba0c620729faf00ee32e2fe3",
+    "lastAnalyzed": 1796056361043,
+    "reportPath": "ai-reports/src/arcade/games/TankBattleGame.tsx.md"
+  },
+  "src/arcade/games/TetrisGame.tsx": {
+    "hash": "39d0ae844546fc31e183180fa278116c",
+    "lastAnalyzed": 1796222737938,
+    "reportPath": "ai-reports/src/arcade/games/TetrisGame.tsx.md"
+  },
+  "src/arcade/games/TicTacToeGame.tsx": {
+    "hash": "c830027157aa83245a1a05ceae2bca09",
+    "lastAnalyzed": 1796056362886,
+    "reportPath": "ai-reports/src/arcade/games/TicTacToeGame.tsx.md"
+  },
+  "src/arcade/games/TowerClimberGame.tsx": {
+    "hash": "69a2dd30dde22baad3d3327587aa527c",
+    "lastAnalyzed": 1796056363889,
+    "reportPath": "ai-reports/src/arcade/games/TowerClimberGame.tsx.md"
+  },
+  "src/arcade/games/TowerDefenseGame.tsx": {
+    "hash": "6ee21117c6c504c9ae58cb06c7272c7c",
+    "lastAnalyzed": 1796056364599,
+    "reportPath": "ai-reports/src/arcade/games/TowerDefenseGame.tsx.md"
+  },
+  "src/arcade/games/TowerStackerGame.tsx": {
+    "hash": "70bb61350305e7770c0d2c8a03535ca6",
+    "lastAnalyzed": 1796056365332,
+    "reportPath": "ai-reports/src/arcade/games/TowerStackerGame.tsx.md"
+  },
+  "src/arcade/games/TronCyclesGame.tsx": {
+    "hash": "222db037d47882d826df820c1f1733b6",
+    "lastAnalyzed": 1796217403806,
+    "reportPath": "ai-reports/src/arcade/games/TronCyclesGame.tsx.md"
+  },
+  "src/arcade/games/TugOfWarGame.tsx": {
+    "hash": "a4fbeab396d2201ba8176b3aa5b3a46a",
+    "lastAnalyzed": 1796056366985,
+    "reportPath": "ai-reports/src/arcade/games/TugOfWarGame.tsx.md"
+  },
+  "src/arcade/games/TunnelRushGame.tsx": {
+    "hash": "fd08e84caee0b5ef1e24bc3b74f586e7",
+    "lastAnalyzed": 1796056367871,
+    "reportPath": "ai-reports/src/arcade/games/TunnelRushGame.tsx.md"
+  },
+  "src/arcade/games/WhackAMoleGame.tsx": {
+    "hash": "9fe112607bfd131b0841ed9a583d98bc",
+    "lastAnalyzed": 1796056368600,
+    "reportPath": "ai-reports/src/arcade/games/WhackAMoleGame.tsx.md"
+  },
+  "src/arcade/games/WordScrambleGame.tsx": {
+    "hash": "db707a5b10bf3a6212714580b0808dc2",
+    "lastAnalyzed": 1796056369491,
+    "reportPath": "ai-reports/src/arcade/games/WordScrambleGame.tsx.md"
+  },
+  "src/arcade/games/ZombieSurvivalGame.tsx": {
+    "hash": "e703c2214ff4587fcc95446deb14f3f3",
+    "lastAnalyzed": 1796056370199,
+    "reportPath": "ai-reports/src/arcade/games/ZombieSurvivalGame.tsx.md"
+  },
+  "src/arcade/HighScoreService.ts": {
+    "hash": "6558c91c9e2b69df8ddfca3b9df0cbeb",
+    "lastAnalyzed": 1796056370966,
+    "reportPath": "ai-reports/src/arcade/HighScoreService.ts.md"
+  },
+  "src/arcade/types.ts": {
+    "hash": "68d8e84fb5eed3a13d937a9039aa5fc0",
+    "lastAnalyzed": 1796056371744,
+    "reportPath": "ai-reports/src/arcade/types.ts.md"
+  },
+  "src/audio/RetroAudioEngine.ts": {
+    "hash": "53e6f459ffe55fbf82dc205e96b6fd2e",
+    "lastAnalyzed": 1796229592376,
+    "reportPath": "ai-reports/src/audio/RetroAudioEngine.ts.md"
+  },
+  "src/components/CartridgeBayPage.tsx": {
+    "hash": "09edf72181eb0a2cd8414bf01ddf3793",
+    "lastAnalyzed": 1796229732525,
+    "reportPath": "ai-reports/src/components/CartridgeBayPage.tsx.md"
+  },
+  "src/components/CpuDebuggerHud.tsx": {
+    "hash": "25468d84ec9cf4ab5542b4b7924d3f6b",
+    "lastAnalyzed": 1796056374201,
+    "reportPath": "ai-reports/src/components/CpuDebuggerHud.tsx.md"
+  },
+  "src/components/DevCartModal.tsx": {
+    "hash": "7fe6d9c458438a4f3b87cbe058186652",
+    "lastAnalyzed": 1796216342546,
+    "reportPath": "ai-reports/src/components/DevCartModal.tsx.md"
+  },
+  "src/components/RetroDisplay.tsx": {
+    "hash": "c73f35b9eaa9fd140cc25df565b7442e",
+    "lastAnalyzed": 1796056375980,
+    "reportPath": "ai-reports/src/components/RetroDisplay.tsx.md"
+  },
+  "src/components/RetroKeyboardDeck.tsx": {
+    "hash": "73b8dd48ee89eb1170f120d693a4230d",
+    "lastAnalyzed": 1796056376991,
+    "reportPath": "ai-reports/src/components/RetroKeyboardDeck.tsx.md"
+  },
+  "src/components/RetroKeypad.tsx": {
+    "hash": "e0e4c15996c691a2515b58f3e3e290b6",
+    "lastAnalyzed": 1796229154268,
+    "reportPath": "ai-reports/src/components/RetroKeypad.tsx.md"
+  },
+  "src/components/RetroNumericDeck.tsx": {
+    "hash": "3a105f3dbfec4fd58ba186e02556d7a4",
+    "lastAnalyzed": 1796056378762,
+    "reportPath": "ai-reports/src/components/RetroNumericDeck.tsx.md"
+  },
+  "src/components/ThemePickerModal.tsx": {
+    "hash": "16607dd3f67132e4b1361ae3fee2083e",
+    "lastAnalyzed": 1796216342627,
+    "reportPath": "ai-reports/src/components/ThemePickerModal.tsx.md"
+  },
+  "src/core/assembler.ts": {
+    "hash": "b5c53d4dce957a31efba17a9e20a68a8",
+    "lastAnalyzed": 1796056380509,
+    "reportPath": "ai-reports/src/core/assembler.ts.md"
+  },
+  "src/core/base64.ts": {
+    "hash": "977e3904ffcdfae70eab2ee75e37adfd",
+    "lastAnalyzed": 1796056381502,
+    "reportPath": "ai-reports/src/core/base64.ts.md"
+  },
+  "src/core/cartridges.ts": {
+    "hash": "b9c9404f80cc052b47161e1376c504cc",
+    "lastAnalyzed": 1796056382398,
+    "reportPath": "ai-reports/src/core/cartridges.ts.md"
+  },
+  "src/core/Chip8CPU.ts": {
+    "hash": "6eb8189d5c38f8f67a400aae36ce55b8",
+    "lastAnalyzed": 1796056383178,
+    "reportPath": "ai-reports/src/core/Chip8CPU.ts.md"
+  },
+  "src/core/disassembler.ts": {
+    "hash": "944cbf02385dd873e954200bf6a66108",
+    "lastAnalyzed": 1796056383995,
+    "reportPath": "ai-reports/src/core/disassembler.ts.md"
+  },
+  "src/i18n/I18nService.ts": {
+    "hash": "fddc9ec6dcffa7c114edbd0ae29f4fbb",
+    "lastAnalyzed": 1796056384997,
+    "reportPath": "ai-reports/src/i18n/I18nService.ts.md"
+  },
+  "src/i18n/locales/en.ts": {
+    "hash": "5dfb3b19237f70d815eb3263ff551637",
+    "lastAnalyzed": 1796224460581,
+    "reportPath": "ai-reports/src/i18n/locales/en.ts.md"
+  },
+  "src/i18n/locales/tr.ts": {
+    "hash": "2b7528fd86a16338b89a777766f7f2d8",
+    "lastAnalyzed": 1796224460646,
+    "reportPath": "ai-reports/src/i18n/locales/tr.ts.md"
+  },
+  "src/i18n/retroI18n.ts": {
+    "hash": "ada1f3cdfe6bd60c5bfb9fdf8300ee24",
+    "lastAnalyzed": 1796056387251,
+    "reportPath": "ai-reports/src/i18n/retroI18n.ts.md"
+  },
+  "src/i18n/types.ts": {
+    "hash": "5d8de8199bd2658eb7ea237ad355d56a",
+    "lastAnalyzed": 1796056388063,
+    "reportPath": "ai-reports/src/i18n/types.ts.md"
+  },
+  "src/i18n/useTranslation.ts": {
+    "hash": "4bb6a9c06d9fc444dc5e798b3dfc4c10",
+    "lastAnalyzed": 1796056388925,
+    "reportPath": "ai-reports/src/i18n/useTranslation.ts.md"
+  },
+  "src/j2me/J2meScreen.tsx": {
+    "hash": "d1c7c914fed81d2fab1145e64c083172",
+    "lastAnalyzed": 1796056389669,
+    "reportPath": "ai-reports/src/j2me/J2meScreen.tsx.md"
+  },
+  "src/os/engine/autonomousSmsSim.ts": {
+    "hash": "63d217c7142103c51658d999153b2157",
+    "lastAnalyzed": 1796056390543,
+    "reportPath": "ai-reports/src/os/engine/autonomousSmsSim.ts.md"
+  },
+  "src/os/engine/formatSimEngine.ts": {
+    "hash": "a93a13bd0cfd7dbbc3b6b39b6da9f2e7",
+    "lastAnalyzed": 1796056391480,
+    "reportPath": "ai-reports/src/os/engine/formatSimEngine.ts.md"
+  },
+  "src/os/engine/retroOsAiAndNet.ts": {
+    "hash": "7baf942041250ebca77ceb0e7883c6f6",
+    "lastAnalyzed": 1796056392258,
+    "reportPath": "ai-reports/src/os/engine/retroOsAiAndNet.ts.md"
+  },
+  "src/os/engine/retroOsInput.ts": {
+    "hash": "42da3bbbcb2a304e4e53db2cc0e4fade",
+    "lastAnalyzed": 1796228517228,
+    "reportPath": "ai-reports/src/os/engine/retroOsInput.ts.md"
+  },
+  "src/os/engine/retroOsKeyboard.ts": {
+    "hash": "7895a0790ccbc559399ce521d03e1bfd",
+    "lastAnalyzed": 1796155822784,
+    "reportPath": "ai-reports/src/os/engine/retroOsKeyboard.ts.md"
+  },
+  "src/os/engine/retroOsShell.ts": {
+    "hash": "3bc439f0b9781574c4b3494517b85d06",
+    "lastAnalyzed": 1796213456242,
+    "reportPath": "ai-reports/src/os/engine/retroOsShell.ts.md"
+  },
+  "src/os/engine/storeSimEngine.ts": {
+    "hash": "ea7e5633a95cc126970f0653d325f8dd",
+    "lastAnalyzed": 1796211282576,
+    "reportPath": "ai-reports/src/os/engine/storeSimEngine.ts.md"
+  },
+  "src/os/render/renderCommsApps.tsx": {
+    "hash": "934d9573d412f51e8b757afb6e2580fe",
+    "lastAnalyzed": 1796228440871,
+    "reportPath": "ai-reports/src/os/render/renderCommsApps.tsx.md"
+  },
+  "src/os/render/renderCoreApps.tsx": {
+    "hash": "1a64ddfed6415e98d2e34149b221cc1d",
+    "lastAnalyzed": 1796221753450,
+    "reportPath": "ai-reports/src/os/render/renderCoreApps.tsx.md"
+  },
+  "src/os/render/renderFormatApp.tsx": {
+    "hash": "662117a8f2f8fb7880ddd2efe9329e68",
+    "lastAnalyzed": 1796056398477,
+    "reportPath": "ai-reports/src/os/render/renderFormatApp.tsx.md"
+  },
+  "src/os/render/renderLockScreen.tsx": {
+    "hash": "ee3619acd6671dfa2e8689ad71259964",
+    "lastAnalyzed": 1796056399378,
+    "reportPath": "ai-reports/src/os/render/renderLockScreen.tsx.md"
+  },
+  "src/os/render/renderMediaToolApps.tsx": {
+    "hash": "26e3969e67fe5477437cc54d33a2f5cc",
+    "lastAnalyzed": 1796216822130,
+    "reportPath": "ai-reports/src/os/render/renderMediaToolApps.tsx.md"
+  },
+  "src/os/render/renderNexusDesktop.tsx": {
+    "hash": "2acfa6dff2a9ff4f8a561084926a1c36",
+    "lastAnalyzed": 1796056401047,
+    "reportPath": "ai-reports/src/os/render/renderNexusDesktop.tsx.md"
+  },
+  "src/os/render/renderProgramsFolder.tsx": {
+    "hash": "ae46d9a55ea981812d18b3d69a139bb2",
+    "lastAnalyzed": 1796056401975,
+    "reportPath": "ai-reports/src/os/render/renderProgramsFolder.tsx.md"
+  },
+  "src/os/render/renderStoreApp.tsx": {
+    "hash": "a8ed1d93c3ad6601cd6d98bd118fe67f",
+    "lastAnalyzed": 1796211702142,
+    "reportPath": "ai-reports/src/os/render/renderStoreApp.tsx.md"
+  },
+  "src/os/render/winChromeHelper.tsx": {
+    "hash": "c4e4a9d94aecf82f23a4fefd960c05dd",
+    "lastAnalyzed": 1796056403928,
+    "reportPath": "ai-reports/src/os/render/winChromeHelper.tsx.md"
+  },
+  "src/os/RetroDeckOS.tsx": {
+    "hash": "ef650152cdf0059a593524a042980fba",
+    "lastAnalyzed": 1796228183715,
+    "reportPath": "ai-reports/src/os/RetroDeckOS.tsx.md"
+  },
+  "src/os/retroOsData.ts": {
+    "hash": "5dab02af8f7817142367050c794a5dbd",
+    "lastAnalyzed": 1796227366822,
+    "reportPath": "ai-reports/src/os/retroOsData.ts.md"
+  },
+  "src/os/retroOsStyles.ts": {
+    "hash": "5c1d786c7ac75e69f3c310af7f7fcdb2",
+    "lastAnalyzed": 1796152746414,
+    "reportPath": "ai-reports/src/os/retroOsStyles.ts.md"
+  },
+  "src/services/byokAiService.ts": {
+    "hash": "c720cf2ad635c3973b97aa01f4e6f861",
+    "lastAnalyzed": 1796056407585,
+    "reportPath": "ai-reports/src/services/byokAiService.ts.md"
+  },
+  "src/services/otaUpdateService.ts": {
+    "hash": "51ff06e0cd53d9751efdbd614d372e95",
+    "lastAnalyzed": 1796209045955,
+    "reportPath": "ai-reports/src/services/otaUpdateService.ts.md"
+  },
+  "src/services/revenueCatService.ts": {
+    "hash": "5cd39d698a42badc74675558165e2782",
+    "lastAnalyzed": 1796212680692,
+    "reportPath": "ai-reports/src/services/revenueCatService.ts.md"
+  },
+  "src/services/simNotificationService.ts": {
+    "hash": "26f4543331de80001673fc96ca8b22ef",
+    "lastAnalyzed": 1796056409986,
+    "reportPath": "ai-reports/src/services/simNotificationService.ts.md"
+  },
+  "src/services/somaRadioService.ts": {
+    "hash": "aecec01cdf58f47e0317c2be4fea96c5",
+    "lastAnalyzed": 1796216424482,
+    "reportPath": "ai-reports/src/services/somaRadioService.ts.md"
+  },
+  "src/theme/palettes.ts": {
+    "hash": "e4e9ee0cba0d42c82375bc899b9cd983",
+    "lastAnalyzed": 1796056411462,
+    "reportPath": "ai-reports/src/theme/palettes.ts.md"
+  },
+  "src/os/render/renderBootScreen.tsx": {
+    "hash": "fe478cb316c8673d557c600e2272d170",
+    "lastAnalyzed": 1796210401944,
+    "reportPath": "ai-reports/src/os/render/renderBootScreen.tsx.md"
+  }
+}

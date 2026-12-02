@@ -1,0 +1,36 @@
+{
+  "file": "src/arcade/types.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 89,
+    "jsx": false,
+    "imports": 2,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react ve src/theme/palettes.ts importlarını içeren tip tanımlamaları."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "69cb218a-12c6-4562-bc39-2273d66e7b8e",
+    "fileHash": "68d8e84fb5eed3a13d937a9039aa5fc0",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056371743
+}

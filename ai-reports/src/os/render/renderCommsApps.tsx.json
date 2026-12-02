@@ -1,0 +1,128 @@
+{
+  "file": "src/os/render/renderCommsApps.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 1109,
+    "jsx": true,
+    "imports": 10,
+    "exports": 6,
+    "functions": 6,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/audio/RetroAudioEngine.ts",
+      "src/services/byokAiService.ts",
+      "src/os/retroOsStyles.ts",
+      "src/os/retroOsData.ts",
+      "src/i18n/retroI18n.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "useRef",
+      "useEffect",
+      "scrollTo",
+      "max",
+      "floor",
+      "map",
+      "trim",
+      "test",
+      "replace",
+      "slice",
+      "tOs",
+      "catch",
+      "openURL",
+      "onPlaySound",
+      "getProviderMeta",
+      "Boolean",
+      "onRequestKeyboard",
+      "toUpperCase",
+      "getProviderEndpoint",
+      "getProviderModel",
+      "triggerPressA",
+      "padStart",
+      "String",
+      "executePhoneKey",
+      "getAllContacts",
+      "min",
+      "from",
+      "find",
+      "formatClock",
+      "getKeySoundStyle",
+      "round",
+      "getVolume",
+      "repeat"
+    ],
+    "renders": [
+      "ScrollView",
+      "Text",
+      "View",
+      "Ionicons",
+      "Pressable",
+      "WapPageContent",
+      "Image"
+    ]
+  },
+  "entities": [
+    {
+      "name": "WapPageContent",
+      "type": "component",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderWap",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderAiApp",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderPhone",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderContacts",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderSms",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderProfiles",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "495a7847-591f-43a1-a6cf-aa8c26e7f2f1",
+    "fileHash": "934d9573d412f51e8b757afb6e2580fe",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796228440870
+}

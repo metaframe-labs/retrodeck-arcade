@@ -132,12 +132,12 @@ export function tickStoreDownload(os: RetroDeckOS, dt: number) {
 
   // Duration scales mildly with package size (~2.3s for 64KB, ~3.8s for 512KB)
   const totalSec = 2.1 + (dl.totalKb / 512) * 1.8;
-  // Slightly slower handshake at start and unpack at end, brisk burst in middle
+  // Smooth, steady rate curve without high-frequency sine jitter
   let rateMultiplier = 1.0;
-  if (dl.progress < 14) rateMultiplier = 0.72;
-  else if (dl.progress < 78) rateMultiplier = 1.24 + Math.sin(dl.elapsed * 9) * 0.25;
-  else if (dl.progress < 93) rateMultiplier = 0.85;
-  else rateMultiplier = 0.95;
+  if (dl.progress < 14) rateMultiplier = 0.78;
+  else if (dl.progress < 78) rateMultiplier = 1.18;
+  else if (dl.progress < 93) rateMultiplier = 0.88;
+  else rateMultiplier = 0.96;
 
   const deltaPct = (dt / totalSec) * 100 * rateMultiplier;
   dl.progress = Math.min(100, dl.progress + deltaPct);
@@ -145,12 +145,16 @@ export function tickStoreDownload(os: RetroDeckOS, dt: number) {
   if (dl.progress < 14) {
     dl.phase = 'connecting';
     dl.downloadedKb = 0;
-    dl.speedKbps = 14.4;
+    dl.speedKbps = 14;
   } else if (dl.progress < 78) {
     dl.phase = 'downloading';
     const dlRatio = (dl.progress - 14) / (78 - 14);
     dl.downloadedKb = Math.min(dl.totalKb, Math.round(dlRatio * dl.totalKb));
-    dl.speedKbps = Number((44 + Math.sin(dl.elapsed * 11) * 16 + (dl.totalKb / 512) * 28).toFixed(1));
+    // Update speed readout at a calm ~2.5Hz cadence (every 0.4s) so digits never flicker
+    const stepTick = Math.floor(dl.elapsed * 2.5);
+    const baseSpeed = 48 + (dl.totalKb / 512) * 28;
+    const gentleDrift = Math.sin(stepTick * 1.3) * 4;
+    dl.speedKbps = Math.round(baseSpeed + gentleDrift);
   } else if (dl.progress < 94) {
     dl.phase = 'unpacking';
     dl.downloadedKb = dl.totalKb;

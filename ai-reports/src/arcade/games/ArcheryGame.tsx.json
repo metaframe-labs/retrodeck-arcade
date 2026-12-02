@@ -1,0 +1,49 @@
+{
+  "file": "src/arcade/games/ArcheryGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 271,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak ArcheryGame.1"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "setupShot",
+      "random",
+      "hypot",
+      "push",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "b0e22193-f1b0-449f-85b1-dab6aaeea25a",
+    "fileHash": "6e8037ac38e83b130802dedee46c5d6a",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056285226
+}

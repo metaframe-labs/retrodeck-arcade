@@ -1,0 +1,59 @@
+{
+  "file": "src/arcade/games/LightsOutGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 278,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun oluştur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "generatePuzzle",
+      "from",
+      "fill",
+      "Array",
+      "min",
+      "random",
+      "toggleAt",
+      "allOff",
+      "every",
+      "updateInput",
+      "max",
+      "filter",
+      "flat",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "075e4abf-7c0e-43be-b769-d702ee87bb4a",
+    "fileHash": "737f1d918c87a940cc6b7271f23c9c1e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056323399
+}

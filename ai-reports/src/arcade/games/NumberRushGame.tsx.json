@@ -1,0 +1,54 @@
+{
+  "file": "src/arcade/games/NumberRushGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 243,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak NumberRushGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "setupStage",
+      "max",
+      "random",
+      "hypot",
+      "some",
+      "push",
+      "min",
+      "floor",
+      "toFixed",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "2cc155df-29be-47a8-9c0a-18d5abafc83d",
+    "fileHash": "a93b401fa80f76d6414f5a73b2598fb2",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056335013
+}

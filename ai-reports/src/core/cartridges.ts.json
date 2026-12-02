@@ -1,0 +1,82 @@
+{
+  "file": "src/core/cartridges.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 652,
+    "jsx": false,
+    "imports": 2,
+    "exports": 0,
+    "functions": 3,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "assembler ve Chip8CPU kullanarak buildPongRom, buildBootDemoRom, makeCartridge oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "src/core/assembler.ts",
+      "src/core/Chip8CPU.ts"
+    ],
+    "calls": [
+      "jp",
+      "ld",
+      "cls",
+      "label",
+      "call",
+      "add",
+      "rnd",
+      "se",
+      "ldToSt",
+      "subReg",
+      "ldReg",
+      "addReg",
+      "sknp",
+      "ldFromDt",
+      "ldToDt",
+      "ret",
+      "drw",
+      "ldI",
+      "ldFont",
+      "sprite",
+      "toBase64",
+      "replace",
+      "floor",
+      "makeCartridge",
+      "buildPongRom",
+      "buildBootDemoRom"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "buildPongRom",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "buildBootDemoRom",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "makeCartridge",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "8d66083f-5760-4f6b-9277-20b4b523c2a2",
+    "fileHash": "b9c9404f80cc052b47161e1376c504cc",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056382398
+}

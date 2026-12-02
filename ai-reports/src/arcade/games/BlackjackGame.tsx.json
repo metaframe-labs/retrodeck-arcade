@@ -1,0 +1,56 @@
+{
+  "file": "src/arcade/games/BlackjackGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 392,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "max",
+      "init",
+      "dealHand",
+      "push",
+      "floor",
+      "random",
+      "buildDeck",
+      "pop",
+      "drawCard",
+      "handScore",
+      "resolveDealer",
+      "map",
+      "renderCard",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "dc562c2e-54d7-4a16-ac0b-ac62172f074f",
+    "fileHash": "4d92bc63d48c5de21503b13e962e8e6d",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796223092740
+}

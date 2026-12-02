@@ -1,0 +1,53 @@
+{
+  "file": "src/arcade/games/ParachuteRescueGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 288,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanan oyun dosyası."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "max",
+      "min",
+      "push",
+      "random",
+      "sin",
+      "abs",
+      "splice",
+      "floor",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "982a01bc-d2b6-4333-9470-eb6f73682af1",
+    "fileHash": "390863cea2d8303122caafd868d6d40e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056336729
+}

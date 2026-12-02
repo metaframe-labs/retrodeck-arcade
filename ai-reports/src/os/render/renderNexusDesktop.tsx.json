@@ -1,0 +1,86 @@
+{
+  "file": "src/os/render/renderNexusDesktop.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 472,
+    "jsx": true,
+    "imports": 7,
+    "exports": 1,
+    "functions": 2,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "getModuleTagline ve renderNexusDesktop ile masaüstü arayüzünü render eder."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/i18n/retroI18n.ts",
+      "src/services/somaRadioService.ts",
+      "src/os/retroOsData.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "getCartridges",
+      "getIsPlaying",
+      "getChannel",
+      "getAllContacts",
+      "formatClock",
+      "getVisibleDesktopIcons",
+      "max",
+      "min",
+      "getActiveWallpaper",
+      "getPaletteId",
+      "hexWithAlpha",
+      "sin",
+      "round",
+      "padStart",
+      "String",
+      "getHours",
+      "getMinutes",
+      "getSeconds",
+      "renderWallBackdrop",
+      "map",
+      "abs",
+      "launchDesktopApp",
+      "onPlaySound",
+      "pickLang",
+      "getDesktopLabel",
+      "getModuleTagline"
+    ],
+    "renders": [
+      "View",
+      "Text",
+      "Pressable",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "getModuleTagline",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderNexusDesktop",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "c8631bf8-4a76-409f-a624-bf92ab04fab4",
+    "fileHash": "2acfa6dff2a9ff4f8a561084926a1c36",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056401046
+}

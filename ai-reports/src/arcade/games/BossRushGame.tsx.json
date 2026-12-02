@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/BossRushGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 373,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak BossRushGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "spawnBoss",
+      "max",
+      "min",
+      "push",
+      "atan2",
+      "cos",
+      "sin",
+      "splice",
+      "abs",
+      "hypot",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "c0c32249-c213-457a-bca7-e8390352b0f1",
+    "fileHash": "f9551de5462902b9ceeebcf627bf71c0",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056290386
+}

@@ -1,0 +1,131 @@
+{
+  "file": "src/os/engine/autonomousSmsSim.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 402,
+    "jsx": false,
+    "imports": 3,
+    "exports": 10,
+    "functions": 11,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "Async storage ve retroOsData kullanarak otonom SMS simülasyonunu yöneten modül."
+  },
+  "graph": {
+    "dependencies": [
+      "@react-native-async-storage/async-storage",
+      "src/i18n/retroI18n.ts",
+      "src/os/retroOsData.ts"
+    ],
+    "calls": [
+      "random",
+      "getDefaultPersonaMood",
+      "pickLang",
+      "toLowerCase",
+      "test",
+      "getHours",
+      "trim",
+      "find",
+      "includes",
+      "resolveForced",
+      "filter",
+      "Boolean",
+      "floor",
+      "reduce",
+      "getOrCreatePersonaState",
+      "evaluateMoodOnUnanswered",
+      "now",
+      "max",
+      "min",
+      "slice",
+      "formatSimMoodBadge",
+      "getItem",
+      "parse",
+      "catch",
+      "setItem",
+      "stringify"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "rollAutonomousSmsIntervalSec",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getDefaultPersonaMood",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getOrCreatePersonaState",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "formatSimMoodBadge",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "describeSimMoodForPrompt",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "evaluateMoodAfterUserReply",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "evaluateMoodOnUnanswered",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "selectAutonomousSimTurn",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "resolveForced",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "loadAutonomousSimState",
+      "type": "function",
+      "async": true,
+      "exported": true
+    },
+    {
+      "name": "saveAutonomousSimState",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "1cb3f477-41bc-4d56-b04f-89f0d39eec50",
+    "fileHash": "63d217c7142103c51658d999153b2157",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056390542
+}

@@ -1,0 +1,66 @@
+{
+  "file": "src/arcade/games/CardWarGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 311,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 2,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak rankLabel ve<"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "String",
+      "reset",
+      "dealFresh",
+      "push",
+      "floor",
+      "random",
+      "slice",
+      "shift",
+      "rankLabel",
+      "renderCard",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "rankLabel",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderCard",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "750364af-ff38-446a-964c-fc89d245de8d",
+    "fileHash": "5b81b1ba74a3b74cde5858f68ea0f8b2",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056298531
+}

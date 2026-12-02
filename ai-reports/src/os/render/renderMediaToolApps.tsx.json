@@ -1,0 +1,157 @@
+{
+  "file": "src/os/render/renderMediaToolApps.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 1243,
+    "jsx": true,
+    "imports": 11,
+    "exports": 9,
+    "functions": 10,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/audio/RetroAudioEngine.ts",
+      "src/services/somaRadioService.ts",
+      "src/os/retroOsStyles.ts",
+      "src/os/retroOsData.ts",
+      "src/os/render/renderCoreApps.tsx",
+      "src/os/engine/retroOsInput.ts",
+      "src/i18n/retroI18n.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "getChannel",
+      "getIsPlaying",
+      "getIsLoading",
+      "getCurrentSong",
+      "round",
+      "getVolume",
+      "getChannelIndex",
+      "tOs",
+      "map",
+      "max",
+      "min",
+      "sin",
+      "pressCalcKey",
+      "onPlaySound",
+      "formatOp",
+      "getHours",
+      "getMinutes",
+      "getSeconds",
+      "padStart",
+      "String",
+      "getDay",
+      "getDate",
+      "getMonth",
+      "renderAnalogDial",
+      "toFixed",
+      "getIsPro",
+      "slice",
+      "isCustomTune",
+      "filter",
+      "split",
+      "trim",
+      "triggerPressA",
+      "execPaintBarAction",
+      "decodeWmoWeather",
+      "toLowerCase",
+      "toUpperCase",
+      "cos",
+      "floor",
+      "getCartridges",
+      "getHighScores",
+      "sort",
+      "entries",
+      "reduce",
+      "find",
+      "onRequestKeyboard"
+    ],
+    "renders": [
+      "View",
+      "Text",
+      "Pressable",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "renderRadio",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderCalc",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "formatOp",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderClock",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderSynth",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderPaint",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderWeather",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderNotes",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderStats",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "renderTerm",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "93f5639f-07d2-4b0d-b4f5-da1118f1ebb7",
+    "fileHash": "26e3969e67fe5477437cc54d33a2f5cc",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796216822129
+}

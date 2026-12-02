@@ -610,8 +610,8 @@ export class SpaceImpactGame implements ArcadeGameInstance {
   public renderEntities(palette: RetroPalette): React.ReactNode {
     const isLight = !!palette.isLightLcd;
     const starColor = isLight ? palette.pixelOn : '#FFFFFF';
-    const bulletColor = isLight ? palette.pixelOn : '#00F0FF';
-    const enemyBulletColor = isLight ? palette.pixelOn : '#FF0055';
+    const bulletColor = palette.pixelOn;
+    const enemyBulletColor = palette.pixelOn;
 
     return (
       <View style={StyleSheet.absoluteFill}>
@@ -795,7 +795,7 @@ export class SpaceImpactGame implements ArcadeGameInstance {
                 top: `${(p.y / ARENA_H) * 100}%`,
                 width: p.size,
                 height: p.size,
-                backgroundColor: p.color,
+                backgroundColor: palette.pixelOn,
                 opacity: p.life,
               },
             ]}
@@ -811,7 +811,7 @@ export class SpaceImpactGame implements ArcadeGameInstance {
               {
                 left: `${(t.x / ARENA_W) * 100}%`,
                 top: `${(t.y / ARENA_H) * 100}%`,
-                color: t.color,
+                color: palette.pixelOn,
                 opacity: t.life,
               },
             ]}

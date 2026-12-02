@@ -1,0 +1,53 @@
+{
+  "file": "src/arcade/games/SkiSlalomGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 308,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak SkiSlalomGame bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "max",
+      "min",
+      "floor",
+      "push",
+      "random",
+      "splice",
+      "hypot",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "React.Fragment",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "39ee6a4e-d026-4ace-aa24-f94461c18a71",
+    "fileHash": "a6dd382abfed4589504e74ce9ac04dc8",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056354411
+}

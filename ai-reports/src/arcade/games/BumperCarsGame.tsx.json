@@ -1,0 +1,53 @@
+{
+  "file": "src/arcade/games/BumperCarsGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 315,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve react-native kullanarak src/arcade/types.ts ve src/theme/palettes.ts içeren bileş"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnArena",
+      "min",
+      "push",
+      "cos",
+      "sin",
+      "hypot",
+      "pow",
+      "splice",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "b5d64d2f-d932-401d-9d5c-0e62bd3048d5",
+    "fileHash": "fed6669a3836129eaeb187a0d1d71a84",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056296465
+}

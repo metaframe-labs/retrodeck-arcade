@@ -1,0 +1,94 @@
+{
+  "file": "src/i18n/retroI18n.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 67,
+    "jsx": false,
+    "imports": 3,
+    "exports": 14,
+    "functions": 8,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "I18nService, en ve tipler kullanarak retro dil yönetimini sağlar."
+  },
+  "graph": {
+    "dependencies": [
+      "src/i18n/I18nService.ts",
+      "src/i18n/locales/en.ts",
+      "src/i18n/types.ts"
+    ],
+    "calls": [
+      "getLang",
+      "setLang",
+      "translateOs",
+      "translateKbd",
+      "translateUi",
+      "getDesktopLabel",
+      "getBundle"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "getRetroLang",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "setRetroLang",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "pickLang",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "tOs",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "tKbd",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "tUi",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getDesktopLabel",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getOsBundle",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "92e645c6-5f85-49bf-a8ea-9b726ad0d246",
+    "fileHash": "ada1f3cdfe6bd60c5bfb9fdf8300ee24",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056387251
+}

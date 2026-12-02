@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/CannonArtilleryGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 285,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak bileşen."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "newStage",
+      "round",
+      "random",
+      "min",
+      "max",
+      "cos",
+      "sin",
+      "abs",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "8b99967c-c32a-4160-85f5-a1ddcc8005ad",
+    "fileHash": "18e2fda4a085473ab04e6c7b4a02d0f4",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056297448
+}

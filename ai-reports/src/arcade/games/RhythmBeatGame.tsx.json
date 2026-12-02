@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/RhythmBeatGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 315,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak ritim oyunu bileşeni oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "abs",
+      "splice",
+      "updateInput",
+      "tryHitLane",
+      "min",
+      "max",
+      "push",
+      "floor",
+      "random",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "React.Fragment",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "d6988b1d-6a67-4724-b20e-f39e7463e4d0",
+    "fileHash": "25fddc1f6e7cab0cf3ca253a58122f54",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056349450
+}

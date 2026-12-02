@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/Puzzle15Game.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 302,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak Puzzle15Game bileşenini tanımlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "floor",
+      "init",
+      "shuffleBoard",
+      "push",
+      "random",
+      "updateInput",
+      "checkSolved",
+      "max",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "3f60a79a-0c9a-42ed-a443-2b2b7c0b900d",
+    "fileHash": "019f728a19fa31cce274a2b15592c84d",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056343966
+}

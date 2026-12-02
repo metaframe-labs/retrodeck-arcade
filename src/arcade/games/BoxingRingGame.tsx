@@ -188,7 +188,7 @@ export class BoxingRingGame implements ArcadeGameInstance {
         <View
           style={{
             position: 'absolute',
-            left: this.playerState === 'punch' ? 98 : 78,
+            left: this.playerState === 'punch' ? 132 : this.playerState === 'hit' ? 102 : 114,
             bottom: 44,
             width: 34,
             height: 62,
@@ -201,8 +201,8 @@ export class BoxingRingGame implements ArcadeGameInstance {
           <View
             style={{
               position: 'absolute',
-              right: this.playerState === 'punch' ? -22 : this.playerState === 'block' ? -2 : -10,
-              top: this.playerState === 'block' ? 4 : 18,
+              right: this.playerState === 'punch' ? -24 : this.playerState === 'block' ? -2 : -10,
+              top: this.playerState === 'block' ? 4 : 16,
               width: 14,
               height: 14,
               borderRadius: 7,
@@ -221,7 +221,7 @@ export class BoxingRingGame implements ArcadeGameInstance {
         <View
           style={{
             position: 'absolute',
-            right: this.cpuState === 'punch' ? 98 : this.cpuState === 'windup' ? 68 : 78,
+            right: this.cpuState === 'punch' ? 132 : this.cpuState === 'windup' ? 100 : this.cpuState === 'hit' ? 102 : 114,
             bottom: 44,
             width: 34,
             height: 62,

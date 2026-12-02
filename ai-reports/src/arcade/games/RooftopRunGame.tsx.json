@@ -1,0 +1,52 @@
+{
+  "file": "src/arcade/games/RooftopRunGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 249,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React ve React Native kullanarak RooftopRunGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "min",
+      "floor",
+      "splice",
+      "random",
+      "max",
+      "push",
+      "map",
+      "from",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "1a03d1a4-0d4a-40a1-9047-12b8902e9d54",
+    "fileHash": "dbe251be71af547b96adf1997b64cf15",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056351126
+}

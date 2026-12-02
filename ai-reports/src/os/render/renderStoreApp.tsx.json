@@ -1,0 +1,90 @@
+{
+  "file": "src/os/render/renderStoreApp.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 658,
+    "jsx": true,
+    "imports": 9,
+    "exports": 1,
+    "functions": 2,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "src/i18n/retroI18n.ts",
+      "src/os/retroOsData.ts",
+      "src/os/engine/storeSimEngine.ts",
+      "src/os/render/winChromeHelper.tsx",
+      "src/os/RetroDeckOS.tsx",
+      "src/os/retroOsStyles.ts"
+    ],
+    "calls": [
+      "getStoreVisibleItems",
+      "max",
+      "min",
+      "getStoreFreeMbText",
+      "includes",
+      "cancelStoreDownload",
+      "onPlaySound",
+      "launchDesktopApp",
+      "startStoreDownload",
+      "uninstallStoreApp",
+      "find",
+      "round",
+      "isWinUiActive",
+      "getWinVariant",
+      "getWinExplorerPalette",
+      "floor",
+      "ceil",
+      "slice",
+      "pickLang",
+      "from",
+      "map",
+      "handleRowAction",
+      "renderWinAppIconTile",
+      "getStorePhaseLabel",
+      "hexWithAlpha",
+      "toUpperCase",
+      "padStart",
+      "String"
+    ],
+    "renders": [
+      "View",
+      "Pressable",
+      "Text",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "renderStoreApp",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "handleRowAction",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "9dd163d1-5143-4e27-b441-1f039c2bec42",
+    "fileHash": "a8ed1d93c3ad6601cd6d98bd118fe67f",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796211702142
+}

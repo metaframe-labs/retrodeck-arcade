@@ -1,0 +1,56 @@
+{
+  "file": "src/i18n/useTranslation.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 41,
+    "jsx": false,
+    "imports": 4,
+    "exports": 1,
+    "functions": 0,
+    "hooks": 1,
+    "components": 0,
+    "framework": "React",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, I18nService, en.ts ve types.ts kullanarak useTranslation hook'unu sağlar."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "src/i18n/I18nService.ts",
+      "src/i18n/locales/en.ts",
+      "src/i18n/types.ts"
+    ],
+    "calls": [
+      "useState",
+      "getLang",
+      "useEffect",
+      "subscribe",
+      "setLangState",
+      "useCallback",
+      "translateUi",
+      "translateOs",
+      "setLang",
+      "toggleLang"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "useTranslation",
+      "type": "hook",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "704afebe-682d-470c-99e3-405e53772bcd",
+    "fileHash": "4bb6a9c06d9fc444dc5e798b3dfc4c10",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056388925
+}

@@ -1,0 +1,95 @@
+{
+  "file": "src/os/engine/retroOsKeyboard.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 363,
+    "jsx": false,
+    "imports": 5,
+    "exports": 4,
+    "functions": 4,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "src/services/byokAiService.ts",
+      "src/audio/RetroAudioEngine.ts",
+      "src/os/retroOsData.ts",
+      "src/i18n/retroI18n.ts",
+      "src/os/RetroDeckOS.tsx"
+    ],
+    "calls": [
+      "tKbd",
+      "slice",
+      "getProviderMeta",
+      "getProviderEndpoint",
+      "toUpperCase",
+      "saveBYOKConfig",
+      "onRequestKeyboard",
+      "fetchWapPage",
+      "trim",
+      "execTermCmd",
+      "onPlaySound",
+      "fetchWeather",
+      "padStart",
+      "toString",
+      "getHours",
+      "getMinutes",
+      "String",
+      "now",
+      "saveNotes",
+      "isCustomTune",
+      "saveCustomTunes",
+      "markUserInteraction",
+      "tOs",
+      "triggerLivePersonaSms",
+      "match",
+      "floor",
+      "random",
+      "replace",
+      "saveCustomContacts",
+      "sendAiMessage"
+    ],
+    "renders": []
+  },
+  "entities": [
+    {
+      "name": "getControlsHintImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "getKeyboardBindingImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "setKeyboardTextImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "submitKeyboardImpl",
+      "type": "function",
+      "async": false,
+      "exported": true
+    }
+  ],
+  "identity": {
+    "analysisId": "0f4f276e-eb6d-439e-aad3-99083ff04f22",
+    "fileHash": "7895a0790ccbc559399ce521d03e1bfd",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796155822783
+}

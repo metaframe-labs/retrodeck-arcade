@@ -1,0 +1,65 @@
+{
+  "file": "src/arcade/games/PipeConnectGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 427,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 1,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak rotateMask'ı含"
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "reset",
+      "loadLevel",
+      "max",
+      "from",
+      "fill",
+      "Array",
+      "floor",
+      "random",
+      "rotateMask",
+      "traceWater",
+      "shift",
+      "push",
+      "Boolean",
+      "ceil",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [
+    {
+      "name": "rotateMask",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "fa2abc81-1bfb-4043-a38b-46d8491f94c3",
+    "fileHash": "1612d453bc485a72852e6da1622892a1",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056340397
+}

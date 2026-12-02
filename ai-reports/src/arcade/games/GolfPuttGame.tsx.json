@@ -1,0 +1,53 @@
+{
+  "file": "src/arcade/games/GolfPuttGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 331,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "React, React Native, types ve palettes kullanarak GolfPuttGame bileşenini oluşturur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "loadCourse",
+      "cos",
+      "sin",
+      "pow",
+      "abs",
+      "hypot",
+      "max",
+      "map",
+      "round",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "6a2850af-3be2-442b-94ed-9669d435dc41",
+    "fileHash": "b5b1594ee12183394b2007422ce24086",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056312873
+}

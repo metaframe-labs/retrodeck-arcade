@@ -1,0 +1,93 @@
+{
+  "file": "src/components/DevCartModal.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 427,
+    "jsx": true,
+    "imports": 9,
+    "exports": 1,
+    "functions": 2,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "react-native-safe-area-context",
+      "@expo/vector-icons",
+      "src/arcade/compiler/templates.ts",
+      "src/arcade/compiler/CartridgeCompiler.ts",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts",
+      "src/i18n/retroI18n.ts"
+    ],
+    "calls": [
+      "useSafeAreaInsets",
+      "useTranslation",
+      "isLightBackground",
+      "useState",
+      "setSelectedTemplateId",
+      "setCode",
+      "setCartTitle",
+      "setErrorMsg",
+      "setCompiling",
+      "setTimeout",
+      "compileCustomCartridge",
+      "tUi",
+      "now",
+      "toUpperCase",
+      "onLoadCustomCartridge",
+      "onClose",
+      "max",
+      "map",
+      "handleSelectTemplate",
+      "getAccentInk",
+      "create"
+    ],
+    "renders": [
+      "Modal",
+      "KeyboardAvoidingView",
+      "View",
+      "Text",
+      "Pressable",
+      "Ionicons",
+      "ScrollView",
+      "TextInput"
+    ]
+  },
+  "entities": [
+    {
+      "name": "DevCartModal",
+      "type": "component",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "handleSelectTemplate",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleBurnToCartridge",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "a06dde59-f12a-4d41-8892-4cc255d30a2a",
+    "fileHash": "7fe6d9c458438a4f3b87cbe058186652",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796216342546
+}

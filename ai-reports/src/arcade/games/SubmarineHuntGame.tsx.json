@@ -1,0 +1,56 @@
+{
+  "file": "src/arcade/games/SubmarineHuntGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 344,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "react, react-native, src/arcade/types.ts ve src/theme/palettes.ts kullanarak oyun oluştur."
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "spawnSub",
+      "random",
+      "push",
+      "max",
+      "min",
+      "splice",
+      "abs",
+      "explode",
+      "floor",
+      "cos",
+      "sin",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "cb77a55f-96ed-4fbd-826c-c99a4599598c",
+    "fileHash": "bbfddb199364c65e80460ce033ad2025",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056358441
+}

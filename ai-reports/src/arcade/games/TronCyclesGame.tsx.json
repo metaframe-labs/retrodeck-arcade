@@ -1,0 +1,55 @@
+{
+  "file": "src/arcade/games/TronCyclesGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 348,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "startRound",
+      "clear",
+      "add",
+      "has",
+      "filter",
+      "isBlocked",
+      "random",
+      "max",
+      "chooseCpuDir",
+      "push",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "315d30c4-3456-4db1-b74c-14c2761dc6ed",
+    "fileHash": "222db037d47882d826df820c1f1733b6",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796217403806
+}

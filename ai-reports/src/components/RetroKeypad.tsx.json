@@ -1,0 +1,160 @@
+{
+  "file": "src/components/RetroKeypad.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 806,
+    "jsx": true,
+    "imports": 6,
+    "exports": 1,
+    "functions": 11,
+    "hooks": 0,
+    "components": 1,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "@expo/vector-icons",
+      "expo-haptics",
+      "src/i18n/retroI18n.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "match",
+      "trim",
+      "test",
+      "useTranslation",
+      "useState",
+      "useRef",
+      "useEffect",
+      "forEach",
+      "values",
+      "clearTimeout",
+      "clearInterval",
+      "isLightBackground",
+      "catch",
+      "impactAsync",
+      "now",
+      "triggerHaptic",
+      "setPressed",
+      "onButtonChange",
+      "max",
+      "setTimeout",
+      "setTurboActive",
+      "setInterval",
+      "parseActionLabel",
+      "startsWith",
+      "toUpperCase",
+      "includes",
+      "parseDpadLabel",
+      "hypot",
+      "setDpadDirections",
+      "atan2",
+      "tUi",
+      "onSelectPress",
+      "handlePressIn",
+      "handlePressOut",
+      "onStartPress",
+      "onHomePress",
+      "onToggleMute",
+      "onToggleBgm",
+      "renderDpadButton",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text",
+      "Pressable",
+      "Ionicons"
+    ]
+  },
+  "entities": [
+    {
+      "name": "parseActionLabel",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "parseDpadLabel",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "RetroKeypad",
+      "type": "component",
+      "async": false,
+      "exported": true
+    },
+    {
+      "name": "triggerHaptic",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handlePressIn",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handlePressOut",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleTurboIn",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleTurboOut",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleDpadTouch",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "setDpadDirections",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "handleDpadRelease",
+      "type": "function",
+      "async": false,
+      "exported": false
+    },
+    {
+      "name": "renderDpadButton",
+      "type": "function",
+      "async": false,
+      "exported": false
+    }
+  ],
+  "identity": {
+    "analysisId": "e7ee9aaf-3cc2-4910-82f8-9d84a6cd6a6b",
+    "fileHash": "e0e4c15996c691a2515b58f3e3e290b6",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796229154267
+}

@@ -1,0 +1,38 @@
+{
+  "file": "index.ts",
+  "objective": {
+    "language": "TypeScript",
+    "lines": 5,
+    "jsx": false,
+    "imports": 2,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "TypeScript",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": "App.tsx ve expo kullanarak index.ts dosyasını yönetir."
+  },
+  "graph": {
+    "dependencies": [
+      "expo",
+      "App.tsx"
+    ],
+    "calls": [
+      "registerRootComponent"
+    ],
+    "renders": []
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "8ea78f76-1363-49fb-bbf9-fa377bba7ccb",
+    "fileHash": "829d47c34c79ad0512d9efb8602e9b2e",
+    "gitCommit": "2e0f51eb3185fdbb558d6561bbf97f1db9db3870"
+  },
+  "analyzedAt": 1796056278500
+}

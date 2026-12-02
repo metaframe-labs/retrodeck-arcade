@@ -1,0 +1,51 @@
+{
+  "file": "src/arcade/games/DinoRunnerGame.tsx",
+  "objective": {
+    "language": "TypeScript (TSX)",
+    "lines": 515,
+    "jsx": true,
+    "imports": 4,
+    "exports": 0,
+    "functions": 0,
+    "hooks": 0,
+    "components": 0,
+    "framework": "React Native",
+    "isRoute": false,
+    "isLayout": false,
+    "isDynamic": false,
+    "route": null
+  },
+  "semantic": {
+    "purpose": null
+  },
+  "graph": {
+    "dependencies": [
+      "react",
+      "react-native",
+      "src/arcade/types.ts",
+      "src/theme/palettes.ts"
+    ],
+    "calls": [
+      "init",
+      "min",
+      "floor",
+      "max",
+      "random",
+      "push",
+      "splice",
+      "map",
+      "create"
+    ],
+    "renders": [
+      "View",
+      "Text"
+    ]
+  },
+  "entities": [],
+  "identity": {
+    "analysisId": "84fd74eb-292a-47d2-af3b-30f9f6023eba",
+    "fileHash": "0d5268947fbaec2714e40fbb2594ef6b",
+    "gitCommit": "11923e353708f8ae4840c2fa557cfdd48800cf43"
+  },
+  "analyzedAt": 1796224198593
+}
