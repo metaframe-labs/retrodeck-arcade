@@ -1,4 +1,4 @@
-import { getProviderMeta, saveBYOKConfig } from '../../services/byokAiService';
+import { getProviderEndpoint, getProviderMeta, saveBYOKConfig } from '../../services/byokAiService';
 import { RetroAudioEngine } from '../../audio/RetroAudioEngine';
 import { DEFAULT_CUSTOM_TUNES, NOKIA_SONGS, REAL_POSTCARDS, POSTCARD_STAMPS } from '../retroOsData';
 import { tKbd, tOs, type KeyboardStringKey } from '../../i18n/retroI18n';
@@ -124,6 +124,14 @@ export function getKeyboardBindingImpl(os: RetroDeckOS): {
   const pid = os.byokConfig.activeProvider;
   const meta = getProviderMeta(pid);
   if (os.app === 'ai' && os.aiTab === 'byok' && os.kbdTarget === 'key') {
+    if (!meta.requiresKey) {
+      return {
+        targetLabel: `${meta.shortName} URL`,
+        value: getProviderEndpoint(pid, os.byokConfig),
+        placeholder: meta.defaultEndpoint || 'http://localhost:1234',
+        secure: false,
+      };
+    }
     return {
       targetLabel: tKbd('lblKey', { name: meta.shortName }, L),
       value: os.byokConfig.keys[pid] || '',
@@ -174,7 +182,7 @@ export function setKeyboardTextImpl(os: RetroDeckOS, next: string) {
       os.smsDraftText = next.slice(0, 120);
       return;
     }
-    os.smsDraftText = next.toUpperCase().slice(0, 82);
+    os.smsDraftText = next.slice(0, 82);
     if (os.smsMode !== 'compose') os.smsMode = 'compose';
     return;
   }
@@ -187,11 +195,19 @@ export function setKeyboardTextImpl(os: RetroDeckOS, next: string) {
     return;
   }
   const pid = os.byokConfig.activeProvider;
+  const meta = getProviderMeta(pid);
   if (os.app === 'ai' && os.aiTab === 'byok' && os.kbdTarget === 'key') {
-    os.byokConfig = {
-      ...os.byokConfig,
-      keys: { ...os.byokConfig.keys, [pid]: next },
-    };
+    if (!meta.requiresKey) {
+      os.byokConfig = {
+        ...os.byokConfig,
+        endpoints: { ...os.byokConfig.endpoints, [pid]: next },
+      };
+    } else {
+      os.byokConfig = {
+        ...os.byokConfig,
+        keys: { ...os.byokConfig.keys, [pid]: next },
+      };
+    }
     saveBYOKConfig(os.byokConfig);
     return;
   }

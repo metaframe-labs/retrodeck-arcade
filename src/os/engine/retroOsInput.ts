@@ -279,19 +279,81 @@ export function pressNumericKeyImpl(os: RetroDeckOS, key: string) {
     return;
   }
 
-  // Text input apps (AI, WAP, Terminal, Weather, Notes)
+const NOKIA_MULTITAP_MAP: Record<string, string[]> = {
+  '1': ['.', ',', '!', '?', '1', '-', ':', '/', '@'],
+  '2': ['a', 'b', 'c', '2'],
+  '3': ['d', 'e', 'f', '3'],
+  '4': ['g', 'h', 'i', '4'],
+  '5': ['j', 'k', 'l', '5'],
+  '6': ['m', 'n', 'o', '6'],
+  '7': ['p', 'q', 'r', 's', '7'],
+  '8': ['t', 'u', 'v', '8'],
+  '9': ['w', 'x', 'y', 'z', '9'],
+  '0': [' ', '0'],
+  '*': ['*', '+', '-', '_', '=', '#'],
+};
+
+const MULTITAP_TIMEOUT_MS = 900;
+
+function resetMultiTap(os: RetroDeckOS) {
+  os.multiTapKey = null;
+  os.multiTapIdx = 0;
+  os.multiTapLastAt = 0;
+}
+
+  // Text input apps (AI, WAP, Terminal, Weather, Notes, SMS Compose) with Nokia multi-tap
   if (
     os.app === 'wap' ||
     os.app === 'term' ||
     os.app === 'ai' ||
     os.app === 'weather' ||
-    os.app === 'notes'
+    os.app === 'notes' ||
+    (os.app === 'sms' && os.smsMode === 'compose')
   ) {
     const cur = os.getKeyboardBinding().value;
-    if (key === 'DEL') os.setKeyboardText(cur.slice(0, -1));
-    else if (key === 'CLR') os.setKeyboardText('');
-    else if (key === 'OK') os.submitKeyboard();
-    else os.setKeyboardText(cur + key);
+    if (key === 'DEL') {
+      resetMultiTap(os);
+      os.setKeyboardText(cur.slice(0, -1));
+    } else if (key === 'CLR') {
+      resetMultiTap(os);
+      os.setKeyboardText('');
+    } else if (key === 'OK') {
+      resetMultiTap(os);
+      if (os.app === 'sms') os.sendPictureSmsToAi();
+      else os.submitKeyboard();
+    } else if (key === '#') {
+      resetMultiTap(os);
+      os.multiTapCase =
+        os.multiTapCase === 'abc'
+          ? 'ABC'
+          : os.multiTapCase === 'ABC'
+          ? '123'
+          : 'abc';
+      os.smsBanner = `[${os.multiTapCase}]`;
+      os.smsBannerTimer = 1.0;
+    } else if (os.multiTapCase === '123' || !NOKIA_MULTITAP_MAP[key]) {
+      resetMultiTap(os);
+      os.setKeyboardText(cur + key);
+    } else {
+      const chars = NOKIA_MULTITAP_MAP[key];
+      const now = Date.now();
+      const isSameTap =
+        os.multiTapKey === key &&
+        now - os.multiTapLastAt < MULTITAP_TIMEOUT_MS &&
+        cur.length > 0;
+
+      if (isSameTap) {
+        os.multiTapIdx = (os.multiTapIdx + 1) % chars.length;
+      } else {
+        os.multiTapKey = key;
+        os.multiTapIdx = 0;
+      }
+      os.multiTapLastAt = now;
+
+      const rawChar = chars[os.multiTapIdx];
+      const nextChar = os.multiTapCase === 'ABC' ? rawChar.toUpperCase() : rawChar;
+      os.setKeyboardText((isSameTap ? cur.slice(0, -1) : cur) + nextChar);
+    }
     os.cb.onPlaySound?.('hit');
     return;
   }
@@ -959,7 +1021,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
     const visibleIcons = os.getVisibleDesktopIcons();
     const total = visibleIcons.length;
     if (os.deskIdx >= total) os.deskIdx = Math.max(0, total - 1);
-    if (!os.postFormatWinStyle && (os.menuStyle === 'nokia' || os.menuStyle === 'list' || os.menuStyle === 'macos' || os.menuStyle === 'ipod_classic')) {
+    if (!os.postFormatWinStyle && (os.menuStyle === 'nokia' || os.menuStyle === 'list' || os.menuStyle === 'dock' || os.menuStyle === 'wheel' || os.menuStyle === 'split' || os.menuStyle === 'macos' || os.menuStyle === 'ipod_classic')) {
       if (dir === 'left' || dir === 'up') os.deskIdx = (os.deskIdx + total - 1) % total;
       if (dir === 'right' || dir === 'down') os.deskIdx = (os.deskIdx + 1) % total;
     } else if (!os.postFormatWinStyle && os.menuStyle === 'pipboy') {
@@ -1141,7 +1203,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       }
       }
     } else {
-      const cols = !os.postFormatWinStyle && os.menuStyle === 'cards' ? 3 : 4;
+      const cols = !os.postFormatWinStyle && os.menuStyle === 'cards' ? 3 : !os.postFormatWinStyle && os.menuStyle === 'compact' ? 2 : !os.postFormatWinStyle && os.menuStyle === 'grid5x2' ? 5 : 4;
       if (dir === 'left') os.deskIdx = (os.deskIdx + total - 1) % total;
       if (dir === 'right') os.deskIdx = (os.deskIdx + 1) % total;
       if (dir === 'up') {
@@ -1931,7 +1993,6 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       RetroAudioEngine.stopNokiaMelody();
       RetroAudioEngine.playNokiaNote(key.token, curSong.bpm);
       const parts = curSong.notes.trim().split(/\s+/).filter(Boolean);
-      if (parts.length >= 24) parts.shift();
       parts.push(key.token);
       curSong.notes = parts.join(' ');
       if (os.isCustomTune()) os.saveCustomTunes();

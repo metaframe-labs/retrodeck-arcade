@@ -11,8 +11,8 @@ import RevenueCatUI, { PAYWALL_RESULT } from 'react-native-purchases-ui';
 export const REVENUECAT_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_API_KEY || '';
 export const ENTITLEMENT_ID = 'retrodeck_os_pro';
 const DEBUG_REVOKED_STORAGE_KEY = '@retrodeck8_debug_pro_revoked_v1';
-/** Set to `false` before App Store / Play Store release to enforce real IAP gating */
-export const UNLOCK_ALL_PRO_FOR_BUILD = false;
+/** Automatically unlock Pro in dev/debug builds, enforce real IAP gating in release builds */
+export const UNLOCK_ALL_PRO_FOR_BUILD = typeof __DEV__ !== 'undefined' && __DEV__;
 
 export interface SubscriptionStatus {
   isPro: boolean;

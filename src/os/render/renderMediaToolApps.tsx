@@ -288,15 +288,21 @@ export function renderCalc(os: RetroDeckOS, fg: string, bg: string) {
             {row.map((k, c) => {
               const sel = r === os.calcR && c === os.calcC;
               return (
-                <View
+                <Pressable
                   key={`${r}-${c}`}
+                  onPress={() => {
+                    os.calcR = r;
+                    os.calcC = c;
+                    os.pressCalcKey(k);
+                    os.cb.onPlaySound?.('hit');
+                  }}
                   style={[
                     styles.calcKey5,
                     { borderColor: fg, backgroundColor: sel ? fg : 'transparent' },
                   ]}
                 >
                   <Text style={[styles.compKeyTxt, { color: sel ? bg : fg }]}>{k}</Text>
-                </View>
+                </Pressable>
               );
             })}
           </View>
@@ -426,7 +432,7 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
   const isPro = os.cb.getIsPro?.() ?? false;
 
   if (os.synthMode === 'list') {
-    const visibleCount = 8;
+    const visibleCount = 7;
     const start = Math.max(0, Math.min(os.songs.length - visibleCount, os.synthListIdx - 3));
     const slice = os.songs.slice(start, start + visibleCount);
     const selCustom = os.isCustomTune(os.synthListIdx);
@@ -446,7 +452,7 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
           </Text>
         </View>
 
-        <View style={{ flex: 1, justifyContent: 'flex-start', marginTop: 3 }}>
+        <View style={{ flex: 1, justifyContent: 'flex-start', marginTop: 3, overflow: 'hidden' }}>
           {slice.map((s, i) => {
             const realIdx = start + i;
             const sel = realIdx === os.synthListIdx;
@@ -455,8 +461,17 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
             const noteCount = s.notes.trim().split(/\s+/).filter(Boolean).length;
             const isRing = realIdx === os.ringtoneIdx;
             return (
-              <View
+              <Pressable
                 key={`${s.title}-${realIdx}`}
+                onPress={() => {
+                  if (os.synthListIdx !== realIdx) {
+                    os.synthListIdx = realIdx;
+                    os.synthClearConfirm = false;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    os.triggerPressA();
+                  }
+                }}
                 style={[
                   styles.listRow,
                   { backgroundColor: sel ? fg : 'transparent', borderColor: fg },
@@ -469,7 +484,7 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
                 <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>
                   {locked ? '[PRO]' : custom ? `${noteCount}N` : `${s.bpm}BPM`}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -521,28 +536,44 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
               {tOs('synthLockedMsg', os.lang)}
             </Text>
           ) : (
-            <>
-              {tokens.slice(0, 18).map((tok, idx) => {
-                const isPlaying = idx === activeNoteIdx;
-                return (
-                  <View
-                    key={idx}
-                    style={[styles.compTokPill, isPlaying && { backgroundColor: fg }]}
-                  >
-                    <Text style={[styles.compTokTxt, { color: isPlaying ? bg : fg }]}>
-                      {tok}
+            (() => {
+              const WIN = 18;
+              const startTok =
+                activeNoteIdx >= 0
+                  ? Math.max(0, Math.min(tokens.length - WIN, activeNoteIdx - 8))
+                  : Math.max(0, tokens.length - WIN);
+              const visibleTokens = tokens.slice(startTok, startTok + WIN);
+              return (
+                <>
+                  {startTok > 0 && (
+                    <Text style={[styles.compTokTxt, { color: fg, opacity: 0.65 }]}>
+                      +{startTok}
                     </Text>
-                  </View>
-                );
-              })}
-              {tokens.length === 0 && (
-                <Text style={[styles.compTokTxt, { color: fg }]}>
-                  {isCustom
-                    ? tOs('synthEmptyCustom', os.lang)
-                    : tOs('synthEmptyPreset', os.lang)}
-                </Text>
-              )}
-            </>
+                  )}
+                  {visibleTokens.map((tok, idx) => {
+                    const absIdx = startTok + idx;
+                    const isPlaying = absIdx === activeNoteIdx;
+                    return (
+                      <View
+                        key={absIdx}
+                        style={[styles.compTokPill, isPlaying && { backgroundColor: fg }]}
+                      >
+                        <Text style={[styles.compTokTxt, { color: isPlaying ? bg : fg }]}>
+                          {tok}
+                        </Text>
+                      </View>
+                    );
+                  })}
+                  {tokens.length === 0 && (
+                    <Text style={[styles.compTokTxt, { color: fg }]}>
+                      {isCustom
+                        ? tOs('synthEmptyCustom', os.lang)
+                        : tOs('synthEmptyPreset', os.lang)}
+                    </Text>
+                  )}
+                </>
+              );
+            })()
           )}
         </View>
       </View>
@@ -553,8 +584,12 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
           const label =
             item.token === 'PLAY' && os.melodyPlaying ? tOs('synthBtnStop', os.lang) : item.label;
           return (
-            <View
+            <Pressable
               key={idx}
+              onPress={() => {
+                os.synthIdx = idx;
+                os.triggerPressA();
+              }}
               style={[
                 styles.compKey,
                 { borderColor: fg, backgroundColor: sel ? fg : 'transparent' },
@@ -563,7 +598,7 @@ export function renderSynth(os: RetroDeckOS, fg: string, bg: string) {
               <Text style={[styles.compKeyTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
                 {label}
               </Text>
-            </View>
+            </Pressable>
           );
         })}
       </View>
@@ -675,8 +710,11 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
   return (
     <View style={styles.listWrap}>
       <View style={[styles.compHeader, { marginBottom: 4 }]}>
-        <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]}>
-          {data
+        <Text style={[styles.subHeader, { color: fg, marginBottom: 0 }]} numberOfLines={1}>
+          {os.multiTapKey !== null ||
+          (data && os.weatherQuery.trim().toLowerCase() !== data.city.trim().toLowerCase())
+            ? `> ${os.weatherQuery.toUpperCase()}_`
+            : data
             ? `◀ ${data.city}${data.region ? `, ${data.region}` : ''}${
                 data.country ? `, ${data.country}` : ''
               } ▶`
@@ -883,7 +921,8 @@ export function renderWeather(os: RetroDeckOS, fg: string, bg: string) {
 export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
   const L = os.lang;
   const total = os.notes.length;
-  const visibleCount = 8;
+  const isTyping = os.noteDraft.length > 0 || os.multiTapKey !== null;
+  const visibleCount = isTyping ? 7 : 8;
   const start = Math.max(0, Math.min(os.noteIdx - Math.floor((visibleCount - 1) / 2), Math.max(0, total - visibleCount)));
   const visible = os.notes.slice(start, start + visibleCount);
 
@@ -899,22 +938,41 @@ export function renderNotes(os: RetroDeckOS, fg: string, bg: string) {
       </View>
 
       {/* Scrollable Note Index */}
-      {visible.map((note, idx) => {
-        const absIdx = start + idx;
-        const sel = absIdx === os.noteIdx;
-        return (
-          <View
-            key={note.id}
-            style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent' }]}
-          >
-            <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
-              {sel ? '> ' : '  '}
-              {note.text}
-            </Text>
-            <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>{note.ts}</Text>
-          </View>
-        );
-      })}
+      <View style={{ flex: 1, overflow: 'hidden' }}>
+        {visible.map((note, idx) => {
+          const absIdx = start + idx;
+          const sel = absIdx === os.noteIdx;
+          return (
+            <Pressable
+              key={note.id}
+              onPress={() => {
+                if (os.noteIdx !== absIdx) {
+                  os.noteIdx = absIdx;
+                  os.noteDeleteConfirm = false;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  os.triggerPressA();
+                }
+              }}
+              style={[styles.listRow, { backgroundColor: sel ? fg : 'transparent' }]}
+            >
+              <Text style={[styles.listTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
+                {sel ? '> ' : '  '}
+                {note.text}
+              </Text>
+              <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>{note.ts}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {isTyping && (
+        <View style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg, marginTop: 2 }]}>
+          <Text style={[styles.aiPromptTxt, { color: bg }]} numberOfLines={1}>
+            {`> ${os.noteDraft}_`}
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -969,7 +1027,8 @@ export function renderTerm(os: RetroDeckOS, fg: string, bg: string) {
           {
             borderColor: fg,
             flexDirection: 'row',
-            alignItems: 'center',
+            alignItems: os.termShowLogo ? 'center' : 'flex-start',
+            justifyContent: os.termShowLogo ? 'center' : 'flex-start',
           },
         ]}
       >
@@ -990,7 +1049,7 @@ export function renderTerm(os: RetroDeckOS, fg: string, bg: string) {
             </View>
           </View>
         )}
-        <View style={{ flex: 1, justifyContent: 'flex-start' }}>
+        <View style={{ flex: os.termShowLogo ? 0 : 1, justifyContent: 'center', maxWidth: '78%' }}>
           {visibleLines.map((line, i) => (
             <Text key={i} style={[styles.termLine, { color: fg }]} numberOfLines={1}>
               {line}
@@ -1000,11 +1059,14 @@ export function renderTerm(os: RetroDeckOS, fg: string, bg: string) {
       </View>
 
       {/* Live Interactive Shell Prompt Bar */}
-      <View style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg }]}>
+      <Pressable
+        onPress={() => os.cb.onRequestKeyboard?.(true)}
+        style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg }]}
+      >
         <Text style={[styles.aiPromptTxt, { color: bg }]} numberOfLines={1}>
           {`root@rd:${os.termCwd}$ ${os.termInput || tOs('termPromptHint', os.lang)}`}
         </Text>
-      </View>
+      </Pressable>
     </View>
   );
 }

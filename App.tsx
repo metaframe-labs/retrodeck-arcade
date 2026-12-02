@@ -297,13 +297,10 @@ function RetroDeckConsole() {
       if (modalOpenRef.current || j2meJarPathRef.current) {
         accumulator = 0;
       } else if (osMode) {
-        let playedSound: ArcadeSound | null = null;
         while (accumulator >= FIXED_STEP) {
           accumulator -= FIXED_STEP;
-          const s = osRef.current.update(inputRef.current, FIXED_STEP);
-          if (s) playedSound = s;
+          osRef.current.update(inputRef.current, FIXED_STEP);
         }
-        if (playedSound) handleSoundEvent(playedSound);
         setStats(osRef.current.getStats());
       } else if (!isPaused) {
         // If cartridge ready overlay is active, wait for [A] press or tap before starting
@@ -628,7 +625,7 @@ function RetroDeckConsole() {
         };
         setDeckMode(open ? 'kbd' : 'pad');
       },
-      onPlaySound: (s) => handleSoundEvent(s),
+      onPlaySound: () => {},
       getIsPro: () => isProRef.current,
       onOpenPaywall: () => {
         revenueCatService.presentPaywall();

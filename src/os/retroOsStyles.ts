@@ -122,6 +122,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 8,
     paddingVertical: 6,
+    overflow: 'hidden',
   },
   osFooter: {
     height: 18,

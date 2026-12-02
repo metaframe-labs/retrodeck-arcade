@@ -254,6 +254,12 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ prevLeft = false;
   /** @internal */ prevRight = false;
 
+  // Nokia multi-tap text entry state
+  /** @internal */ multiTapKey: string | null = null;
+  /** @internal */ multiTapIdx = 0;
+  /** @internal */ multiTapLastAt = 0;
+  /** @internal */ multiTapCase: 'abc' | 'ABC' | '123' = 'abc';
+
   // Desktop 4x3 cursor
   /** @internal */ deskIdx = 0;
 
@@ -1391,6 +1397,11 @@ export class RetroDeckOS implements ArcadeGameInstance {
 
   public pressNavDir(dir: 'up' | 'down' | 'left' | 'right') {
     this.idleTimer = 0;
+    if (dir === 'left' || dir === 'right') {
+      this.multiTapKey = null;
+      this.multiTapIdx = 0;
+      this.multiTapLastAt = 0;
+    }
     this.prevUp = false;
     this.prevDown = false;
     this.prevLeft = false;
@@ -1412,6 +1423,17 @@ export class RetroDeckOS implements ArcadeGameInstance {
 
   public pressNumericKey(key: string) {
     pressNumericKeyImpl(this, key);
+  }
+
+  public triggerPressA() {
+    this.idleTimer = 0;
+    this.prevA = false;
+    const s = this.update(
+      { up: false, down: false, left: false, right: false, a: true, b: false },
+      1 / 60
+    );
+    this.prevA = false;
+    if (s) this.cb.onPlaySound?.(s);
   }
 
   /** @internal */ appendChatLines(prefix: string, text: string) {

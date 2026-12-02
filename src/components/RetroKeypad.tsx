@@ -467,6 +467,8 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
                     pressed.b && { color: accentColor },
                   ]}
                   numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
                 >
                   {btnBInfo.sub}
                 </Text>
@@ -503,6 +505,8 @@ export const RetroKeypad: React.FC<RetroKeypadProps> = ({
                     { color: actionLabelColor },
                   ]}
                   numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
                 >
                   {btnAInfo.sub}
                 </Text>
@@ -736,14 +740,16 @@ const styles = StyleSheet.create({
     lineHeight: 28,
   },
   actionSub: {
-    fontSize: 9.5,
+    fontSize: 8.5,
     fontWeight: '800',
-    letterSpacing: 0.8,
+    letterSpacing: 0.4,
     fontFamily: 'monospace',
     marginTop: 1,
+    maxWidth: '86%',
+    textAlign: 'center',
   },
   actionSubLower: {
-    transform: [{ translateY: 10 }],
+    transform: [{ translateY: 6 }],
   },
   systemBar: {
     flexDirection: 'row',

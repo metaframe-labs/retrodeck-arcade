@@ -512,14 +512,15 @@ export const ArcadeScreen: React.FC<ArcadeScreenProps> = ({
           </View>
         )}
 
-            {/* Bottom In-Game Hint if available */}
-            {stats.subMessage && !stats.message && !stats.isMenu && !isPaused && (
+          </View>
+        )}
+
+        {/* Bottom In-Game Hint if available (anchored to the full LCD viewport, below game canvas) */}
+        {!j2meJarPath && stats.subMessage && !stats.message && !stats.isMenu && !isPaused && (
           <View style={styles.bottomHintBar}>
             <Text style={[styles.bottomHintText, { color: palette.bezelAccent }]}>
               {stats.subMessage}
             </Text>
-          </View>
-            )}
           </View>
         )}
       </View>

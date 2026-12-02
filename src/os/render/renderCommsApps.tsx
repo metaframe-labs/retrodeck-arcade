@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, Platform, Image, ScrollView } from 'react-native';
+import { View, Text, Platform, Image, ScrollView, Pressable } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { RetroAudioEngine, KEYPAD_SOUND_STYLES } from '../../audio/RetroAudioEngine';
-import { getProviderMeta, getProviderModel } from '../../services/byokAiService';
+import { getProviderEndpoint, getProviderMeta, getProviderModel } from '../../services/byokAiService';
 import { styles } from '../retroOsStyles';
 import {
   DIAL_KEYS,
@@ -49,7 +49,8 @@ const WapPageContent: React.FC<{ os: RetroDeckOS; color: string }> = ({ os, colo
 };
 
 export function renderWap(os: RetroDeckOS, fg: string, bg: string) {
-  const cleanHost = os.wapUrl.replace(/^https?:\/\/(www\.)?/i, '').slice(0, 26);
+  const strippedUrl = os.wapUrl.replace(/^https?:\/\/(www\.)?/i, '');
+  const cleanHost = strippedUrl.length > 26 ? strippedUrl.slice(-26) : strippedUrl;
 
   return (
     <View style={styles.listWrap}>
@@ -100,7 +101,11 @@ export function renderAiApp(os: RetroDeckOS, fg: string, bg: string) {
   return (
     <View style={styles.listWrap}>
       <View style={styles.aiTabsRow}>
-        <View
+        <Pressable
+          onPress={() => {
+            os.aiTab = 'chat';
+            os.cb.onPlaySound?.('hit');
+          }}
           style={[
             styles.aiTabPill,
             {
@@ -112,8 +117,12 @@ export function renderAiApp(os: RetroDeckOS, fg: string, bg: string) {
           <Text style={[styles.aiTabTxt, { color: os.aiTab === 'chat' ? bg : fg }]}>
             {tOs('aiTabChatLabel', L)} ({meta.shortName})
           </Text>
-        </View>
-        <View
+        </Pressable>
+        <Pressable
+          onPress={() => {
+            os.aiTab = 'byok';
+            os.cb.onPlaySound?.('hit');
+          }}
           style={[
             styles.aiTabPill,
             {
@@ -125,7 +134,7 @@ export function renderAiApp(os: RetroDeckOS, fg: string, bg: string) {
           <Text style={[styles.aiTabTxt, { color: os.aiTab === 'byok' ? bg : fg }]}>
             {tOs('aiTabByokLabel', L)} [{hasKey ? tOs('aiKeyOk', L) : tOs('aiNoKey', L)}]
           </Text>
-        </View>
+        </Pressable>
       </View>
 
       {os.aiTab === 'chat' ? (
@@ -138,26 +147,42 @@ export function renderAiApp(os: RetroDeckOS, fg: string, bg: string) {
             ))}
           </View>
 
-          <View style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg }]}>
+          <Pressable
+            onPress={() => {
+              os.cb.onRequestKeyboard?.(true);
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={[styles.aiPromptBar, { borderColor: fg, backgroundColor: fg }]}
+          >
             <Text style={[styles.aiPromptTxt, { color: bg }]} numberOfLines={1}>
               {os.aiLoading
                 ? `> ${tOs('aiThinkingTag', { name: meta.shortName }, L)}`
                 : `> ${os.aiPrompt || tOs('aiPromptPlaceholder', L)}`}
             </Text>
-          </View>
+          </Pressable>
         </View>
       ) : (
         <View style={{ flex: 1 }}>
           {[
             `${tOs('aiByokProvider', L)}: < ${meta.name.toUpperCase()} >`,
-            `${tOs('aiByokKey', L)}: ${maskedKey}`,
+            meta.requiresKey
+              ? `${tOs('aiByokKey', L)}: ${maskedKey}`
+              : `URL: ${getProviderEndpoint(pid, os.byokConfig)}`,
             `${tOs('aiByokModel', L)}: ${getProviderModel(pid, os.byokConfig)}`,
             tOs('aiByokBack', L),
           ].map((rowLabel, rIdx) => {
             const sel = rIdx === os.byokRow;
             return (
-              <View
+              <Pressable
                 key={rIdx}
+                onPress={() => {
+                  if (os.byokRow !== rIdx) {
+                    os.byokRow = rIdx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    os.triggerPressA();
+                  }
+                }}
                 style={[
                   styles.setupRow,
                   { borderColor: fg, backgroundColor: sel ? fg : 'transparent' },
@@ -167,7 +192,7 @@ export function renderAiApp(os: RetroDeckOS, fg: string, bg: string) {
                   {sel ? '> ' : '  '}
                   {rowLabel}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -296,15 +321,21 @@ export function renderPhone(os: RetroDeckOS, fg: string, bg: string) {
             {row.map((k, c) => {
               const sel = r === os.dialR && c === os.dialC;
               return (
-                <View
+                <Pressable
                   key={k}
+                  onPress={() => {
+                    os.dialR = r;
+                    os.dialC = c;
+                    const s = os.executePhoneKey(k);
+                    if (s) os.cb.onPlaySound?.(s);
+                  }}
                   style={[
                     styles.calcKey,
                     { borderColor: fg, backgroundColor: sel ? fg : 'transparent' },
                   ]}
                 >
                   <Text style={[styles.compKeyTxt, { color: sel ? bg : fg }]}>{k}</Text>
-                </View>
+                </Pressable>
               );
             })}
           </View>
@@ -412,8 +443,8 @@ export function renderContacts(os: RetroDeckOS, fg: string, bg: string) {
   }
 
   const isCards = os.menuStyle === 'cards';
-  const visibleCount = isCards ? 6 : 8;
-  const start = Math.max(0, Math.min(safeIdx - (isCards ? 2 : 3), Math.max(0, totalRows - visibleCount)));
+  const visibleCount = isCards ? 5 : 6;
+  const start = Math.max(0, Math.min(safeIdx - 2, Math.max(0, totalRows - visibleCount)));
   const windowIndices = Array.from(
     { length: Math.min(visibleCount, totalRows - start) },
     (_, i) => start + i
@@ -478,18 +509,27 @@ export function renderContacts(os: RetroDeckOS, fg: string, bg: string) {
       </View>
 
       {/* Scrollable Phonebook Index */}
-      <View style={{ flex: 1, justifyContent: 'flex-start', gap: isCards ? 3 : 0 }}>
+      <View style={{ flex: 1, justifyContent: 'flex-start', gap: isCards ? 2 : 0, overflow: 'hidden' }}>
         {windowIndices.map((absIdx) => {
           const sel = absIdx === safeIdx;
           const c = absIdx < contacts.length ? contacts[absIdx] : null;
           return (
-            <View
+            <Pressable
               key={c ? c.id : '__add_contact__'}
+              onPress={() => {
+                if (os.contactIdx !== absIdx) {
+                  os.contactIdx = absIdx;
+                  os.contactDeleteConfirm = false;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  os.triggerPressA();
+                }
+              }}
               style={[
                 styles.listRow,
                 {
                   backgroundColor: sel ? fg : 'transparent',
-                  paddingVertical: isCards ? 4.5 : 2,
+                  paddingVertical: isCards ? 3 : 2,
                   marginBottom: isCards ? 0 : 1.5,
                   borderWidth: isCards ? 1 : 0,
                   borderColor: fg,
@@ -504,7 +544,7 @@ export function renderContacts(os: RetroDeckOS, fg: string, bg: string) {
               <Text style={[styles.listMeta, { color: sel ? bg : fg, fontSize: isCards ? 8.5 : 8.5 }]}>
                 {c ? (c.isCustom ? tOs('contactsCustomTag', L) : c.tag) : '+NEW'}
               </Text>
-            </View>
+            </Pressable>
           );
         })}
       </View>
@@ -833,29 +873,39 @@ export function renderProfiles(os: RetroDeckOS, fg: string, bg: string) {
   ];
   return (
     <View style={styles.listWrap}>
-      <Text style={[styles.subHeader, { color: fg }]}>{tOs('profHeader', L)}</Text>
-      {rows.map((label, i) => {
-        const sel = i === os.profRow;
-        return (
-          <View
-            key={i}
-            style={[
-              styles.setupRow,
-              {
-                borderColor: fg,
-                backgroundColor: sel ? fg : 'transparent',
-                paddingVertical: 3.5,
-                marginBottom: 2.5,
-              },
-            ]}
-          >
-            <Text style={[styles.setupTxt, { color: sel ? bg : fg }]} numberOfLines={1}>
-              {sel ? '> ' : '  '}
-              {label}
-            </Text>
-          </View>
-        );
-      })}
+      <Text style={[styles.subHeader, { color: fg, marginBottom: 3 }]}>{tOs('profHeader', L)}</Text>
+      <View style={{ flex: 1, overflow: 'hidden' }}>
+        {rows.map((label, i) => {
+          const sel = i === os.profRow;
+          return (
+            <Pressable
+              key={i}
+              onPress={() => {
+                if (os.profRow !== i) {
+                  os.profRow = i;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  os.triggerPressA();
+                }
+              }}
+              style={[
+                styles.setupRow,
+                {
+                  borderColor: fg,
+                  backgroundColor: sel ? fg : 'transparent',
+                  paddingVertical: 2,
+                  marginBottom: 2,
+                },
+              ]}
+            >
+              <Text style={[styles.setupTxt, { color: sel ? bg : fg, lineHeight: 12 }]} numberOfLines={1}>
+                {sel ? '> ' : '  '}
+                {label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }

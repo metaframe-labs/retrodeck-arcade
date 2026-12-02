@@ -263,14 +263,8 @@ export class SnakeGame implements ArcadeGameInstance {
         this.spawnExplosion(
           (newHead.x / GRID_COLS) * ARENA_W + 8,
           (newHead.y / GRID_ROWS) * ARENA_H + 8,
-          8,
-          '#39FF14'
-        );
-        this.addFloatText(
-          (newHead.x / GRID_COLS) * ARENA_W,
-          (newHead.y / GRID_ROWS) * ARENA_H,
-          `+${pts}`,
-          '#39FF14'
+          4,
+          'PIXEL'
         );
 
         this.spawnFood();
@@ -379,13 +373,14 @@ export class SnakeGame implements ArcadeGameInstance {
 
     return (
       <View style={StyleSheet.absoluteFill}>
-        {/* Arena Border Grid Line */}
+        {/* Crisp Nokia Arena Border Frame */}
         <View
           style={[
             styles.borderBox,
-            { borderColor: `${palette.bezelAccent}33` },
+            { borderColor: `${palette.pixelOn}88` },
           ]}
-        />
+        >
+          <View style={styles.playfield}>
 
         {/* Regular Food (Apple) */}
         <View
@@ -482,7 +477,8 @@ export class SnakeGame implements ArcadeGameInstance {
                 top: `${(p.y / ARENA_H) * 100}%`,
                 width: p.size,
                 height: p.size,
-                backgroundColor: p.color,
+                backgroundColor: p.color === 'PIXEL' ? palette.pixelOn : p.color,
+                borderRadius: p.color === 'PIXEL' ? 0 : 1,
                 opacity: p.life,
               },
             ]}
@@ -506,6 +502,8 @@ export class SnakeGame implements ArcadeGameInstance {
             {t.text}
           </Text>
         ))}
+          </View>
+        </View>
       </View>
     );
   }
@@ -514,11 +512,17 @@ export class SnakeGame implements ArcadeGameInstance {
 const styles = StyleSheet.create({
   borderBox: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderWidth: 1,
+    top: 2,
+    left: 2,
+    right: 2,
+    bottom: 2,
+    borderWidth: 2,
+    borderRadius: 2,
+    padding: 1,
+  },
+  playfield: {
+    flex: 1,
+    position: 'relative',
   },
   foodItem: {
     position: 'absolute',

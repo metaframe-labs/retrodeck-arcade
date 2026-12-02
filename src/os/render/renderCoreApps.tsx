@@ -1005,14 +1005,24 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
 
         {/* Center Hero Nokia 3310 Card */}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flex: 1, paddingHorizontal: 4 }}>
-          <View style={{ alignItems: 'center', opacity: 0.45, width: 38 }}>
+          <Pressable
+            onPress={() => {
+              os.deskIdx = (safeDeskIdx + total - 1) % total;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{ alignItems: 'center', opacity: 0.45, width: 38 }}
+          >
             <Ionicons name={prevItem.icon} size={16} color={fg} />
             <Text style={{ fontFamily: monoFont, fontSize: 6.5, fontWeight: '800', color: fg }} numberOfLines={1}>
               ◀ {getDesktopLabel(prevItem.id, prevItem.label, os.lang)}
             </Text>
-          </View>
+          </Pressable>
 
-          <View
+          <Pressable
+            onPress={() => {
+              const s = os.launchDesktopApp(curItem.id);
+              os.cb.onPlaySound?.(s);
+            }}
             style={{
               flex: 1,
               marginHorizontal: 6,
@@ -1041,14 +1051,20 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
             <Text style={{ fontFamily: monoFont, fontSize: 13, fontWeight: '900', color: fg, letterSpacing: 1 }}>
               {getDesktopLabel(curItem.id, curItem.label, os.lang)}
             </Text>
-          </View>
+          </Pressable>
 
-          <View style={{ alignItems: 'center', opacity: 0.45, width: 38 }}>
+          <Pressable
+            onPress={() => {
+              os.deskIdx = (safeDeskIdx + 1) % total;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{ alignItems: 'center', opacity: 0.45, width: 38 }}
+          >
             <Ionicons name={nextItem.icon} size={16} color={fg} />
             <Text style={{ fontFamily: monoFont, fontSize: 6.5, fontWeight: '800', color: fg }} numberOfLines={1}>
               {getDesktopLabel(nextItem.id, nextItem.label, os.lang)} ▶
             </Text>
-          </View>
+          </Pressable>
         </View>
 
         {/* Bottom Selector Strip */}
@@ -1105,8 +1121,17 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
             const sel = realIdx === safeDeskIdx;
             const rowInk = sel ? bg : fg;
             return (
-              <View
+              <Pressable
                 key={item.id}
+                onPress={() => {
+                  if (os.deskIdx !== realIdx) {
+                    os.deskIdx = realIdx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    const s = os.launchDesktopApp(item.id);
+                    os.cb.onPlaySound?.(s);
+                  }
+                }}
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
@@ -1141,7 +1166,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                 <Text style={{ fontFamily: monoFont, fontSize: 8, fontWeight: '900', color: rowInk }}>
                   {sel ? '◀' : ''}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -1436,7 +1461,19 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
               : macScale.tileBorder;
 
             return (
-              <View key={item.id} style={{ alignItems: 'center' }}>
+              <Pressable
+                key={item.id}
+                onPress={() => {
+                  if (os.deskIdx !== realIdx) {
+                    os.deskIdx = realIdx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    const s = os.launchDesktopApp(item.id);
+                    os.cb.onPlaySound?.(s);
+                  }
+                }}
+                style={{ alignItems: 'center' }}
+              >
                 <View
                   style={{
                     width: 22,
@@ -1461,7 +1498,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                     color={iconColor}
                   />
                 </View>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -1581,7 +1618,15 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
           {XMB_CATEGORIES.map((cat, idx) => {
             const isCatActive = idx === activeCatIdx;
             return (
-              <View key={cat.id} style={{ alignItems: 'center', width: 44 }}>
+              <Pressable
+                key={cat.id}
+                onPress={() => {
+                  const firstIdx = visibleIcons.findIndex((v) => cat.appIds.includes(v.id));
+                  if (firstIdx >= 0) os.deskIdx = firstIdx;
+                  os.cb.onPlaySound?.('hit');
+                }}
+                style={{ alignItems: 'center', width: 44 }}
+              >
                 <View
                   style={{
                     width: isCatActive ? 28 : 22,
@@ -1616,7 +1661,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                     {cat.label}
                   </Text>
                 )}
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -1650,9 +1695,19 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
               {visibleIndices.map((realIdx) => {
                 const item = catApps[realIdx];
                 const isItemSel = realIdx === itemIdxInCat;
+                const deskGlobalIdx = visibleIcons.findIndex((v) => v.id === item.id);
                 return (
-                  <View
+                  <Pressable
                     key={item.id}
+                    onPress={() => {
+                      if (!isItemSel && deskGlobalIdx >= 0) {
+                        os.deskIdx = deskGlobalIdx;
+                        os.cb.onPlaySound?.('hit');
+                      } else {
+                        const s = os.launchDesktopApp(item.id);
+                        os.cb.onPlaySound?.(s);
+                      }
+                    }}
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
@@ -1704,7 +1759,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                         </Text>
                       </View>
                     )}
-                  </View>
+                  </Pressable>
                 );
               })}
             </View>
@@ -1832,8 +1887,14 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
           {/* Left Stacked Blades (Blades before active) */}
           {leftBlades.map((b) => {
             return (
-              <View
+              <Pressable
                 key={b.id}
+                onPress={() => {
+                  const firstIdx = visibleIcons.findIndex((v) => b.appIds.includes(v.id));
+                  if (firstIdx >= 0) os.deskIdx = firstIdx;
+                  os.xboxBladeIdx = XBOX_BLADES.findIndex((xb) => xb.id === b.id);
+                  os.cb.onPlaySound?.('hit');
+                }}
                 style={{
                   width: 14,
                   backgroundColor: b.color,
@@ -1864,7 +1925,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                 >
                   {b.label}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
 
@@ -1909,9 +1970,19 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
             <View style={{ flex: 1, justifyContent: 'space-around' }}>
               {visibleBladeApps.map((item) => {
                 const isSelected = item.id === currentApp.id;
+                const deskGlobalIdx = visibleIcons.findIndex((v) => v.id === item.id);
                 return (
-                  <View
+                  <Pressable
                     key={item.id}
+                    onPress={() => {
+                      if (!isSelected && deskGlobalIdx >= 0) {
+                        os.deskIdx = deskGlobalIdx;
+                        os.cb.onPlaySound?.('hit');
+                      } else {
+                        const s = os.launchDesktopApp(item.id);
+                        os.cb.onPlaySound?.(s);
+                      }
+                    }}
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
@@ -1946,7 +2017,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                         ▶
                       </Text>
                     )}
-                  </View>
+                  </Pressable>
                 );
               })}
             </View>
@@ -1955,8 +2026,14 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
           {/* Right Stacked Blades (Blades after active) */}
           {rightBlades.map((b) => {
             return (
-              <View
+              <Pressable
                 key={b.id}
+                onPress={() => {
+                  const firstIdx = visibleIcons.findIndex((v) => b.appIds.includes(v.id));
+                  if (firstIdx >= 0) os.deskIdx = firstIdx;
+                  os.xboxBladeIdx = XBOX_BLADES.findIndex((xb) => xb.id === b.id);
+                  os.cb.onPlaySound?.('hit');
+                }}
                 style={{
                   width: 14,
                   backgroundColor: b.color,
@@ -1987,7 +2064,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                 >
                   {b.label}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -2047,8 +2124,12 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
             {workspaces.map((ws, i) => {
               const isWsActive = i === activeWsIdx;
               return (
-                <View
+                <Pressable
                   key={ws}
+                  onPress={() => {
+                    os.deskIdx = Math.min(total - 1, i * 5);
+                    os.cb.onPlaySound?.('hit');
+                  }}
                   style={{
                     backgroundColor: isWsActive ? '#22D3EE' : '#1E293B',
                     paddingHorizontal: 4,
@@ -2066,7 +2147,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                   >
                     {ws}
                   </Text>
-                </View>
+                </Pressable>
               );
             })}
           </View>
@@ -2151,9 +2232,19 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
             <View style={{ flex: 1, justifyContent: 'space-around' }}>
               {visibleApps.map((item) => {
                 const isSelected = item.id === curItem.id;
+                const deskGlobalIdx = visibleIcons.findIndex((v) => v.id === item.id);
                 return (
-                  <View
+                  <Pressable
                     key={item.id}
+                    onPress={() => {
+                      if (!isSelected && deskGlobalIdx >= 0) {
+                        os.deskIdx = deskGlobalIdx;
+                        os.cb.onPlaySound?.('hit');
+                      } else {
+                        const s = os.launchDesktopApp(item.id);
+                        os.cb.onPlaySound?.(s);
+                      }
+                    }}
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
@@ -2186,7 +2277,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                     >
                       {getDesktopLabel(item.id, item.label, os.lang)}
                     </Text>
-                  </View>
+                  </Pressable>
                 );
               })}
             </View>
@@ -2279,9 +2370,19 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                 }
 
                 const isSelected = idxInSlice === localIdx;
+                const absIdx = pageStart + idxInSlice;
                 return (
-                  <View
+                  <Pressable
                     key={item.id}
+                    onPress={() => {
+                      if (os.deskIdx !== absIdx) {
+                        os.deskIdx = absIdx;
+                        os.cb.onPlaySound?.('hit');
+                      } else {
+                        const s = os.launchDesktopApp(item.id);
+                        os.cb.onPlaySound?.(s);
+                      }
+                    }}
                     style={{
                       flex: 1,
                       height: 27,
@@ -2327,7 +2428,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                     >
                       {getDesktopLabel(item.id, item.label, os.lang).slice(0, 7)}
                     </Text>
-                  </View>
+                  </Pressable>
                 );
               })}
             </View>
@@ -2419,8 +2520,12 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
           {pipTabs.map((tab, idx) => {
             const isTabActive = idx === activeTabIdx;
             return (
-              <View
+              <Pressable
                 key={tab}
+                onPress={() => {
+                  os.deskIdx = Math.min(total - 1, idx * 4);
+                  os.cb.onPlaySound?.('hit');
+                }}
                 style={{
                   paddingHorizontal: 4,
                   paddingVertical: 1,
@@ -2439,7 +2544,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                 >
                   {tab}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -2450,9 +2555,19 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
           <View style={{ flex: 1.15, justifyContent: 'space-around' }}>
             {visibleApps.map((item) => {
               const isSelected = item.id === curItem.id;
+              const deskGlobalIdx = visibleIcons.findIndex((v) => v.id === item.id);
               return (
-                <View
+                <Pressable
                   key={item.id}
+                  onPress={() => {
+                    if (!isSelected && deskGlobalIdx >= 0) {
+                      os.deskIdx = deskGlobalIdx;
+                      os.cb.onPlaySound?.('hit');
+                    } else {
+                      const s = os.launchDesktopApp(item.id);
+                      os.cb.onPlaySound?.(s);
+                    }
+                  }}
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
@@ -2485,7 +2600,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                   >
                     {getDesktopLabel(item.id, item.label, os.lang)}
                   </Text>
-                </View>
+                </Pressable>
               );
             })}
           </View>
@@ -2611,8 +2726,17 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
               const actualIdx = startIdx + i;
               const isSelected = actualIdx === safeDeskIdx;
               return (
-                <View
+                <Pressable
                   key={item.id}
+                  onPress={() => {
+                    if (os.deskIdx !== actualIdx) {
+                      os.deskIdx = actualIdx;
+                      os.cb.onPlaySound?.('hit');
+                    } else {
+                      const s = os.launchDesktopApp(item.id);
+                      os.cb.onPlaySound?.(s);
+                    }
+                  }}
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
@@ -2648,7 +2772,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                   >
                     ›
                   </Text>
-                </View>
+                </Pressable>
               );
             })}
           </View>
@@ -2760,8 +2884,17 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
               const sel = idx === safeDeskIdx;
               const iconColor = sel ? bg : fg;
               return (
-                <View
+                <Pressable
                   key={item.id}
+                  onPress={() => {
+                    if (os.deskIdx !== idx) {
+                      os.deskIdx = idx;
+                      os.cb.onPlaySound?.('hit');
+                    } else {
+                      const s = os.launchDesktopApp(item.id);
+                      os.cb.onPlaySound?.(s);
+                    }
+                  }}
                   style={[
                     styles.deskTile,
                     { borderRadius: 6 },
@@ -2784,7 +2917,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                   >
                     {getDesktopLabel(item.id, item.label, os.lang)}
                   </Text>
-                </View>
+                </Pressable>
               );
             })}
           </View>
@@ -2835,6 +2968,655 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
     );
   }
 
+  // STYLE: 2-Column Compact Grid (10 items per page)
+  if (os.menuStyle === 'compact') {
+    const cCols = 2;
+    const cRows = 5;
+    const cPageSize = cCols * cRows;
+    const cTotalPages = Math.max(1, Math.ceil(visibleIcons.length / cPageSize));
+    const cCurPage = Math.min(cTotalPages - 1, Math.floor(safeDeskIdx / cPageSize));
+    const cStart = cCurPage * cPageSize;
+
+    return (
+      <View style={[styles.deskGrid, { position: 'relative', justifyContent: 'space-between', gap: 2.5 }]}>
+        {renderWallBackdrop()}
+
+        <View style={{ flex: 1, justifyContent: 'space-between', gap: 2.5 }}>
+          {Array.from({ length: cRows }, (_, r) => (
+            <View key={r} style={{ flex: 1, flexDirection: 'row', gap: 4 }}>
+              {Array.from({ length: cCols }, (_, c) => {
+                const idx = cStart + r * cCols + c;
+                const item = visibleIcons[idx];
+                if (!item) {
+                  return <View key={`sp-cm-${c}`} style={{ flex: 1 }} />;
+                }
+                const sel = idx === safeDeskIdx;
+                const rowInk = sel ? bg : fg;
+                return (
+                  <Pressable
+                    key={item.id}
+                    onPress={() => {
+                      if (os.deskIdx !== idx) {
+                        os.deskIdx = idx;
+                        os.cb.onPlaySound?.('hit');
+                      } else {
+                        const s = os.launchDesktopApp(item.id);
+                        os.cb.onPlaySound?.(s);
+                      }
+                    }}
+                    style={{
+                      flex: 1,
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 5,
+                      paddingHorizontal: 6,
+                      borderWidth: 1,
+                      borderColor: sel ? fg : hexWithAlpha(fg, activeWall ? 0.65 : 0.35),
+                      backgroundColor: sel
+                        ? fg
+                        : activeWall
+                        ? hexWithAlpha(bg, 0.74)
+                        : 'transparent',
+                      borderRadius: 3,
+                    }}
+                  >
+                    <Ionicons name={item.icon} size={13} color={rowInk} />
+                    <Text
+                      style={{
+                        fontFamily: monoFont,
+                        fontSize: 8.5,
+                        fontWeight: '900',
+                        color: rowInk,
+                        flex: 1,
+                      }}
+                      numberOfLines={1}
+                    >
+                      {getDesktopLabel(item.id, item.label, os.lang)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+
+        {cTotalPages > 1 && (
+          <Pressable
+            onPress={() => {
+              const nextPage = (cCurPage + 1) % cTotalPages;
+              os.deskIdx = nextPage * cPageSize;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              paddingHorizontal: 6,
+              paddingVertical: 1.5,
+              borderWidth: 1,
+              borderColor: hexWithAlpha(fg, 0.45),
+              backgroundColor: activeWall ? hexWithAlpha(bg, 0.78) : 'transparent',
+              borderRadius: 3,
+            }}
+          >
+            <Text style={{ fontFamily: monoFont, fontSize: 7.5, fontWeight: '900', color: fg }}>
+              {pickLang(os.lang, `PAGE ${cCurPage + 1}/${cTotalPages}`, `SAYFA ${cCurPage + 1}/${cTotalPages}`)}
+            </Text>
+            <Text style={{ fontFamily: monoFont, fontSize: 7.5, fontWeight: '900', color: fg }}>
+              {String(safeDeskIdx + 1).padStart(2, '0')}/{visibleIcons.length}
+            </Text>
+          </Pressable>
+        )}
+      </View>
+    );
+  }
+
+  // STYLE: Classic Retro Dock (Hero Card + Bottom Icon Dock Strip)
+  if (os.menuStyle === 'dock') {
+    const total = visibleIcons.length;
+    const curItem = visibleIcons[safeDeskIdx] || visibleIcons[0];
+    const dockSize = Math.min(5, total);
+    const dockStart = Math.max(0, Math.min(total - dockSize, safeDeskIdx - 2));
+    const dockItems = visibleIcons.slice(dockStart, dockStart + dockSize);
+
+    return (
+      <View style={[styles.deskGrid, { position: 'relative', justifyContent: 'space-between', gap: 4 }]}>
+        {renderWallBackdrop()}
+
+        {/* Center Hero Preview Card */}
+        <Pressable
+          onPress={() => {
+            const s = os.launchDesktopApp(curItem.id);
+            os.cb.onPlaySound?.(s);
+          }}
+          style={{
+            flex: 1,
+            borderWidth: 1.5,
+            borderColor: fg,
+            backgroundColor: activeWall ? hexWithAlpha(bg, 0.80) : 'transparent',
+            borderRadius: 6,
+            paddingHorizontal: 10,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 12,
+          }}
+        >
+          <View
+            style={{
+              width: 46,
+              height: 46,
+              borderRadius: 8,
+              backgroundColor: fg,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Ionicons name={curItem.icon} size={26} color={bg} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontFamily: monoFont, fontSize: 7.5, fontWeight: '800', color: fg, opacity: 0.7 }}>
+              {String(safeDeskIdx + 1).padStart(2, '0')}/{total} • {pickLang(os.lang, 'LAUNCH', 'AC')}
+            </Text>
+            <Text style={{ fontFamily: monoFont, fontSize: 13, fontWeight: '900', color: fg, letterSpacing: 0.8 }} numberOfLines={1}>
+              {getDesktopLabel(curItem.id, curItem.label, os.lang)}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={16} color={fg} />
+        </Pressable>
+
+        {/* Bottom Horizontal Dock Strip */}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 4,
+            padding: 3,
+            borderWidth: 1.5,
+            borderColor: fg,
+            backgroundColor: activeWall ? hexWithAlpha(bg, 0.82) : 'transparent',
+            borderRadius: 6,
+          }}
+        >
+          {dockItems.map((item, i) => {
+            const realIdx = dockStart + i;
+            const sel = realIdx === safeDeskIdx;
+            return (
+              <Pressable
+                key={item.id}
+                onPress={() => {
+                  if (os.deskIdx !== realIdx) {
+                    os.deskIdx = realIdx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    const s = os.launchDesktopApp(item.id);
+                    os.cb.onPlaySound?.(s);
+                  }
+                }}
+                style={{
+                  flex: 1,
+                  height: 30,
+                  borderRadius: 4,
+                  backgroundColor: sel ? fg : 'transparent',
+                  borderWidth: 1,
+                  borderColor: sel ? fg : hexWithAlpha(fg, 0.3),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Ionicons name={item.icon} size={16} color={sel ? bg : fg} />
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+    );
+  }
+
+  // STYLE: Drum Wheel (Vertical 5-item Rolodex centered on active app)
+  if (os.menuStyle === 'wheel') {
+    const total = visibleIcons.length;
+    const offsets = [-2, -1, 0, 1, 2];
+
+    return (
+      <View style={[styles.deskGrid, { position: 'relative', justifyContent: 'space-between', gap: 2 }]}>
+        {renderWallBackdrop()}
+        {offsets.map((off) => {
+          const realIdx = (safeDeskIdx + off + total) % total;
+          const item = visibleIcons[realIdx];
+          const sel = off === 0;
+          const opacity = sel ? 1 : Math.abs(off) === 1 ? 0.68 : 0.36;
+          return (
+            <Pressable
+              key={`${item.id}-${off}`}
+              onPress={() => {
+                if (!sel) {
+                  os.deskIdx = realIdx;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  const s = os.launchDesktopApp(item.id);
+                  os.cb.onPlaySound?.(s);
+                }
+              }}
+              style={{
+                flex: sel ? 1.35 : 1,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingHorizontal: sel ? 10 : 8,
+                marginHorizontal: sel ? 0 : Math.abs(off) * 10,
+                borderWidth: sel ? 2 : 1,
+                borderColor: fg,
+                borderRadius: 5,
+                backgroundColor: sel
+                  ? fg
+                  : activeWall
+                  ? hexWithAlpha(bg, 0.72)
+                  : 'transparent',
+                opacity,
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, flex: 1 }}>
+                <Ionicons name={item.icon} size={sel ? 17 : 12} color={sel ? bg : fg} />
+                <Text
+                  style={{
+                    fontFamily: monoFont,
+                    fontSize: sel ? 11 : 8.5,
+                    fontWeight: '900',
+                    color: sel ? bg : fg,
+                    flex: 1,
+                  }}
+                  numberOfLines={1}
+                >
+                  {getDesktopLabel(item.id, item.label, os.lang)}
+                </Text>
+              </View>
+              <Text style={{ fontFamily: monoFont, fontSize: 7.5, fontWeight: '900', color: sel ? bg : fg }}>
+                {sel ? '▶' : String(realIdx + 1).padStart(2, '0')}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    );
+  }
+
+  // STYLE: Wide 5x2 Grid (10 items per page)
+  if (os.menuStyle === 'grid5x2') {
+    const gCols = 5;
+    const gRows = 2;
+    const gPageSize = gCols * gRows;
+    const gTotalPages = Math.max(1, Math.ceil(visibleIcons.length / gPageSize));
+    const gCurPage = Math.min(gTotalPages - 1, Math.floor(safeDeskIdx / gPageSize));
+    const gStart = gCurPage * gPageSize;
+
+    return (
+      <View style={[styles.deskGrid, { position: 'relative', justifyContent: 'space-between', gap: 3 }]}>
+        {renderWallBackdrop()}
+
+        <View style={{ flex: 1, justifyContent: 'space-between', gap: 3 }}>
+          {Array.from({ length: gRows }, (_, r) => (
+            <View key={r} style={{ flex: 1, flexDirection: 'row', gap: 3 }}>
+              {Array.from({ length: gCols }, (_, c) => {
+                const idx = gStart + r * gCols + c;
+                const item = visibleIcons[idx];
+                if (!item) {
+                  return <View key={`sp-g5-${c}`} style={{ flex: 1 }} />;
+                }
+                const sel = idx === safeDeskIdx;
+                const ink = sel ? bg : fg;
+                return (
+                  <Pressable
+                    key={item.id}
+                    onPress={() => {
+                      if (os.deskIdx !== idx) {
+                        os.deskIdx = idx;
+                        os.cb.onPlaySound?.('hit');
+                      } else {
+                        const s = os.launchDesktopApp(item.id);
+                        os.cb.onPlaySound?.(s);
+                      }
+                    }}
+                    style={[
+                      styles.deskTile,
+                      {
+                        borderRadius: 4,
+                        borderWidth: sel ? 2 : 1,
+                        borderColor: sel ? fg : hexWithAlpha(fg, activeWall ? 0.7 : 0.35),
+                        backgroundColor: sel
+                          ? fg
+                          : activeWall
+                          ? hexWithAlpha(bg, 0.72)
+                          : 'transparent',
+                        paddingHorizontal: 2,
+                      },
+                    ]}
+                  >
+                    <Ionicons name={item.icon} size={17} color={ink} />
+                    <Text style={[styles.deskLbl, { color: ink, fontSize: 6.8, marginTop: 2 }]} numberOfLines={1}>
+                      {getDesktopLabel(item.id, item.label, os.lang)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+
+        {gTotalPages > 1 && (
+          <Pressable
+            onPress={() => {
+              const nextPage = (gCurPage + 1) % gTotalPages;
+              os.deskIdx = nextPage * gPageSize;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              paddingHorizontal: 6,
+              paddingVertical: 1.5,
+              borderWidth: 1,
+              borderColor: hexWithAlpha(fg, 0.45),
+              backgroundColor: activeWall ? hexWithAlpha(bg, 0.78) : 'transparent',
+              borderRadius: 3,
+            }}
+          >
+            <Text style={{ fontFamily: monoFont, fontSize: 7.5, fontWeight: '900', color: fg }}>
+              {pickLang(os.lang, `PAGE ${gCurPage + 1}/${gTotalPages}`, `SAYFA ${gCurPage + 1}/${gTotalPages}`)}
+            </Text>
+            <Text style={{ fontFamily: monoFont, fontSize: 7.5, fontWeight: '900', color: fg }}>
+              {String(safeDeskIdx + 1).padStart(2, '0')}/{visibleIcons.length}
+            </Text>
+          </Pressable>
+        )}
+      </View>
+    );
+  }
+
+  // STYLE: Classic Dual-Pane Split View (Left Index + Right Preview Card)
+  if (os.menuStyle === 'split') {
+    const total = visibleIcons.length;
+    const curItem = visibleIcons[safeDeskIdx] || visibleIcons[0];
+    const visibleCount = 6;
+    const start = Math.max(0, Math.min(total - visibleCount, safeDeskIdx - 2));
+    const slice = visibleIcons.slice(start, start + visibleCount);
+
+    return (
+      <View style={[styles.deskGrid, { position: 'relative', flexDirection: 'row', gap: 5 }]}>
+        {renderWallBackdrop()}
+
+        {/* Left List */}
+        <View style={{ flex: 1.15, justifyContent: 'space-between', gap: 2 }}>
+          {slice.map((item, i) => {
+            const realIdx = start + i;
+            const sel = realIdx === safeDeskIdx;
+            const ink = sel ? bg : fg;
+            return (
+              <Pressable
+                key={item.id}
+                onPress={() => {
+                  if (os.deskIdx !== realIdx) {
+                    os.deskIdx = realIdx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    const s = os.launchDesktopApp(item.id);
+                    os.cb.onPlaySound?.(s);
+                  }
+                }}
+                style={{
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  paddingHorizontal: 5,
+                  gap: 4,
+                  borderWidth: 1,
+                  borderColor: sel ? fg : hexWithAlpha(fg, activeWall ? 0.55 : 0.25),
+                  backgroundColor: sel
+                    ? fg
+                    : activeWall
+                    ? hexWithAlpha(bg, 0.74)
+                    : 'transparent',
+                  borderRadius: 3,
+                }}
+              >
+                <Text style={{ fontFamily: monoFont, fontSize: 8.5, fontWeight: '900', color: ink, flex: 1 }} numberOfLines={1}>
+                  {sel ? '▶ ' : '  '}
+                  {getDesktopLabel(item.id, item.label, os.lang)}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {/* Right Info Card */}
+        <Pressable
+          onPress={() => {
+            const s = os.launchDesktopApp(curItem.id);
+            os.cb.onPlaySound?.(s);
+          }}
+          style={{
+            flex: 0.9,
+            borderWidth: 1.5,
+            borderColor: fg,
+            backgroundColor: activeWall ? hexWithAlpha(bg, 0.80) : 'transparent',
+            borderRadius: 5,
+            padding: 6,
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Text style={{ fontFamily: monoFont, fontSize: 7, fontWeight: '900', color: fg, opacity: 0.75 }}>
+            {String(safeDeskIdx + 1).padStart(2, '0')}/{total}
+          </Text>
+          <View
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 8,
+              backgroundColor: fg,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Ionicons name={curItem.icon} size={22} color={bg} />
+          </View>
+          <Text style={{ fontFamily: monoFont, fontSize: 9, fontWeight: '900', color: fg, textAlign: 'center' }} numberOfLines={1}>
+            {getDesktopLabel(curItem.id, curItem.label, os.lang)}
+          </Text>
+          <View style={{ backgroundColor: fg, paddingHorizontal: 6, paddingVertical: 1.5, borderRadius: 2 }}>
+            <Text style={{ fontFamily: monoFont, fontSize: 6.8, fontWeight: '900', color: bg }}>
+              {pickLang(os.lang, '[A] OPEN', '[A] AC')}
+            </Text>
+          </View>
+        </Pressable>
+      </View>
+    );
+  }
+
+  // STYLE: Classic Android Material / Holo Launcher
+  if (os.menuStyle === 'android') {
+    const aCols = 4;
+    const aRows = 2;
+    const aPageSize = aCols * aRows;
+    const aTotalPages = Math.max(1, Math.ceil(visibleIcons.length / aPageSize));
+    const aCurPage = Math.min(aTotalPages - 1, Math.floor(safeDeskIdx / aPageSize));
+    const aStart = aCurPage * aPageSize;
+    const androidAccent = '#3DDC84';
+
+    return (
+      <View
+        style={[
+          styles.deskGrid,
+          {
+            position: 'relative',
+            justifyContent: 'space-between',
+            gap: 4,
+            backgroundColor: activeWall ? 'transparent' : '#0F172A',
+            padding: 4,
+          },
+        ]}
+      >
+        {renderWallBackdrop()}
+
+        {/* Top Material Search Pill */}
+        <Pressable
+          onPress={() => {
+            os.launchDesktopApp('ai');
+            os.cb.onPlaySound?.('hit');
+          }}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            backgroundColor: activeWall ? hexWithAlpha(bg, 0.85) : '#1E293B',
+            borderWidth: 1,
+            borderColor: activeWall ? hexWithAlpha(fg, 0.5) : 'rgba(61, 220, 132, 0.45)',
+            borderRadius: 12,
+            paddingHorizontal: 8,
+            paddingVertical: 3,
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+            <Ionicons name="logo-android" size={11} color={activeWall ? fg : androidAccent} />
+            <Text style={{ fontFamily: monoFont, fontSize: 7.5, fontWeight: '800', color: activeWall ? fg : '#E2E8F0' }}>
+              {pickLang(os.lang, 'Search apps & AI...', 'Uygulama ve AI ara...')}
+            </Text>
+          </View>
+          <Text style={{ fontFamily: monoFont, fontSize: 7, fontWeight: '900', color: activeWall ? fg : androidAccent }}>
+            {aCurPage + 1}/{aTotalPages}
+          </Text>
+        </Pressable>
+
+        {/* 4x2 Material App Grid */}
+        <View style={{ flex: 1, justifyContent: 'space-around', gap: 4 }}>
+          {Array.from({ length: aRows }, (_, r) => (
+            <View key={r} style={{ flex: 1, flexDirection: 'row', gap: 4 }}>
+              {Array.from({ length: aCols }, (_, c) => {
+                const idx = aStart + r * aCols + c;
+                const item = visibleIcons[idx];
+                if (!item) {
+                  return <View key={`sp-and-${c}`} style={{ flex: 1 }} />;
+                }
+                const sel = idx === safeDeskIdx;
+                return (
+                  <Pressable
+                    key={item.id}
+                    onPress={() => {
+                      if (os.deskIdx !== idx) {
+                        os.deskIdx = idx;
+                        os.cb.onPlaySound?.('hit');
+                      } else {
+                        const s = os.launchDesktopApp(item.id);
+                        os.cb.onPlaySound?.(s);
+                      }
+                    }}
+                    style={{
+                      flex: 1,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      borderRadius: 8,
+                      borderWidth: sel ? 1.5 : 1,
+                      borderColor: sel ? (activeWall ? fg : androidAccent) : 'transparent',
+                      backgroundColor: sel
+                        ? activeWall
+                          ? hexWithAlpha(fg, 0.22)
+                          : 'rgba(61, 220, 132, 0.16)'
+                        : 'transparent',
+                      paddingVertical: 2,
+                    }}
+                  >
+                    <View
+                      style={{
+                        width: 26,
+                        height: 26,
+                        borderRadius: 8,
+                        backgroundColor: sel
+                          ? activeWall
+                            ? fg
+                            : androidAccent
+                          : activeWall
+                          ? hexWithAlpha(bg, 0.85)
+                          : '#1E293B',
+                        borderWidth: 1,
+                        borderColor: activeWall ? fg : 'rgba(255,255,255,0.16)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Ionicons
+                        name={item.icon}
+                        size={15}
+                        color={sel ? (activeWall ? bg : '#0F172A') : activeWall ? fg : '#F8FAFC'}
+                      />
+                    </View>
+                    <Text
+                      style={{
+                        fontFamily: monoFont,
+                        fontSize: 7,
+                        fontWeight: sel ? '900' : '700',
+                        color: activeWall ? fg : '#F8FAFC',
+                        marginTop: 2,
+                        textAlign: 'center',
+                      }}
+                      numberOfLines={1}
+                    >
+                      {getDesktopLabel(item.id, item.label, os.lang)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+
+        {/* Classic Android 3-Button Navigation Bar */}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            height: 16,
+            backgroundColor: activeWall ? hexWithAlpha(bg, 0.82) : '#090D16',
+            borderRadius: 6,
+            borderWidth: 1,
+            borderColor: activeWall ? hexWithAlpha(fg, 0.35) : 'rgba(255,255,255,0.12)',
+          }}
+        >
+          <Pressable
+            onPress={() => {
+              const prevPage = (aCurPage + aTotalPages - 1) % aTotalPages;
+              os.deskIdx = prevPage * aPageSize;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{ paddingHorizontal: 14, paddingVertical: 1 }}
+          >
+            <Ionicons name="caret-back-outline" size={11} color={activeWall ? fg : '#94A3B8'} />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              os.deskIdx = 0;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{ paddingHorizontal: 14, paddingVertical: 1 }}
+          >
+            <Ionicons name="ellipse-outline" size={10} color={activeWall ? fg : androidAccent} />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              const nextPage = (aCurPage + 1) % aTotalPages;
+              os.deskIdx = nextPage * aPageSize;
+              os.cb.onPlaySound?.('hit');
+            }}
+            style={{ paddingHorizontal: 14, paddingVertical: 1 }}
+          >
+            <Ionicons name="square-outline" size={9.5} color={activeWall ? fg : '#94A3B8'} />
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
+
   // STYLE 1 (DEFAULT): Crisp 4x3 Grid (12 items per page)
   return (
     <View style={[styles.deskGrid, { position: 'relative' }]}>
@@ -2851,8 +3633,17 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
             const sel = idx === safeDeskIdx;
             const iconColor = sel ? bg : fg;
             return (
-              <View
+              <Pressable
                 key={item.id}
+                onPress={() => {
+                  if (os.deskIdx !== idx) {
+                    os.deskIdx = idx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    const s = os.launchDesktopApp(item.id);
+                    os.cb.onPlaySound?.(s);
+                  }
+                }}
                 style={[
                   styles.deskTile,
                   activeWall
@@ -2871,7 +3662,7 @@ export function renderDesktop(os: RetroDeckOS, fg: string, bg: string) {
                 <Text style={[styles.deskLbl, { color: iconColor, fontSize: 8.2, marginTop: 2 }]} numberOfLines={1}>
                   {getDesktopLabel(item.id, item.label, os.lang)}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -3382,7 +4173,7 @@ export function renderArcadeBrowser(os: RetroDeckOS, fg: string, bg: string) {
   }
 
   // STYLE 3: Classic 7-Row Retro List (with JAR icons + Cartridges)
-  const visibleCount = 8;
+  const visibleCount = 7;
   const start = Math.max(0, Math.min(totalEntries - visibleCount, safeGameIdx - 3));
   const slice = entries.slice(start, start + visibleCount);
 
@@ -3458,10 +4249,16 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     nokia: tOs('menuStyleNokia', L),
     list: tOs('menuStyleList', L),
     cards: tOs('menuStyleCards', L),
+    compact: tOs('menuStyleCompact', L),
+    dock: tOs('menuStyleDock', L),
+    wheel: tOs('menuStyleWheel', L),
+    grid5x2: tOs('menuStyleGrid5x2', L),
+    split: tOs('menuStyleSplit', L),
     windows: tOs('menuStyleWindows', L),
     windows_7: tOs('menuStyleWindows7', L),
     windows_8: tOs('menuStyleWindows8', L),
     macos: tOs('menuStyleMacos', L),
+    android: tOs('menuStyleAndroid', L),
     psp_xmb: tOs('menuStylePsp', L),
     xbox_blades: tOs('menuStyleXbox', L),
     cyberpunk: tOs('menuStyleCyberpunk', L),
@@ -3477,9 +4274,13 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     const curStyle = DESKTOP_MENU_STYLES[os.menuStylePickerIdx] || DESKTOP_MENU_STYLES[0];
     const isCurApplied = curStyle === os.menuStyle;
 
-    // Category tabs: each category holds at most 5 styles, so no scrolling needed
+    // Category tabs: windowed to at most 5 visible styles per screen
     const catIdx = menuStyleCategoryIdx(curStyle);
-    const visibleStyles = MENU_STYLE_CATEGORIES[catIdx].styles;
+    const catStyles = MENU_STYLE_CATEGORIES[catIdx].styles;
+    const styleIdxInCat = Math.max(0, catStyles.indexOf(curStyle));
+    const maxStyleStart = Math.max(0, catStyles.length - 5);
+    const styleStart = Math.max(0, Math.min(styleIdxInCat - 2, maxStyleStart));
+    const visibleStyles = catStyles.slice(styleStart, styleStart + 5);
 
     return (
       <View style={styles.listWrap}>
@@ -3523,8 +4324,16 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
             const label = menuStyleLabelMap[styleKey];
 
             return (
-              <View
+              <Pressable
                 key={styleKey}
+                onPress={() => {
+                  if (os.menuStylePickerIdx !== actualIdx) {
+                    os.menuStylePickerIdx = actualIdx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    os.triggerPressA();
+                  }
+                }}
                 style={[
                   styles.setupRow,
                   {
@@ -3576,7 +4385,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                     </Text>
                   </View>
                 )}
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -3600,7 +4409,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
     const curSound = STARTUP_SOUND_OPTIONS[os.startupSoundPickerIdx] || STARTUP_SOUND_OPTIONS[0];
     const isCurApplied = curSound.id === os.startupSoundId;
 
-    const PAGE_SIZE = 8;
+    const PAGE_SIZE = 7;
     const maxStart = Math.max(0, totalSounds - PAGE_SIZE);
     const startIdx = Math.max(0, Math.min(os.startupSoundPickerIdx - 3, maxStart));
     const visibleSounds = STARTUP_SOUND_OPTIONS.slice(startIdx, startIdx + PAGE_SIZE);
@@ -3616,15 +4425,23 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
           </Text>
         </View>
 
-        <View style={{ flex: 1, justifyContent: 'flex-start' }}>
+        <View style={{ flex: 1, justifyContent: 'flex-start', overflow: 'hidden' }}>
           {visibleSounds.map((item, i) => {
             const actualIdx = startIdx + i;
             const isSelected = actualIdx === os.startupSoundPickerIdx;
             const isApplied = item.id === os.startupSoundId;
 
             return (
-              <View
+              <Pressable
                 key={item.id}
+                onPress={() => {
+                  if (os.startupSoundPickerIdx !== actualIdx) {
+                    os.startupSoundPickerIdx = actualIdx;
+                    os.cb.onPlaySound?.('hit');
+                  } else {
+                    os.triggerPressA();
+                  }
+                }}
                 style={[
                   styles.setupRow,
                   {
@@ -3676,7 +4493,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                     </Text>
                   </View>
                 )}
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -3713,8 +4530,8 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
         : pickLang(L, 'OTA Update Check', 'OTA Guncelleme'),
   ];
 
-  // Virtual windowed scroll: compact rows so more settings fit on screen at once
-  const PAGE_SIZE = 8;
+  // Virtual windowed scroll: compact rows so settings fit cleanly above hints
+  const PAGE_SIZE = 7;
   const maxStart = Math.max(0, items.length - PAGE_SIZE);
   const startIdx = Math.max(0, Math.min(os.setupIdx - Math.floor(PAGE_SIZE / 2), maxStart));
   const visibleItems = items.slice(startIdx, startIdx + PAGE_SIZE);
@@ -3736,8 +4553,16 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
           const sel = actualIdx === os.setupIdx;
           const isProRow = actualIdx === 0;
           return (
-            <View
+            <Pressable
               key={label}
+              onPress={() => {
+                if (os.setupIdx !== actualIdx) {
+                  os.setupIdx = actualIdx;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  os.triggerPressA();
+                }
+              }}
               style={[
                 styles.setupRow,
                 {
@@ -3759,7 +4584,7 @@ export function renderSetup(os: RetroDeckOS, fg: string, bg: string) {
                 {sel ? '▶ ' : '  '}
                 {label}
               </Text>
-            </View>
+            </Pressable>
           );
         })}
       </View>
@@ -4298,7 +5123,7 @@ export function renderWallpapers(os: RetroDeckOS, fg: string, bg: string) {
 export function renderThemes(os: RetroDeckOS, fg: string, bg: string) {
   const isPro = os.cb.getIsPro?.() ?? false;
   const activeId = os.cb.getPaletteId?.();
-  const visibleCount = 8;
+  const visibleCount = 7;
   const start = Math.max(0, Math.min(PALETTE_ORDER.length - visibleCount, os.themeIdx - 3));
   const slice = PALETTE_ORDER.slice(start, start + visibleCount);
 
@@ -4314,8 +5139,16 @@ export function renderThemes(os: RetroDeckOS, fg: string, bg: string) {
         const active = id === activeId;
         const locked = isPaletteProLocked(id, isPro);
         return (
-          <View
+          <Pressable
             key={id}
+            onPress={() => {
+              if (os.themeIdx !== realIdx) {
+                os.themeIdx = realIdx;
+                os.cb.onPlaySound?.('hit');
+              } else {
+                os.triggerPressA();
+              }
+            }}
             style={[
               styles.listRow,
               { backgroundColor: sel ? fg : 'transparent', borderColor: fg },
@@ -4342,7 +5175,7 @@ export function renderThemes(os: RetroDeckOS, fg: string, bg: string) {
             <Text style={[styles.listMeta, { color: sel ? bg : fg }]}>
               {active ? tOs('active', os.lang) : (locked ? '[PRO]' : t.category.slice(0, 6))}
             </Text>
-          </View>
+          </Pressable>
         );
       })}
     </View>
@@ -4423,8 +5256,16 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
         {menuItems.map((item, idx) => {
           const sel = idx === os.proIdx;
           return (
-            <View
+            <Pressable
               key={item.id}
+              onPress={() => {
+                if (os.proIdx !== idx) {
+                  os.proIdx = idx;
+                  os.cb.onPlaySound?.('hit');
+                } else {
+                  os.triggerPressA();
+                }
+              }}
               style={[
                 styles.setupRow,
                 {
@@ -4481,7 +5322,7 @@ export function renderPro(os: RetroDeckOS, fg: string, bg: string) {
                   {item.price}
                 </Text>
               </View>
-            </View>
+            </Pressable>
           );
         })}
       </View>
