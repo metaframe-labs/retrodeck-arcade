@@ -2,7 +2,7 @@
 
 # RetroDeck OS & Arcade
 
-**100-in-1 60 FPS Pocket Console • Authentic Nokia 3310 Firmware OS • Android J2ME JAR Runtime • 100 Hardware & LCD Themes • Live SomaFM Radio • OS-Controlling BYOK AI • Live Persona SMS & Postcard Studio • Contacts • EN/TR i18n**
+**25-in-1 retro games 60 FPS Pocket Console • Authentic Nokia 3310 Firmware OS • Android J2ME JAR Runtime • 100 Hardware & LCD Themes • Live SomaFM Radio • OS-Controlling BYOK AI • Live Persona SMS & Postcard Studio • Contacts • EN/TR i18n**
 
 [![Expo](https://img.shields.io/badge/Expo-SDK_58-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
 [![React Native](https://img.shields.io/badge/React_Native-0.88-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
@@ -21,7 +21,7 @@
 
 </div>
 
-Built by **[MetaFrame Labs](https://www.metaframelabs.space/)** — Zero WebViews, pure TypeScript deterministic 60 FPS engine running inside a 4:3 monochrome / phosphor dot-matrix LCD screen, complete with a full **Nokia 3310 Operating System (`RetroDeck OS`)**, a 3-mode hot-swappable **Gamepad (`PAD`) ↔ Nokia 3×4 Numeric (`NUM`) ↔ Communicator QWERTY (`KBD`)** deck, **100 playable 60 FPS cartridges**, **100 persistent full-hardware themes**, **live SomaFM streaming radio**, **Open-Meteo weather**, **interactive Unix shell (`rdsh`)**, **★ Favorites**, and an in-app **Custom Game Studio** compiler.
+Built by **[MetaFrame Labs](https://www.metaframelabs.space/)** — Zero WebViews, pure TypeScript deterministic 60 FPS engine running inside a 4:3 monochrome / phosphor dot-matrix LCD screen, complete with a full **Nokia 3310 Operating System (`RetroDeck OS`)**, a 3-mode hot-swappable **Gamepad (`PAD`) ↔ Nokia 3×4 Numeric (`NUM`) ↔ Communicator QWERTY (`KBD`)** deck, **25 playable 60 FPS cartridges**, **100 persistent full-hardware themes**, **live SomaFM streaming radio**, **Open-Meteo weather**, **interactive Unix shell (`rdsh`)**, **★ Favorites**, and an in-app **Custom Game Studio** compiler.
 
 ---
 
@@ -31,7 +31,7 @@ Boot cleanly into a 3.5s BIOS sequence (`[A]`/`[B]` skippable) with cellular sig
 
 | App | Module | Description |
 | :--- | :--- | :--- |
-| **`GAMES`** | Arcade Browser | Browse and hot-boot all **100 built-in 60 FPS retro cartridges** (Top 10 classics free-first, Pro gating, persistent high scores, `★ Favorites`). |
+| **`GAMES`** | Arcade Browser | Browse and hot-boot all **25 built-in 60 FPS retro cartridges** (Top 5 classics free-first, Pro gating, persistent high scores, `★ Favorites`). |
 | **`J2ME JAR`** | Java ME Runtime | On Android, choose and run Java ME game/app `.jar` files in the embedded J2ME Loader runtime. The pre-launch page shows compiler and LCD resolution details; the selected JAR is converted to DEX on-device and rendered in the Arcade LCD. |
 | **`RADIO`** | SomaFM Live | Streams **10 SomaFM channels** (`Space Station`, `DEF CON Radio`, `Groove Salad`, `Vaporwaves`, `Secret Agent`, `Cliqhop IDM`, `Synphaera`, `Drone Zone`, `Lush`, `Suburbs of Goa`) with live *Now Playing* metadata, animated spectrum bars, independent volume control, and background playback. |
 | **`CHAT`** | BYOK OS-Control AI | **9-provider AI assistant** (`Google Gemini`, `OpenAI`, `Anthropic Claude`, `Groq LPU`, `DeepSeek`, `xAI Grok`, `OpenRouter`, `Ollama Local`, `LM Studio`). Can **control RetroDeck OS directly** via `[[ACTION:...]]` tags (launch games, open apps, switch themes, tune radio, fetch weather, add notes, switch `EN/TR` language, lock keyguard, trigger live SMS, reboot), supports chat history clearing (`[◀]x2` or `/clear`), and strips emojis/Markdown for clean LCD rendering. |
@@ -80,9 +80,9 @@ Switch between three hardware decks in `App.tsx`:
 
 ---
 
-## 🎨 100 Themes & 100 60 FPS Cartridges
+## 🎨 100 Themes & 25 60 FPS Cartridges
 
-- **Theme Studio (`src/theme/palettes.ts` & `ThemePickerModal.tsx`):** 100 full hardware + LCD themes (`HANDHELD`, `CRT`, `NEON`, `STUDIO`, `PAPER`, plus `★ FAVS`), with the top 10 classics free-first and full VIP unlocking.
+- **Theme Studio (`src/theme/palettes.ts` & `ThemePickerModal.tsx`):** 100 full hardware + LCD themes (`HANDHELD`, `CRT`, `NEON`, `STUDIO`, `PAPER`, plus `★ FAVS`), with the top 5 classics free-first and full VIP unlocking.
 - **100 Retro Cartridges (`src/arcade/cartridges.ts` & `src/arcade/games/*.tsx`):** Top 10 iconic classics free-first + 90 additional arcade cartridges, persistent high scores (`HighScoreService`), unified **Cartridge Ready** & **Game Over** overlays, plus live JavaScript compilation in **Custom Game Studio (`DevCartModal.tsx`)**.
 - **In-LCD VIP & Release Safety (`src/services/revenueCatService.ts`):** Integrated RevenueCat SDK with in-LCD Monthly / Yearly / Lifetime packages, Restore Purchases, and release-build `test_` key safety guards (`UNLOCK_ALL_PRO_FOR_BUILD` flag for local release testing; set to `false` before App Store / Play Store release).
 
