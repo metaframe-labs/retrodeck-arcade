@@ -10,7 +10,6 @@
 ![Platforms](assets/badges/platforms.svg)
 [![MetaFrame Labs](assets/badges/metaframe.svg)](https://www.metaframelabs.space/)
 
-![Cartridges](assets/badges/arcade.svg)
 ![Nokia 3310 OS](assets/badges/nokia-os.svg)
 ![AI Orchestration](assets/badges/ai-providers.svg)
 ![Themes](assets/badges/themes.svg)
