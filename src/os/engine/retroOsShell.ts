@@ -85,7 +85,7 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
   }
 
   if (bin === 'whoami') {
-    os.pushTermLines(['root (uid=0, gid=0, groups=nokia3310)']);
+    os.pushTermLines(['root (uid=0, gid=0, groups=retrodeck)']);
     return 'score';
   }
 
@@ -162,7 +162,7 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
     } else if (target.includes('bin')) {
       os.pushTermLines(['rdsh  neofetch  open  play  ai  top']);
     } else {
-      os.pushTermLines(['readme.txt  scores.log  nokia3310.rom']);
+      os.pushTermLines(['readme.txt  scores.log  retrodeck.rom']);
     }
     return 'score';
   }
@@ -188,13 +188,13 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
     } else if (f.includes('os') || f.includes('etc')) {
       os.pushTermLines([
         'NAME="RetroDeck OS"',
-        'VERSION="1.2 (Nokia 3310 Edition)"',
+        'VERSION="1.2 (MetaFrame Edition)"',
         `PALETTE="${os.cb.getPaletteName()}"`,
       ]);
     } else {
       os.pushTermLines([
         'RETRODECK OS // 100-IN-1 POCKET CONSOLE',
-        'TYPE "open snake" OR "play nokia"!',
+        'TYPE "open snake" OR "play metaframe"!',
       ]);
     }
     return 'score';
@@ -250,7 +250,7 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
     }
     os.pushTermLines([
       `ACTIVE RING: ${os.songs[os.ringtoneIdx]?.title.trim()}`,
-      '3310 RINGTONES: nokia, kick, hurdy,',
+      'RINGTONES: metaframe, kick, hurdy,',
       'espagnole, badinerie, valkyries, tell,',
       'city, groovy, tetris, mario, star, axel,',
       'mission, pacman, custom (use "play <name>")',
@@ -259,10 +259,10 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
   }
 
   if (bin === 'play') {
-    const q = (arg || 'nokia').toLowerCase();
+    const q = (arg || 'metaframe').toLowerCase();
     if (q === 'sms') {
       RetroAudioEngine.playNokiaSmsTone();
-      os.pushTermLines(['PLAYING NOKIA 3310 MORSE SMS TONE...']);
+      os.pushTermLines(['PLAYING MORSE SMS TONE...']);
       return 'score';
     }
     const song =
@@ -286,7 +286,7 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
 
   if (bin === 'menustyle' || bin === 'layout') {
     const q = arg.trim().toLowerCase();
-    if (q === 'grid' || q === 'nokia' || q === 'list' || q === 'cards') {
+    if (q === 'cartridge' || q === 'grid' || q === 'nokia' || q === 'list' || q === 'cards') {
       os.setMenuStyle(q);
     } else {
       os.cycleMenuStyle(1);
@@ -327,10 +327,7 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
   }
 
   if (bin === 'pro' || bin === 'buy') {
-    os.app = 'pro';
-    os.proIdx = 0;
-    os.proStatusMsg = '';
-    os.cb.onRequestKeyboard?.(false);
+    os.openProScreen();
     return 'powerup';
   }
 
@@ -344,13 +341,13 @@ export function execTermCmdImpl(os: RetroDeckOS, rawCmd: string): ArcadeSound {
 
   if (bin === 'failsms' || bin === 'testfailsms') {
     os.triggerPurchaseFailedSms('TEST ERROR: INSUFFICIENT FUNDS');
-    os.pushTermLines(['SENT TEST FAILED PURCHASE SMS TO 3310!']);
+    os.pushTermLines(['SENT TEST FAILED PURCHASE SMS!']);
     return 'die';
   }
 
   if (bin === 'prosms' || bin === 'winsms') {
     os.triggerPurchaseSuccessSms('LIFETIME');
-    os.pushTermLines(['SENT WELCOME PRO SMS TO 3310!']);
+    os.pushTermLines(['SENT WELCOME PRO SMS!']);
     return 'powerup';
   }
 

@@ -1,3 +1,5 @@
+import { appName } from '../../hardware/carts';
+import { tidyName } from '../render/lcd/lcdText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PALETTE_ORDER, RETRO_PALETTES, isPaletteProLocked } from '../../theme/palettes';
 import { isCartridgeProLocked } from '../../arcade/cartridges';
@@ -384,7 +386,7 @@ export async function triggerLivePersonaSmsImpl(
     });
     if (os.smsList.length > 25) os.smsList.pop();
     os.smsIdx = 0;
-    os.smsBanner = `✉ [SIM] ${tOs('smsNewBanner', lang)}: ${persona.sender}`;
+    os.smsBanner = `${tOs('smsNewBanner', lang)}: ${tidyName(persona.sender)}`;
     os.smsBannerTimer = 4.5;
     if (os.app !== 'sms' || os.keyLocked) os.unreadSmsCount += 1;
     os.saveSmsList();
@@ -422,7 +424,7 @@ export function executeAiActionsImpl(os: RetroDeckOS, rawReply: string): { displ
           actionLogs.push(`OPENING STORE FOR ${target.toUpperCase()}...`);
           setTimeout(() => {
             focusStoreOnApp(os, target);
-            os.smsBanner = pickLang(os.lang, `INSTALL ${target.toUpperCase()} FROM STORE`, `MAGAZADAN ${target.toUpperCase()} YUKLE`);
+            os.smsBanner = pickLang(os.lang, `Get ${appName(target, false)} from the store first`, `Önce mağazadan ${appName(target, true)} uygulamasını yükle`);
             os.smsBannerTimer = 2.6;
             os.cb.onRequestKeyboard?.(false);
             os.cb.onPlaySound?.('score');
@@ -451,7 +453,7 @@ export function executeAiActionsImpl(os: RetroDeckOS, rawReply: string): { displ
         if (isCartridgeProLocked(found.id, isPro)) {
           actionLogs.push(`LOCKED: ${found.title} (PRO)`);
           setTimeout(() => {
-            os.openProScreen('PRO REQUIRED FOR THIS GAME!');
+            os.openProScreen('', null, found.id);
             os.cb.onPlaySound?.('die');
           }, 550);
         } else {
@@ -470,11 +472,8 @@ export function executeAiActionsImpl(os: RetroDeckOS, rawReply: string): { displ
       });
       if (foundId) {
         if (isPaletteProLocked(foundId, isPro)) {
-          actionLogs.push(`THEME ${RETRO_PALETTES[foundId].name} REQUIRES PRO`);
-          setTimeout(() => {
-            os.openProScreen('PRO REQUIRED FOR THIS THEME!');
-            os.cb.onPlaySound?.('die');
-          }, 550);
+          actionLogs.push(`TRYING ${RETRO_PALETTES[foundId].name}`);
+          setTimeout(() => os.cb.onSelectPalette?.(foundId), 550);
         } else {
           os.cb.onSelectPalette?.(foundId);
           actionLogs.push(`THEME -> ${RETRO_PALETTES[foundId].name}`);
@@ -597,7 +596,7 @@ export async function sendAiMessageImpl(os: RetroDeckOS) {
         `If the user asks to open an app, launch a game, change theme, toggle radio/music, add a note, check weather, change language, lock the screen, or trigger a live SMS, append the matching tag at the end of your reply:\n` +
         `[[ACTION:OPEN_APP|arcade|store|radio|wap|synth|phone|contacts|sms|profiles|calc|clock|paint|weather|notes|stats|term|setup|themes|pro|desktop]]\n` +
         `[[ACTION:PLAY_GAME|<game e.g. snake, tetris, pong, pac-boy, breakout, space-invaders, minesweeper, dino>]]\n` +
-        `[[ACTION:SET_THEME|<theme e.g. gameboy, nokia, famicom, atomic_purple, playdate, cyberpunk, matrix, pipboy, oled>]]\n` +
+        `[[ACTION:SET_THEME|<theme e.g. metaframe, gameboy, famicom, atomic_purple, playdate, cyberpunk, matrix, pipboy, oled>]]\n` +
         `[[ACTION:CYCLE_THEME]]\n` +
         `[[ACTION:RADIO|PLAY|STOP|NEXT|PREV]]\n` +
         `[[ACTION:WEATHER|<city>]]\n` +
@@ -616,7 +615,7 @@ export async function sendAiMessageImpl(os: RetroDeckOS) {
         `Eger kullanici bir uygulama acmak, oyun baslatmak, tema degistirmek, radyo/muzik acmak, not eklemek, hava durumuna bakmak, dil degistirmek, ekrani kilitlemek veya canli SMS istemek gibi bir islem talep ederse cevabinin sonuna su etiketlerden uygun olani ekle:\n` +
         `[[ACTION:OPEN_APP|arcade|store|radio|wap|synth|phone|contacts|sms|profiles|calc|clock|paint|weather|notes|stats|term|setup|themes|pro|desktop]]\n` +
         `[[ACTION:PLAY_GAME|<oyun adi orn: snake, tetris, pong, pac-boy, breakout, space-invaders, minesweeper, dino>]]\n` +
-        `[[ACTION:SET_THEME|<tema adi orn: gameboy, nokia, famicom, atomic_purple, playdate, cyberpunk, matrix, pipboy, oled>]]\n` +
+        `[[ACTION:SET_THEME|<tema adi orn: metaframe, gameboy, famicom, atomic_purple, playdate, cyberpunk, matrix, pipboy, oled>]]\n` +
         `[[ACTION:CYCLE_THEME]]\n` +
         `[[ACTION:RADIO|PLAY|STOP|NEXT|PREV]]\n` +
         `[[ACTION:WEATHER|<sehir>]]\n` +
@@ -649,7 +648,7 @@ export async function sendAiMessageImpl(os: RetroDeckOS) {
     os.cb.onPlaySound?.('powerup');
   } catch (err: any) {
     const errMsg = err?.message || 'API ERROR';
-    os.appendChatLines('ERR>', errMsg.toUpperCase());
+    os.appendChatLines('ERR>', errMsg);
     os.aiStatus = 'ERR';
     os.cb.onPlaySound?.('die');
   } finally {
@@ -661,7 +660,7 @@ export async function sendPictureSmsToAiImpl(os: RetroDeckOS) {
   if (os.smsSendingAi) return;
   const cur = os.smsList[os.smsIdx];
   if (!cur) {
-    os.smsBanner = 'INBOX EMPTY!';
+    os.smsBanner = pickLang(os.lang, 'No messages', 'Mesaj yok');
     os.smsBannerTimer = 2.0;
     os.cb.onPlaySound?.('hit');
     return;
@@ -673,23 +672,23 @@ export async function sendPictureSmsToAiImpl(os: RetroDeckOS) {
   os.playActiveSmsTone();
 
   if (!hasKey) {
-    os.smsBanner = `SENT! (ADD ${meta.shortName} KEY FOR AI REPLY)`;
+    os.smsBanner = pickLang(os.lang, 'Add your API key in Chat to get replies', 'Cevap almak için Sohbet içinde API anahtarı ekle');
     os.smsBannerTimer = 2.8;
     return;
   }
 
   os.smsSendingAi = true;
-  os.smsBanner = `SENDING PIC-SMS TO ${meta.shortName}...`;
+  os.smsBanner = pickLang(os.lang, 'Sending', 'Gönderiliyor');
   os.smsBannerTimer = 10;
 
   try {
     const prompt = pickLang(
       os.lang,
-      `You received a Nokia 3310 Picture SMS: [${cur.title}] "${cur.text}". Reply like a witty 2000s Nokia 3310 user in English (max 75 chars, plain text only, no emojis). Start your reply with one tag: [COFFEE], [SMILE], [COOL], [WINK], [HEART], [SAD], [CAT], [ALIEN], [SKULL], [MUSIC], [CAKE], or [SNAKE].`,
-      `Bir Nokia 3310 Picture SMS aldin: [${cur.title}] "${cur.text}". 2000ler Nokia 3310 kullanicisi gibi esprili bir Turkce cevap yaz (en fazla 75 karakter, sadece duz metin, emoji yasak). Cevabinin basina su etiketlerden birini koy: [COFFEE], [SMILE], [COOL], [WINK], [HEART], [SAD], [CAT], [ALIEN], [SKULL], [MUSIC], [CAKE], or [SNAKE].`
+      `You received a Picture SMS: [${cur.title}] "${cur.text}". Reply like a witty 2000s phone user in English (max 75 chars, plain text only, no emojis). Start your reply with one tag: [COFFEE], [SMILE], [COOL], [WINK], [HEART], [SAD], [CAT], [ALIEN], [SKULL], [MUSIC], [CAKE], or [SNAKE].`,
+      `Bir Picture SMS aldin: [${cur.title}] "${cur.text}". 2000ler cep telefonu kullanicisi gibi esprili bir Turkce cevap yaz (en fazla 75 karakter, sadece duz metin, emoji yasak). Cevabinin basina su etiketlerden birini koy: [COFFEE], [SMILE], [COOL], [WINK], [HEART], [SAD], [CAT], [ALIEN], [SKULL], [MUSIC], [CAKE], or [SNAKE].`
     );
     const raw = await callBYOKAIChat([{ role: 'user', content: prompt }], os.byokConfig);
-    const cleaned = stripMarkdownForLcd(raw).toUpperCase();
+    const cleaned = stripMarkdownForLcd(raw);
 
     const allKeys: PicArtKey[] = [
       'COFFEE',
@@ -707,32 +706,32 @@ export async function sendPictureSmsToAiImpl(os: RetroDeckOS) {
     ];
     let artKey: PicArtKey = 'SMILE';
     for (const k of allKeys) {
-      if (cleaned.includes(k)) {
+      if (cleaned.toUpperCase().includes(k)) {
         artKey = k;
         break;
       }
     }
 
     const body = cleaned
-      .replace(/\[(COFFEE|SMILE|COOL|WINK|HEART|SAD|CAT|ALIEN|SKULL|MUSIC|CAKE|SNAKE)\]/g, '')
+      .replace(/\[(COFFEE|SMILE|COOL|WINK|HEART|SAD|CAT|ALIEN|SKULL|MUSIC|CAKE|SNAKE)\]/gi, '')
       .trim()
       .slice(0, 82);
 
     os.smsList.unshift({
-      sender: `${meta.shortName}-3310`,
+      sender: `${meta.shortName}-RD`,
       title: `${meta.shortName} PIC-SMS`,
-      text: body || 'HEY! LOW ON CREDITS, CALL ME BACK ON MY 3310 XD',
+      text: body || pickLang(os.lang, 'Hey, low on credit. Call me back!', 'Selam, kontörüm az. Beni ara!'),
       artKey,
     });
     if (os.smsList.length > 20) os.smsList.pop();
     os.smsIdx = 0;
-    os.smsBanner = `NEW PIC-SMS FROM ${meta.shortName}!`;
+    os.smsBanner = tOs('smsNewBanner', os.lang);
     os.smsBannerTimer = 3.0;
     os.saveSmsList();
     const smsTone = NOKIA_SMS_TONES[os.smsToneIdx] || NOKIA_SMS_TONES[0];
     RetroAudioEngine.playNokiaMelody(smsTone.notes, smsTone.bpm);
   } catch (err: any) {
-    os.smsBanner = `SMS ERR: ${(err?.message || 'FAILED').slice(0, 24).toUpperCase()}`;
+    os.smsBanner = pickLang(os.lang, 'The message did not go through', 'Mesaj gönderilemedi');
     os.smsBannerTimer = 3.0;
   } finally {
     os.smsSendingAi = false;
@@ -751,42 +750,38 @@ export async function fetchWapPageImpl(os: RetroDeckOS, rawUrl: string) {
     os.wapLines = pickLang(
       os.lang,
       [
-        '=== RETRODECK SECRETS & TIPS ===',
-        '[PHONE USSD CODES]',
-        '• *#7370# : HARD FORMAT SIM (WIN98/XP)',
-        '• *#0000# : FIRMWARE & ROM VERSION',
-        '• *#06#   : NOKIA 3310 IMEI SERIAL',
-        '• *#92702689# : WARRANTY MENU',
-        '[SHELL (RDSH) COMMANDS]',
-        '• format c: : LAUNCH FORMAT WIZARD',
-        '• win98 / winxp : 45s WIN TRIAL + WGA',
-        '• wallpaper tokyo : SET PIXEL WALL',
-        '• menustyle nokia|grid|list|cards',
-        '• livesms jake : TRIGGER SIMULATED SMS',
-        '[HIDDEN TIPS]',
-        '• TAP WALLS SCREEN -> PURE FULLSCREEN',
-        '• SETUP -> MENU STYLE CHANGES ALL APPS',
-        '• SMS [▲] -> 50-SCENE POSTCARD STUDIO',
+        'Secrets and tips',
+        'On the phone:',
+        '*#7370# starts the format game',
+        '*#0000# shows the software version',
+        '*#06# shows the serial number',
+        '*#92702689# opens the service menu',
+        'In the terminal:',
+        'format c: starts the format game',
+        'win98 or winxp puts on Windows for 45 seconds',
+        'wallpaper tokyo sets a picture',
+        'livesms jake sends you a made-up message',
+        'Everywhere:',
+        'Tap a picture to see it full screen',
+        'Press up in Messages to make a postcard',
       ],
       [
-        '=== RETRODECK GIZLI KODLAR ===',
-        '[TELEFON TUSLAMA KODLARI]',
-        '• *#7370# : HARD FORMAT SIM (WIN98/XP)',
-        '• *#0000# : YAZILIM & ROM SURUMU',
-        '• *#06#   : NOKIA 3310 IMEI SERI NO',
-        '• *#92702689# : GIZLI GARANTI MENUSU',
-        '[KONSOL (RDSH) KOMUTLARI]',
-        '• format c: : FORMAT SIHIRBAZINI AC',
-        '• win98 / winxp : 45sn WIN TEMA + WGA',
-        '• wallpaper tokyo : DUVAR KAGIDI SEC',
-        '• menustyle nokia|grid|list|cards',
-        '• livesms jake : SANAL SMS TETIKLE',
-        '[PUF NOKTALARI]',
-        '• DUVAR EKRANINA DOKUN -> TAM EKRAN',
-        '• AYAR -> MENU STILI TUM MENUYU DEGISTIRIR',
-        '• SMS [▲] -> 50 SAHNELI KARTPOSTAL',
+        'Gizli kodlar ve ipuçları',
+        'Telefonda:',
+        '*#7370# format oyununu başlatır',
+        '*#0000# yazılım sürümünü gösterir',
+        '*#06# seri numarasını gösterir',
+        '*#92702689# servis menüsünü açar',
+        'Terminalde:',
+        'format c: format oyununu başlatır',
+        'win98 ya da winxp 45 saniyelik Windows açar',
+        'wallpaper tokyo resim seçer',
+        'livesms jake sana sanal bir mesaj atar',
+        'Her yerde:',
+        'Tam ekran görmek için resme dokun',
+        'Kartpostal için Mesajlar içinde yukarı bas',
       ]
-    ).flatMap((line) => wrapTextLines(line, WAP_LINE_COLUMNS));
+    );
     os.cb.onPlaySound?.('powerup');
     return;
   }
@@ -802,7 +797,7 @@ export async function fetchWapPageImpl(os: RetroDeckOS, rawUrl: string) {
   try {
     const res = await fetch(url, {
       headers: {
-        'User-Agent': 'Nokia3330/1.0 (RetroDeckOS WAP 1.1)',
+        'User-Agent': 'RetroDeckOS/1.0 (WAP 1.1)',
         Accept: 'text/html,application/xhtml+xml,text/plain',
       },
     });
@@ -841,7 +836,7 @@ export async function fetchWeatherImpl(os: RetroDeckOS, rawCity: string) {
     const geoJson = await geoRes.json();
     const loc = geoJson?.results?.[0];
     if (!loc) {
-      os.weatherError = `CITY NOT FOUND: ${city.toUpperCase().slice(0, 14)}`;
+      os.weatherError = pickLang(os.lang, `${city} was not found`, `${city} bulunamadı`);
       os.cb.onPlaySound?.('die');
       return;
     }
@@ -852,7 +847,7 @@ export async function fetchWeatherImpl(os: RetroDeckOS, rawCity: string) {
     const cur = fcJson?.current;
     const daily = fcJson?.daily;
     if (!cur || !daily) {
-      os.weatherError = 'WEATHER FEED UNAVAILABLE';
+      os.weatherError = pickLang(os.lang, 'The weather service does not answer', 'Hava servisi yanıt vermiyor');
       os.cb.onPlaySound?.('die');
       return;
     }
@@ -870,7 +865,7 @@ export async function fetchWeatherImpl(os: RetroDeckOS, rawCity: string) {
       String(loc.admin1 || '').toLowerCase() === 'california' ? 'CA' : '';
 
     os.weatherData = {
-      city: String(loc.name || city).toUpperCase(),
+      city: String(loc.name || city),
       region: regionLabel,
       country: String(loc.country_code || '').toUpperCase(),
       tempC: Math.round(cur.temperature_2m),
@@ -884,7 +879,7 @@ export async function fetchWeatherImpl(os: RetroDeckOS, rawCity: string) {
     AsyncStorage.setItem(WEATHER_CITY_STORAGE_KEY, os.weatherQuery).catch(() => {});
     os.cb.onPlaySound?.('powerup');
   } catch {
-    os.weatherError = 'OFFLINE / CONNECTION ERROR';
+    os.weatherError = pickLang(os.lang, 'Check the internet connection', 'İnternet bağlantını kontrol et');
     os.cb.onPlaySound?.('die');
   } finally {
     os.weatherLoading = false;

@@ -203,10 +203,10 @@ export class Game2048 implements ArcadeGameInstance {
           style={[
             styles.board,
             {
-              left: BOARD_LEFT,
-              top: BOARD_TOP,
-              width: BOARD_SIZE,
-              height: BOARD_SIZE,
+              left: BOARD_LEFT - 2,
+              top: BOARD_TOP - 2,
+              width: BOARD_SIZE + 4,
+              height: BOARD_SIZE + 4,
               borderColor: pixelColor,
               backgroundColor: isLight ? 'rgba(23, 38, 22, 0.08)' : 'rgba(255,255,255,0.06)',
             },

@@ -2,12 +2,13 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats, Particle } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 const COLS = 16;
-const ROWS = 12;
+/** Rows beyond the twelve of the classic map; they open up in its middle. */
+const extraRows = () => Math.floor(ARENA_H / 20) - 12;
 const TILE = 20;
 
 type Dir = 0 | 1 | 2 | 3; // 0: up, 1: right, 2: down, 3: left
@@ -81,7 +82,8 @@ export class TankBattleGame implements ArcadeGameInstance {
     this.enemiesRemaining = 5 + this.level * 2;
     this.spawnTimer = 0.5;
 
-    this.player = { id: 1, x: 7 * TILE + 2, y: 10 * TILE + 2, dir: 0, isPlayer: true, shootCd: 0, aiTimer: 0 };
+    const extra = extraRows();
+    this.player = { id: 1, x: 7 * TILE + 2, y: (10 + extra) * TILE + 2, dir: 0, isPlayer: true, shootCd: 0, aiTimer: 0 };
 
     // Symmetrical Battle City brick pillars
     const brickCoords: [number, number][] = [
@@ -92,13 +94,14 @@ export class TankBattleGame implements ArcadeGameInstance {
       [13, 2], [13, 3], [13, 4], [13, 7], [13, 8],
       [6, 9], [7, 9], [8, 9], [9, 9],
     ];
-    brickCoords.forEach(([c, r]) => this.bricks.add(`${c},${r}`));
+    brickCoords.forEach(([c, r]) => this.bricks.add(`${c},${r > 5 ? r + extra : r}`));
+    if (extra > 2) [2, 4, 11, 13].forEach((c) => [7, 8].forEach((r) => this.bricks.add(`${c},${r}`)));
 
     // Steel blocks
     this.steels.add('7,3');
     this.steels.add('8,3');
-    this.steels.add('1,6');
-    this.steels.add('14,6');
+    this.steels.add(`1,${6 + extra}`);
+    this.steels.add(`14,${6 + extra}`);
   }
 
   private isBlocked(x: number, y: number, size = 15): boolean {

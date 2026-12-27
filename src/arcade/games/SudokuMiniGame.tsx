@@ -194,10 +194,10 @@ export class SudokuMiniGame implements ArcadeGameInstance {
         <View
           style={{
             position: 'absolute',
-            left: BX,
-            top: BY,
-            width: BOARD_SIZE,
-            height: BOARD_SIZE,
+            left: BX - 2.5,
+            top: BY - 2.5,
+            width: BOARD_SIZE + 5,
+            height: BOARD_SIZE + 5,
             borderWidth: 2.5,
             borderColor: pixelColor,
           }}

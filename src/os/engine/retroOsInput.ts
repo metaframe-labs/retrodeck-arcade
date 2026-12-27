@@ -1,7 +1,8 @@
+import { tidyName } from '../render/lcd/lcdText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ArcadeInput, ArcadeSound } from '../../arcade/types';
 import { isCartridgeProLocked } from '../../arcade/cartridges';
-import { PALETTE_ORDER, isPaletteProLocked } from '../../theme/palettes';
+import { PALETTE_ORDER } from '../../theme/palettes';
 import { RetroAudioEngine, KEYPAD_SOUND_STYLES } from '../../audio/RetroAudioEngine';
 import { somaRadioService, SOMA_CHANNELS } from '../../services/somaRadioService';
 import { checkAndApplyOtaUpdate } from '../../services/otaUpdateService';
@@ -29,7 +30,7 @@ import {
   WAP_BOOKMARKS,
   WEATHER_CITIES,
 } from '../retroOsData';
-import { tOs } from '../../i18n/retroI18n';
+import { tOs, pickLang } from '../../i18n/retroI18n';
 import { rollAutonomousSmsIntervalSec } from './autonomousSmsSim';
 import {
   dismissPostFormatWinActivation,
@@ -61,7 +62,7 @@ export function executePhoneKeyImpl(os: RetroDeckOS, k: string): ArcadeSound | n
   if (k === 'RING') {
     const activeRing = os.songs[os.ringtoneIdx] || os.songs[0];
     os.callState = 'ringing';
-    os.callTitle = 'RETRODECK CALLING';
+    os.callTitle = 'RetroDeck';
     os.callSub = `♪ ${activeRing.title.trim()}`;
     const res = RetroAudioEngine.playNokiaMelody(activeRing.notes, activeRing.bpm);
     os.ringRepeatTimer = 0;
@@ -69,7 +70,7 @@ export function executePhoneKeyImpl(os: RetroDeckOS, k: string): ArcadeSound | n
     return null;
   }
   if (k === 'CALL') {
-    const num = os.dialBuffer || '0532-3310';
+    const num = os.dialBuffer || '0532-0101';
     const norm = num.replace(/\D/g, '');
     const matched = os
       .getAllContacts()
@@ -88,7 +89,7 @@ export function executePhoneKeyImpl(os: RetroDeckOS, k: string): ArcadeSound | n
   if (os.dialBuffer === '*#0000#') {
     os.callState = 'info';
     os.callTitle = 'V 05.57  23-11-26';
-    os.callSub = 'NHM-5NX (c) NOKIA';
+    os.callSub = 'RD-01 (c) METAFRAME LABS';
     os.dialBuffer = '';
   } else if (os.dialBuffer === '*#06#') {
     os.callState = 'info';
@@ -103,7 +104,7 @@ export function executePhoneKeyImpl(os: RetroDeckOS, k: string): ArcadeSound | n
   } else if (os.dialBuffer === '*#7780#') {
     os.callState = 'info';
     os.callTitle = 'FACTORY RESTORE';
-    os.callSub = '3310 ROM SETTINGS OK';
+    os.callSub = 'ROM SETTINGS OK';
     os.dialBuffer = '';
   } else if (os.dialBuffer === '*#7370#') {
     os.dialBuffer = '';
@@ -194,7 +195,7 @@ export function pressNumericKeyImpl(os: RetroDeckOS, key: string) {
       if (isCustom && os.wallpaperCustomUri) {
         if (!os.wallpaperCustomDeleteConfirm) {
           os.wallpaperCustomDeleteConfirm = true;
-          os.smsBanner = os.lang === 'tr' ? '[?] SILMEK ICIN TEKRAR BAS' : '[?] PRESS DEL AGAIN TO REMOVE';
+          os.smsBanner = os.lang === 'tr' ? 'Silmek için tekrar bas' : 'Press again to delete';
           os.smsBannerTimer = 2.5;
           os.cb.onPlaySound?.('hit');
         } else {
@@ -241,7 +242,7 @@ export function pressNumericKeyImpl(os: RetroDeckOS, key: string) {
           return;
         }
         os.setWallpaperById('custom');
-        os.smsBanner = `[WP] ${os.lang === 'tr' ? 'BENİM RESMİM' : 'MY PHOTO'}`;
+        os.smsBanner = os.lang === 'tr' ? 'Arka plan ayarlandı' : 'Picture is set';
         os.smsBannerTimer = 2.0;
         os.cb.onPlaySound?.('powerup');
         return;
@@ -256,7 +257,7 @@ export function pressNumericKeyImpl(os: RetroDeckOS, key: string) {
       }
       os.setWallpaperById(nextId);
       const card = os.getActiveWallpaper();
-      os.smsBanner = card ? `[WP] ${card.title}` : `[WP] ${tOs('off', os.lang)}`;
+      os.smsBanner = card ? tidyName(card.title) : os.lang === 'tr' ? 'Resim yok' : 'No picture';
       os.smsBannerTimer = 2.0;
       os.cb.onPlaySound?.('powerup');
     }
@@ -330,7 +331,7 @@ function resetMultiTap(os: RetroDeckOS) {
           : os.multiTapCase === 'ABC'
           ? '123'
           : 'abc';
-      os.smsBanner = `[${os.multiTapCase}]`;
+      os.smsBanner = os.multiTapCase;
       os.smsBannerTimer = 1.0;
     } else if (os.multiTapCase === '123' || !NOKIA_MULTITAP_MAP[key]) {
       resetMultiTap(os);
@@ -761,6 +762,7 @@ export function execPaintBarAction(os: RetroDeckOS, barIdx: number): ArcadeSound
 
 export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: number): ArcadeSound | null {
   os.uptime += dt;
+  os.tickProShowcase(dt);
   os.batteryPollTimer += dt;
   if (os.batteryPollTimer >= 10) {
     os.batteryPollTimer = 0;
@@ -768,7 +770,11 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
   }
   if (os.swRunning) os.swTime += dt;
   if (os.moveCd > 0) os.moveCd -= dt;
-  if (os.unlockHintTimer > 0) os.unlockHintTimer -= dt;
+  if (os.unlockHintTimer > 0) {
+    os.unlockHintTimer -= dt;
+    // No second press: it locks again.
+    if (os.unlockHintTimer <= 0) os.unlockStage = false;
+  }
 
   // Countdown timer tick
   if (os.cdRunning) {
@@ -937,6 +943,11 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       os.setupSubPage = 'main';
       return 'hit';
     }
+    if (os.app === 'pro' && os.proTheme) {
+      os.openThemes(os.proTheme);
+      os.proTheme = null;
+      return 'hit';
+    }
     if (os.app === 'wallpapers' && os.wallpaperCustomDeleteConfirm) {
       os.wallpaperCustomDeleteConfirm = false;
       return 'hit';
@@ -983,30 +994,13 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
   // J2ME Saved Games 4x2 Icon Grid & File Picker
   if (os.app === 'j2me') {
     const totalSlots = os.j2meGames.length + 1;
-    const cols = 4;
-    if (pressLeft) {
+    if (pressLeft || pressUp) {
       os.j2meIdx = (os.j2meIdx + totalSlots - 1) % totalSlots;
       os.j2meDeleteConfirm = false;
       return 'hit';
     }
-    if (pressRight) {
+    if (pressRight || pressDown) {
       os.j2meIdx = (os.j2meIdx + 1) % totalSlots;
-      os.j2meDeleteConfirm = false;
-      return 'hit';
-    }
-    if (pressUp) {
-      os.j2meIdx =
-        os.j2meIdx >= cols
-          ? os.j2meIdx - cols
-          : (os.j2meIdx + totalSlots - 1) % totalSlots;
-      os.j2meDeleteConfirm = false;
-      return 'hit';
-    }
-    if (pressDown) {
-      os.j2meIdx =
-        os.j2meIdx + cols < totalSlots
-          ? os.j2meIdx + cols
-          : (os.j2meIdx + 1) % totalSlots;
       os.j2meDeleteConfirm = false;
       return 'hit';
     }
@@ -1035,7 +1029,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
     const visibleIcons = os.getVisibleDesktopIcons();
     const total = visibleIcons.length;
     if (os.deskIdx >= total) os.deskIdx = Math.max(0, total - 1);
-    if (!os.postFormatWinStyle && (os.menuStyle === 'nokia' || os.menuStyle === 'list' || os.menuStyle === 'dock' || os.menuStyle === 'wheel' || os.menuStyle === 'split' || os.menuStyle === 'macos' || os.menuStyle === 'ipod_classic')) {
+    if (!os.postFormatWinStyle && (os.menuStyle === 'cartridge' || os.menuStyle === 'nokia' || os.menuStyle === 'list' || os.menuStyle === 'dock' || os.menuStyle === 'wheel' || os.menuStyle === 'split' || os.menuStyle === 'macos' || os.menuStyle === 'ipod_classic')) {
       if (dir === 'left' || dir === 'up') os.deskIdx = (os.deskIdx + total - 1) % total;
       if (dir === 'right' || dir === 'down') os.deskIdx = (os.deskIdx + 1) % total;
     } else if (!os.postFormatWinStyle && os.menuStyle === 'pipboy') {
@@ -1563,14 +1557,12 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       if (os.smsList.length === 0) return 'hit';
       if (!os.smsDeleteConfirm) {
         os.smsDeleteConfirm = true;
-        os.smsBanner = 'PRESS [▼] AGAIN TO DELETE SMS!';
-        os.smsBannerTimer = 3.0;
-        return 'hit';
+                return 'hit';
       }
       os.smsList = os.smsList.filter((_, idx) => idx !== os.smsIdx);
       os.smsIdx = Math.min(os.smsIdx, Math.max(0, os.smsList.length - 1));
       os.smsDeleteConfirm = false;
-      os.smsBanner = 'SMS DELETED!';
+      os.smsBanner = tOs('smsDeleted', os.lang);
       os.smsBannerTimer = 2.0;
       os.saveSmsList();
       return 'die';
@@ -1749,7 +1741,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
   if (os.app === 'arcade') {
     const entries = os.getArcadeCatalogEntries();
     const total = entries.length;
-    if (os.menuStyle === 'nokia') {
+    if (os.menuStyle === 'nokia' || os.menuStyle === 'cartridge') {
       if (dir === 'left' || dir === 'up') os.gameIdx = (os.gameIdx + total - 1) % total;
       if (dir === 'right' || dir === 'down') os.gameIdx = (os.gameIdx + 1) % total;
     } else if (os.menuStyle === 'grid' || os.menuStyle === 'cards' || isWinUiActive(os)) {
@@ -1908,7 +1900,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         if (!os.isCustomTune(os.synthListIdx)) return 'hit';
         const isPro = os.cb.getIsPro?.() ?? false;
         if (!isPro) {
-          os.openProScreen('CUSTOM TUNES REQUIRE PRO!');
+          os.openProScreen(pickLang(os.lang, 'Your own melodies need Pro', 'Kendi melodilerin için Pro gerekli'));
           return 'die';
         }
         os.tuneNameDraft = os.songs[os.synthListIdx].title.trim();
@@ -1936,7 +1928,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       if (pressA) {
         const isPro = os.cb.getIsPro?.() ?? false;
         if (os.isCustomTune(os.synthListIdx) && !isPro) {
-          os.openProScreen('CUSTOM TUNES REQUIRE PRO!');
+          os.openProScreen(pickLang(os.lang, 'Your own melodies need Pro', 'Kendi melodilerin için Pro gerekli'));
           return 'die';
         }
         os.songIdx = os.synthListIdx;
@@ -1971,7 +1963,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       if (os.isCustomTune() && !isPro) {
         os.melodyPlaying = false;
         RetroAudioEngine.stopNokiaMelody();
-        os.openProScreen('CUSTOM TUNES REQUIRE PRO!');
+        os.openProScreen(pickLang(os.lang, 'Your own melodies need Pro', 'Kendi melodilerin için Pro gerekli'));
         return 'die';
       }
       if (key.token === 'PLAY') {
@@ -2221,7 +2213,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
           return 'hit';
         }
         os.setWallpaperById('custom');
-        os.smsBanner = `[WP] ${os.lang === 'tr' ? 'BENİM RESMİM' : 'MY PHOTO'}`;
+        os.smsBanner = os.lang === 'tr' ? 'Arka plan ayarlandı' : 'Picture is set';
         os.smsBannerTimer = 2.2;
         return 'powerup';
       }
@@ -2235,7 +2227,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       }
       os.setWallpaperById(nextId);
       const card = os.getActiveWallpaper();
-      os.smsBanner = card ? `[WP] ${card.title}` : `[WP] ${tOs('off', os.lang)}`;
+      os.smsBanner = card ? tidyName(card.title) : os.lang === 'tr' ? 'Resim yok' : 'No picture';
       os.smsBannerTimer = 2.2;
       return 'powerup';
     }
@@ -2272,7 +2264,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
           }
           os.menuStyle = chosenStyle;
           AsyncStorage.setItem(MENU_STYLE_STORAGE_KEY, chosenStyle).catch(() => {});
-          os.smsBanner = `[DESKTOP] ${chosenStyle.toUpperCase()}`;
+          os.smsBanner = os.lang === 'tr' ? 'Menü stili değişti' : 'Menu style changed';
           os.smsBannerTimer = 2.5;
           return 'powerup';
         }
@@ -2302,7 +2294,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
             .filter(Boolean)
             .join(' ');
           RetroAudioEngine.playStartupChime(chosen.id, targetStyle);
-          os.smsBanner = `[SOUND] ${chosen.name}`;
+          os.smsBanner = os.lang === 'tr' ? 'Açılış sesi değişti' : 'Start sound changed';
           os.smsBannerTimer = 2.5;
           return null;
         }
@@ -2360,9 +2352,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
     if (dir) return 'hit';
     if (pressA) {
       if (os.setupIdx === 0) {
-        os.app = 'pro';
-        os.proIdx = 0;
-        os.proStatusMsg = '';
+        os.openProScreen();
         return 'powerup';
       } else if (os.setupIdx === 1) {
         const curId = os.cb.getPaletteId?.();
@@ -2403,7 +2393,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
       } else if (os.setupIdx === 14) {
         if (!os.otaChecking) {
           os.otaChecking = true;
-          os.otaStatusMsg = os.lang === 'tr' ? 'KONTROL EDILIYOR...' : 'CHECKING...';
+          os.otaStatusMsg = os.lang === 'tr' ? 'Bakılıyor' : 'Checking';
           void checkAndApplyOtaUpdate(os.lang).then((res) => {
             os.otaChecking = false;
             os.otaStatusMsg = res.message;
@@ -2432,32 +2422,37 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
     if (dir) return 'hit';
 
     if (pressA) {
-      const isPro = os.cb.getIsPro?.() ?? false;
       const selectedId = PALETTE_ORDER[os.themeIdx];
-      if (selectedId) {
-        if (isPaletteProLocked(selectedId, isPro)) {
-          os.openProScreen('PRO REQUIRED FOR THIS THEME!');
-          return 'die';
-        }
-        os.cb.onSelectPalette?.(selectedId);
-        return 'powerup';
-      }
+      if (selectedId) os.cb.onSelectPalette?.(selectedId);
     }
     return null;
   }
 
   if (os.app === 'pro') {
     const isPro = os.cb.getIsPro?.() ?? false;
+    const plans = os.cb.getProPackages?.() ?? [{ type: 'lifetime' as const, title: 'LIFETIME', priceString: '...' }];
+    const restoreIdx = plans.length;
+    const debugResetIdx = plans.length + 1;
     const showDebugReset = typeof __DEV__ !== 'undefined' && __DEV__;
-    const totalProItems = showDebugReset ? 6 : 5; // 0: Weekly, 1: Monthly, 2: Yearly, 3: Lifetime, 4: Restore [, 5: Debug Revoke]
+    const totalProItems = plans.length + (showDebugReset ? 2 : 1);
     if (dir === 'up') os.proIdx = (os.proIdx + totalProItems - 1) % totalProItems;
     if (dir === 'down') os.proIdx = (os.proIdx + 1) % totalProItems;
+    if (!isPro && !os.proBusy && (dir === 'left' || dir === 'right')) {
+      const by = dir === 'left' ? -1 : 1;
+      if (os.proGame) {
+        const locked = os.getLockedGames();
+        os.proGame = locked[(locked.findIndex((c) => c.id === os.proGame) + by + locked.length) % locked.length].id;
+      } else if (!os.proTheme) {
+        // Chosen by hand: it stays long enough to be looked at.
+        os.stepProShowcase(by, 6);
+      }
+    }
     if (dir) return 'hit';
 
     if (pressA) {
       if (os.proBusy) return null;
 
-      if (os.proIdx === 4) {
+      if (os.proIdx === restoreIdx) {
         // Restore purchases
         os.proBusy = true;
         os.proStatusMsg = tOs('proRestoring', os.lang);
@@ -2471,7 +2466,7 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         return 'powerup';
       }
 
-      if (showDebugReset && os.proIdx === 5) {
+      if (showDebugReset && os.proIdx === debugResetIdx) {
         // Debug: Revoke / Reset Purchases
         os.proBusy = true;
         os.proStatusMsg = tOs('proRevoking', os.lang);
@@ -2485,15 +2480,14 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         return 'die';
       }
 
-      const packageTypes: ('weekly' | 'monthly' | 'yearly' | 'lifetime')[] = ['weekly', 'monthly', 'yearly', 'lifetime'];
-      const targetType = packageTypes[os.proIdx];
+      const targetType = plans[os.proIdx]?.type;
       if (targetType) {
         if (isPro) {
           os.proStatusMsg = tOs('proAlreadyActive', os.lang);
           return 'score';
         }
         os.proBusy = true;
-        os.proStatusMsg = tOs('proPurchasing', { title: targetType.toUpperCase() }, os.lang);
+        os.proStatusMsg = tOs('proPurchasing', os.lang);
         os.cb.onPurchasePackage?.(targetType).then((res) => {
           os.proBusy = false;
           if (res.success || res.isPro) {
@@ -2513,6 +2507,23 @@ export function updateOsFrameImpl(os: RetroDeckOS, input: ArcadeInput, dt: numbe
         });
         return 'powerup';
       }
+    }
+    return null;
+  }
+
+  if (os.app === 'stats') {
+    const entries = os.getScoreEntries();
+    const total = entries.length;
+    if (!total) return null;
+    os.statsIdx = Math.min(os.statsIdx, total - 1);
+    if (dir === 'up') os.statsIdx = (os.statsIdx + total - 1) % total;
+    if (dir === 'down') os.statsIdx = (os.statsIdx + 1) % total;
+    if (dir === 'left') os.statsIdx = Math.max(0, os.statsIdx - 5);
+    if (dir === 'right') os.statsIdx = Math.min(total - 1, os.statsIdx + 5);
+    if (dir) return 'hit';
+    if (pressA) {
+      const cartIndex = os.cb.getCartridges().findIndex((c) => c.id === entries[os.statsIdx][0]);
+      if (cartIndex >= 0) return os.launchArcadeEntry({ kind: 'cart', cart: os.cb.getCartridges()[cartIndex], cartIndex });
     }
     return null;
   }

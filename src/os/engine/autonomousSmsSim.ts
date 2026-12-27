@@ -66,9 +66,9 @@ export function getOrCreatePersonaState(
 
 export function formatSimMoodBadge(mood: SimMood, lang: RetroLang): string {
   const trMap: Record<SimMood, string> = {
-    CHEERFUL: 'NESELI',
-    DRAMATIC: 'DRAMATIK',
-    WORRIED: 'ENDISELI',
+    CHEERFUL: 'NEŞELİ',
+    DRAMATIC: 'DRAMATİK',
+    WORRIED: 'ENDİŞELİ',
     ANGRY: 'KIZGIN',
   };
   return lang === 'tr' ? trMap[mood] : mood;

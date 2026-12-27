@@ -11,6 +11,8 @@ export function useTranslation() {
   const [lang, setLangState] = useState<RetroLang>(() => i18nService.getLang());
 
   useEffect(() => {
+    // The saved language may have arrived between the first render and this effect.
+    setLangState(i18nService.getLang());
     return i18nService.subscribe((next) => {
       setLangState(next);
     });

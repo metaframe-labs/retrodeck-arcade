@@ -1,3 +1,4 @@
+import { appName } from '../../hardware/carts';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ArcadeSound } from '../../arcade/types';
 import { getDesktopLabel, pickLang } from '../../i18n/retroI18n';
@@ -44,19 +45,19 @@ export function getStoreFreeMbText(os: RetroDeckOS): string {
     0
   );
   const freeKb = Math.max(256, 16384 - 1280 - usedOptionalKb);
-  return `${(freeKb / 1024).toFixed(1)}MB`;
+  return `${(freeKb / 1024).toFixed(1)} MB ${pickLang(os.lang, 'free', 'boş')}`;
 }
 
 export function getStorePhaseLabel(phase: StoreDownloadPhase, lang: 'en' | 'tr'): string {
   switch (phase) {
     case 'connecting':
-      return pickLang(lang, 'CONNECTING RD-NET...', 'RD-NET BAGLANIYOR...');
+      return pickLang(lang, 'connecting', 'bağlanıyor');
     case 'downloading':
-      return pickLang(lang, 'DOWNLOADING PKG...', 'PAKET INDIRILIYOR...');
+      return pickLang(lang, 'downloading', 'indiriliyor');
     case 'unpacking':
-      return pickLang(lang, 'UNPACKING FILES...', 'DOSYALAR ACILIYOR...');
+      return pickLang(lang, 'unpacking', 'açılıyor');
     case 'registering':
-      return pickLang(lang, 'ADDING TO MENU...', 'MENUYE EKLENIYOR...');
+      return pickLang(lang, 'adding to the menu', 'menüye ekleniyor');
   }
 }
 
@@ -70,12 +71,12 @@ export function startStoreDownload(os: RetroDeckOS, appId: OsAppId): ArcadeSound
     }
     const activeItem = getStoreCatalogItem(os.storeDownload.appId);
     const activeName = activeItem
-      ? pickLang(os.lang, activeItem.titleEn, activeItem.titleTr)
+      ? appName(activeItem.id, os.lang === 'tr')
       : os.storeDownload.appId.toUpperCase();
     os.smsBanner = pickLang(
       os.lang,
-      `WAIT: ${activeName} LOADING...`,
-      `BEKLE: ${activeName} YUKLENIYOR...`
+      `${activeName} is still loading`,
+      `${activeName} hâlâ yükleniyor`
     );
     os.smsBannerTimer = 2.0;
     return 'hit';
@@ -100,7 +101,7 @@ export function startStoreDownload(os: RetroDeckOS, appId: OsAppId): ArcadeSound
 export function cancelStoreDownload(os: RetroDeckOS) {
   if (!os.storeDownload) return;
   os.storeDownload = null;
-  os.smsBanner = pickLang(os.lang, '[X] DOWNLOAD CANCELLED', '[X] YUKLEME IPTAL EDILDI');
+  os.smsBanner = pickLang(os.lang, 'Download cancelled', 'Yükleme iptal edildi');
   os.smsBannerTimer = 2.0;
 }
 
@@ -118,8 +119,8 @@ export function uninstallStoreApp(os: RetroDeckOS, appId: OsAppId) {
     os.storeIdx = visible.length - 1;
   }
 
-  const label = getDesktopLabel(appId, appId.toUpperCase(), os.lang);
-  os.smsBanner = pickLang(os.lang, `[-] ${label} REMOVED`, `[-] ${label} KALDIRILDI`);
+  const label = appName(appId, os.lang === 'tr');
+  os.smsBanner = pickLang(os.lang, `${label} removed`, `${label} kaldırıldı`);
   os.smsBannerTimer = 2.4;
 }
 
@@ -179,11 +180,11 @@ export function tickStoreDownload(os: RetroDeckOS, dt: number) {
       os.installedStoreApps = [...os.installedStoreApps, installedId];
       saveInstalledStoreApps(os.installedStoreApps);
     }
-    const label = getDesktopLabel(installedId, installedId.toUpperCase(), os.lang);
+    const label = appName(installedId, os.lang === 'tr');
     os.smsBanner = pickLang(
       os.lang,
-      `✓ ${label} ADDED TO MENU!`,
-      `✓ ${label} MENUYE EKLENDI!`
+      `${label} is in the menu`,
+      `${label} menüye eklendi`
     );
     os.smsBannerTimer = 3.2;
     os.cb.onPlaySound?.('powerup');

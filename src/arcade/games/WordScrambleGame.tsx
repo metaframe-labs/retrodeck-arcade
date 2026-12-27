@@ -4,13 +4,13 @@ import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats } from '../ty
 import { RetroPalette } from '../../theme/palettes';
 
 const WORD_LIST = [
-  'NOKIA', 'RETRO', 'PIXEL', 'SNAKE', 'LASER', 'ROBOT', 'CYBER', 'SPACE',
+  'PRISM', 'RETRO', 'PIXEL', 'SNAKE', 'LASER', 'ROBOT', 'CYBER', 'SPACE',
   'TURBO', 'ORBIT', 'COMET', 'FLASH', 'QUEST', 'SWORD', 'MAGIC', 'LEVEL',
   'SCORE', 'BOARD', 'CLOCK', 'TRAIN', 'MUSIC', 'BRAIN', 'LOGIC', 'STORM',
 ];
 
 export class WordScrambleGame implements ArcadeGameInstance {
-  private targetWord = 'NOKIA';
+  private targetWord = 'PRISM';
   private pool: { ch: string; used: boolean }[] = [];
   private built: { ch: string; poolIdx: number }[] = [];
   private cursorIdx = 0;

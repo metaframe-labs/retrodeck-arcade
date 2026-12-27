@@ -2,10 +2,11 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const COLS = 40;
-const ROWS = 30;
-const CELL = 8; // 320x240 exact
+const rows = () => ARENA_H / CELL;
+const CELL = 8;
 
 interface Point {
   x: number;
@@ -62,12 +63,12 @@ export class TronCyclesGame implements ArcadeGameInstance {
   private startRound(): void {
     this.occupied.clear();
     this.px = 8;
-    this.py = 15;
+    this.py = Math.floor(rows() / 2);
     this.pDir = { x: 1, y: 0 };
     this.pTrail = [{ x: this.px, y: this.py }];
 
     this.cx = 31;
-    this.cy = 15;
+    this.cy = Math.floor(rows() / 2);
     this.cDir = { x: -1, y: 0 };
     this.cTrail = [{ x: this.cx, y: this.cy }];
 
@@ -79,7 +80,7 @@ export class TronCyclesGame implements ArcadeGameInstance {
   }
 
   private isBlocked(x: number, y: number): boolean {
-    if (x < 0 || x >= COLS || y < 0 || y >= ROWS) return true;
+    if (x < 0 || x >= COLS || y < 0 || y >= rows()) return true;
     return this.occupied.has(`${x},${y}`);
   }
 

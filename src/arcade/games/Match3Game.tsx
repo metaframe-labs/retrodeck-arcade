@@ -233,10 +233,10 @@ export class Match3Game implements ArcadeGameInstance {
         <View
           style={{
             position: 'absolute',
-            left: BX,
-            top: BY,
-            width: BOARD_SIZE,
-            height: BOARD_SIZE,
+            left: BX - 2,
+            top: BY - 2,
+            width: BOARD_SIZE + 4,
+            height: BOARD_SIZE + 4,
             borderWidth: 2,
             borderColor: pixelColor,
           }}

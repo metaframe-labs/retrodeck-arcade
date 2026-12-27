@@ -2,10 +2,10 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
-const GROUND_Y = 192;
+const groundY = () => 192 + (ARENA_H - 240) / 2;
 
 interface Obstacle {
   id: number;
@@ -18,7 +18,7 @@ interface Obstacle {
 
 export class DinoRunnerGame implements ArcadeGameInstance {
   private readonly dinoX = 42;
-  private dinoY = GROUND_Y; // feet Y
+  private dinoY = groundY(); // feet Y
   private dinoVy = 0;
   private isDucking = false;
   private isGrounded = true;
@@ -58,7 +58,7 @@ export class DinoRunnerGame implements ArcadeGameInstance {
   }
 
   public init(): void {
-    this.dinoY = GROUND_Y;
+    this.dinoY = groundY();
     this.dinoVy = 0;
     this.isDucking = false;
     this.isGrounded = true;
@@ -131,8 +131,8 @@ export class DinoRunnerGame implements ArcadeGameInstance {
     this.dinoVy += grav * dt;
     this.dinoY += this.dinoVy * dt;
 
-    if (this.dinoY >= GROUND_Y) {
-      this.dinoY = GROUND_Y;
+    if (this.dinoY >= groundY()) {
+      this.dinoY = groundY();
       this.dinoVy = 0;
       this.isGrounded = true;
     }
@@ -151,7 +151,7 @@ export class DinoRunnerGame implements ArcadeGameInstance {
           id: this.nextEntityId++,
           type: 'bird',
           x: ARENA_W + 20,
-          y: flyHigh ? GROUND_Y - 34 : GROUND_Y - 18,
+          y: flyHigh ? groundY() - 34 : groundY() - 18,
           w: 22,
           h: 12,
         });
@@ -160,7 +160,7 @@ export class DinoRunnerGame implements ArcadeGameInstance {
           id: this.nextEntityId++,
           type: 'cactus_small',
           x: ARENA_W + 20,
-          y: GROUND_Y - 20,
+          y: groundY() - 20,
           w: 12,
           h: 20,
         });
@@ -169,7 +169,7 @@ export class DinoRunnerGame implements ArcadeGameInstance {
           id: this.nextEntityId++,
           type: 'cactus_tall',
           x: ARENA_W + 20,
-          y: GROUND_Y - 28,
+          y: groundY() - 28,
           w: 14,
           h: 28,
         });
@@ -178,7 +178,7 @@ export class DinoRunnerGame implements ArcadeGameInstance {
           id: this.nextEntityId++,
           type: 'cactus_double',
           x: ARENA_W + 20,
-          y: GROUND_Y - 22,
+          y: groundY() - 22,
           w: 24,
           h: 22,
         });
@@ -243,7 +243,7 @@ export class DinoRunnerGame implements ArcadeGameInstance {
     return (
       <View style={StyleSheet.absoluteFill}>
         {/* Ground Horizon Line */}
-        <View style={[styles.groundLine, { top: GROUND_Y, backgroundColor: pixelColor }]} />
+        <View style={[styles.groundLine, { top: groundY(), backgroundColor: pixelColor }]} />
 
         {/* Desert Pebbles */}
         {pebbles.map((px, i) => (
@@ -252,7 +252,7 @@ export class DinoRunnerGame implements ArcadeGameInstance {
             style={{
               position: 'absolute',
               left: px,
-              top: GROUND_Y + 4 + (i % 3) * 3,
+              top: groundY() + 4 + (i % 3) * 3,
               width: i % 2 === 0 ? 6 : 3,
               height: 1.5,
               backgroundColor: pixelColor,

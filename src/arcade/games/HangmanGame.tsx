@@ -4,7 +4,7 @@ import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats } from '../ty
 import { RetroPalette } from '../../theme/palettes';
 
 const WORDS = [
-  'NOKIA', 'ARCADE', 'PIXEL', 'SNAKE', 'RETRO', 'TETRIS', 'GALAXY', 'LASER',
+  'ORANGE', 'ARCADE', 'PIXEL', 'SNAKE', 'RETRO', 'TETRIS', 'GALAXY', 'LASER',
   'CYBER', 'ROBOT', 'ROCKET', 'MATRIX', 'PLANET', 'TURBO', 'VECTOR', 'SIGNAL',
   'PUZZLE', 'KNIGHT', 'DRAGON', 'COMET', 'ORBIT', 'MEMORY', 'SCREEN', 'BUTTON',
 ];
@@ -13,7 +13,7 @@ const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const KB_COLS = 9;
 
 export class HangmanGame implements ArcadeGameInstance {
-  private word = 'NOKIA';
+  private word = 'ORANGE';
   private guessed = new Set<string>();
   private wrongCount = 0;
   private readonly maxWrong = 6;

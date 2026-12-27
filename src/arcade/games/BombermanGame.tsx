@@ -2,15 +2,16 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 const COLS = 15;
-const ROWS = 11;
-const TILE = 20; // 300x220 centered
+const TILE = 20; // 300 wide, centered
 const OX = 10;
-const OY = 10;
+/** Always odd, so the pillars meet the outer wall. */
+const rows = () => 2 * Math.floor((ARENA_H - 20) / 40) + 1;
+const offsetY = () => (ARENA_H - rows() * TILE) / 2;
 
 interface Bomb {
   id: number;
@@ -84,10 +85,10 @@ export class BombermanGame implements ArcadeGameInstance {
     this.px = 1;
     this.py = 1;
 
-    for (let r = 0; r < ROWS; r++) {
+    for (let r = 0; r < rows(); r++) {
       for (let c = 0; c < COLS; c++) {
         // Outer wall & checkerboard pillars
-        if (r === 0 || r === ROWS - 1 || c === 0 || c === COLS - 1 || (r % 2 === 0 && c % 2 === 0)) {
+        if (r === 0 || r === rows() - 1 || c === 0 || c === COLS - 1 || (r % 2 === 0 && c % 2 === 0)) {
           this.solids.add(`${c},${r}`);
         } else {
           // Keep top-left safe for player
@@ -106,7 +107,7 @@ export class BombermanGame implements ArcadeGameInstance {
     while (spawned < enemyCount && tries < 200) {
       tries++;
       const c = 3 + Math.floor(Math.random() * (COLS - 4));
-      const r = 3 + Math.floor(Math.random() * (ROWS - 4));
+      const r = 3 + Math.floor(Math.random() * (rows() - 4));
       const k = `${c},${r}`;
       if (!this.solids.has(k) && !this.crates.has(k)) {
         const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -328,7 +329,7 @@ export class BombermanGame implements ArcadeGameInstance {
               style={{
                 position: 'absolute',
                 left: OX + c * TILE,
-                top: OY + r * TILE,
+                top: offsetY() + r * TILE,
                 width: TILE - 1,
                 height: TILE - 1,
                 backgroundColor: pixelColor,
@@ -346,7 +347,7 @@ export class BombermanGame implements ArcadeGameInstance {
               style={{
                 position: 'absolute',
                 left: OX + c * TILE + 1,
-                top: OY + r * TILE + 1,
+                top: offsetY() + r * TILE + 1,
                 width: TILE - 3,
                 height: TILE - 3,
                 borderWidth: 1.5,
@@ -364,7 +365,7 @@ export class BombermanGame implements ArcadeGameInstance {
             style={{
               position: 'absolute',
               left: OX + b.c * TILE + 3,
-              top: OY + b.r * TILE + 3,
+              top: offsetY() + b.r * TILE + 3,
               width: TILE - 6,
               height: TILE - 6,
               borderRadius: (TILE - 6) / 2,
@@ -381,7 +382,7 @@ export class BombermanGame implements ArcadeGameInstance {
             style={{
               position: 'absolute',
               left: OX + f.c * TILE + 1,
-              top: OY + f.r * TILE + 1,
+              top: offsetY() + f.r * TILE + 1,
               width: TILE - 2,
               height: TILE - 2,
               backgroundColor: pixelColor,
@@ -398,7 +399,7 @@ export class BombermanGame implements ArcadeGameInstance {
             style={{
               position: 'absolute',
               left: OX + e.x * TILE + 3,
-              top: OY + e.y * TILE + 3,
+              top: offsetY() + e.y * TILE + 3,
               width: TILE - 6,
               height: TILE - 6,
               borderRadius: 4,
@@ -419,7 +420,7 @@ export class BombermanGame implements ArcadeGameInstance {
             style={{
               position: 'absolute',
               left: OX + this.px * TILE + 3,
-              top: OY + this.py * TILE + 2,
+              top: offsetY() + this.py * TILE + 2,
               width: TILE - 6,
               height: TILE - 4,
               alignItems: 'center',

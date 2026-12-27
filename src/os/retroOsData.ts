@@ -56,7 +56,7 @@ export const STARTUP_SOUND_OPTIONS: StartupSoundOption[] = [
   { id: 'xbox_360', name: 'XBOX 360 ORB', tagline: 'Green power ring resonance pulse' },
   { id: 'gameboy_dmg', name: 'NINTENDO GAME BOY', tagline: 'Iconic 1989 dual ping coin drop' },
   { id: 'sega_sonic', name: 'SEGA!', tagline: 'Genesis / Mega Drive vocal synth' },
-  { id: 'nokia_connecting', name: 'NOKIA 3310', tagline: 'Connecting People classic melody' },
+  { id: 'nokia_connecting', name: 'METAFRAME', tagline: 'Our own start tune' },
   { id: 'cyber_synth', name: 'CYBERPUNK VFD', tagline: 'Neon arpeggiator laser intro' },
   { id: 'pipboy_vault', name: 'PIP-BOY 3000', tagline: 'Vault-Tec Geiger & tube relay click' },
   { id: 'silent', name: 'SILENT / MUTE', tagline: 'Instant silent boot without chimes' },
@@ -68,13 +68,13 @@ export function isStartupSoundProLocked(id: StartupSoundId, isPro: boolean): boo
   return !isPro && !FREE_STARTUP_SOUNDS.includes(id);
 }
 
-export type DesktopMenuStyle = 'grid' | 'nokia' | 'list' | 'cards' | 'compact' | 'dock' | 'wheel' | 'grid5x2' | 'split' | 'nexus_os' | 'windows' | 'windows_7' | 'windows_8' | 'macos' | 'android' | 'psp_xmb' | 'xbox_blades' | 'cyberpunk' | 'wii_channels' | 'pipboy' | 'ipod_classic';
-export const DESKTOP_MENU_STYLES: DesktopMenuStyle[] = ['grid', 'nokia', 'list', 'cards', 'compact', 'dock', 'wheel', 'grid5x2', 'split', 'nexus_os', 'windows', 'windows_7', 'windows_8', 'macos', 'android', 'psp_xmb', 'xbox_blades', 'cyberpunk', 'wii_channels', 'pipboy', 'ipod_classic'];
+export type DesktopMenuStyle = 'cartridge' | 'grid' | 'nokia' | 'list' | 'cards' | 'compact' | 'dock' | 'wheel' | 'grid5x2' | 'split' | 'nexus_os' | 'windows' | 'windows_7' | 'windows_8' | 'macos' | 'android' | 'psp_xmb' | 'xbox_blades' | 'cyberpunk' | 'wii_channels' | 'pipboy' | 'ipod_classic';
+export const DESKTOP_MENU_STYLES: DesktopMenuStyle[] = ['cartridge', 'grid', 'nokia', 'list', 'cards', 'compact', 'dock', 'wheel', 'grid5x2', 'split', 'nexus_os', 'windows', 'windows_7', 'windows_8', 'macos', 'android', 'psp_xmb', 'xbox_blades', 'cyberpunk', 'wii_channels', 'pipboy', 'ipod_classic'];
 
 /** Desktop styles available without Pro. All others require Pro. */
 /** Desktop style gallery tabs: left/right switches category, up/down browses within it. */
 export const MENU_STYLE_CATEGORIES: { id: string; en: string; tr: string; styles: DesktopMenuStyle[] }[] = [
-  { id: 'basic', en: 'BASIC', tr: 'TEMEL', styles: ['grid', 'nokia', 'list', 'cards', 'compact', 'dock', 'wheel', 'grid5x2', 'split'] },
+  { id: 'basic', en: 'BASIC', tr: 'TEMEL', styles: ['cartridge', 'grid', 'nokia', 'list', 'cards', 'compact', 'dock', 'wheel', 'grid5x2', 'split'] },
   { id: 'windows', en: 'WINDOWS', tr: 'WINDOWS', styles: ['windows', 'windows_7', 'windows_8'] },
   { id: 'console', en: 'CONSOLE', tr: 'KONSOL', styles: ['psp_xmb', 'xbox_blades', 'wii_channels'] },
   { id: 'os', en: 'OS', tr: 'SISTEM', styles: ['macos', 'android', 'cyberpunk', 'nexus_os', 'ipod_classic', 'pipboy'] },
@@ -84,7 +84,7 @@ export function menuStyleCategoryIdx(style: DesktopMenuStyle): number {
   return i >= 0 ? i : 0;
 }
 
-export const FREE_MENU_STYLES: DesktopMenuStyle[] = ['grid', 'nokia', 'list', 'cards', 'compact', 'dock', 'wheel', 'grid5x2', 'split'];
+export const FREE_MENU_STYLES: DesktopMenuStyle[] = ['cartridge', 'grid', 'nokia', 'list', 'cards', 'compact', 'dock', 'wheel', 'grid5x2', 'split'];
 export function isMenuStyleProLocked(style: DesktopMenuStyle, isPro: boolean): boolean {
   return !isPro && !FREE_MENU_STYLES.includes(style);
 }
@@ -314,8 +314,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'MEDYA',
     titleEn: 'FM RADIO & STREAMS',
     titleTr: 'FM RADYO & YAYIN',
-    descEn: 'Live synthwave, lo-fi & retro internet radio stations.',
-    descTr: 'Canli synthwave, lo-fi ve retro internet radyo istasyonlari.',
+    descEn: 'Internet stations from SomaFM.',
+    descTr: 'SomaFM internet istasyonları.',
   },
   {
     id: 'ai',
@@ -326,8 +326,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'YZ',
     titleEn: 'AI CHAT MESSENGER',
     titleTr: 'AI SOHBET (CHAT)',
-    descEn: 'Smart retro AI assistant & custom personas.',
-    descTr: 'Akilli retro yapay zeka asistani ve ozel kisilikler.',
+    descEn: 'An assistant that answers and opens apps for you.',
+    descTr: 'Sorularını yanıtlayan, uygulama açan bir yardımcı.',
   },
   {
     id: 'wallpapers',
@@ -338,8 +338,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'SANAT',
     titleEn: 'WALLPAPER GALLERY',
     titleTr: 'DUVAR KAGIDI GALERISI',
-    descEn: 'Animated pixel wallpapers & custom desktop art.',
-    descTr: 'Animasyonlu piksel duvar kagitlari ve masaustu sanati.',
+    descEn: 'Pictures for the menu, or your own photo.',
+    descTr: 'Menü için resimler ya da kendi fotoğrafın.',
   },
   {
     id: 'j2me',
@@ -350,8 +350,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'EMUL',
     titleEn: 'J2ME JAR RUNNER',
     titleTr: 'J2ME JAR OYUNCU',
-    descEn: 'Run classic Java ME .jar mobile games on LCD.',
-    descTr: 'Klasik Java ME .jar mobil oyunlarini LCD de calistir.',
+    descEn: 'Plays old Java phone games from .jar files.',
+    descTr: 'Eski Java telefon oyunlarını .jar dosyasından açar.',
   },
   {
     id: 'wap',
@@ -362,8 +362,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'AG',
     titleEn: 'RETRO WAP BROWSER',
     titleTr: 'RETRO WAP TARAYICI',
-    descEn: 'Browse lightweight text web pages via WAP 1.1.',
-    descTr: 'WAP 1.1 ile hafif metin tabanli web sayfalarini gez.',
+    descEn: 'Reads web pages as plain text.',
+    descTr: 'Web sayfalarını düz yazı olarak açar.',
   },
   {
     id: 'synth',
@@ -374,8 +374,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'MEDYA',
     titleEn: 'RD COMPOSER',
     titleTr: 'RD BESTECI',
-    descEn: 'Compose & play Nokia 3310 ringtone melodies.',
-    descTr: 'Nokia 3310 zil sesleri ve kendi melodilerini bestele.',
+    descEn: 'Write ringtones note by note.',
+    descTr: 'Zil sesini nota nota kendin yaz.',
   },
   {
     id: 'paint',
@@ -386,8 +386,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'SANAT',
     titleEn: 'PIXEL PAINT STUDIO',
     titleTr: 'PIKSEL CIZIM',
-    descEn: '16x10 monochrome pixel art canvas & presets.',
-    descTr: '16x10 monokrom piksel cizim tuvali ve hazir eserler.',
+    descEn: 'A small sheet for pixel drawings.',
+    descTr: 'Piksel çizimler için küçük bir sayfa.',
   },
   {
     id: 'weather',
@@ -398,8 +398,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'ARAC',
     titleEn: 'LIVE WEATHER RADAR',
     titleTr: 'CANLI HAVA DURUMU',
-    descEn: 'Real-time temperature & 3-day city forecast.',
-    descTr: 'Gercek zamanli sicaklik ve 3 gunluk sehir tahmini.',
+    descEn: 'Now and the next three days, for any city.',
+    descTr: 'Her şehir için bugün ve sonraki üç gün.',
   },
   {
     id: 'notes',
@@ -410,8 +410,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'ARAC',
     titleEn: 'PIXEL NOTEPAD',
     titleTr: 'PIKSEL NOTLAR',
-    descEn: 'Persistent pocket memo pad for quick notes.',
-    descTr: 'Hizli notlar icin kalici cep not defteri.',
+    descEn: 'Short notes that stay on the device.',
+    descTr: 'Cihazda kalan kısa notlar.',
   },
   {
     id: 'term',
@@ -422,8 +422,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'SIS',
     titleEn: 'RDSH COMMAND SHELL',
     titleTr: 'RDSH KOMUT SATIRI',
-    descEn: 'Interactive retro terminal with OS & AI commands.',
-    descTr: 'OS ve AI komutlari calistiran interaktif terminal.',
+    descEn: 'Commands for the console, for the curious.',
+    descTr: 'Meraklısı için konsol komutları.',
   },
   {
     id: 'stats',
@@ -434,8 +434,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'SIS',
     titleEn: 'TASK MGR & SCORES',
     titleTr: 'GOREV YONETICISI',
-    descEn: 'View arcade high-score leaderboard & playtime.',
-    descTr: 'Arcade rekor tablosunu ve oyun istatistiklerini gor.',
+    descEn: 'Your best scores in every game.',
+    descTr: 'Bütün oyunlardaki en iyi skorların.',
   },
   {
     id: 'format',
@@ -446,8 +446,8 @@ export const STORE_CATALOG: StoreCatalogItem[] = [
     categoryTr: 'SIS',
     titleEn: 'FORMAT C: SIMULATOR',
     titleTr: 'FORMAT C: SIMULATOR',
-    descEn: 'Nostalgic Win98/XP CD & BIOS format simulator.',
-    descTr: 'Nostaljik Win98/XP CD ve BIOS format simulasyonu.',
+    descEn: 'Reinstall an old PC. Nothing real is erased.',
+    descTr: 'Eski bir bilgisayarı kur. Gerçekte hiçbir şey silinmez.',
   },
 ];
 
@@ -584,10 +584,10 @@ export interface PixelNoteItem {
 }
 
 export const DEFAULT_NOTES: PixelNoteItem[] = [
-  { id: '1', text: 'DIAL *#7370# OR *#0000# IN PHONE!', ts: 'SECRET' },
-  { id: '2', text: 'SHELL: format c:, winxp, win98, livesms', ts: 'SHELL' },
-  { id: '3', text: 'TAP WALLS SCREEN FOR PURE FULLSCREEN!', ts: 'TIP' },
-  { id: '4', text: 'SETUP -> MENU STYLE: NOKIA / GRID / CARDS', ts: 'TIP' },
+  { id: '1', text: 'Dial *#7370# or *#0000# on the phone', ts: '1' },
+  { id: '2', text: 'Terminal knows format c:, winxp and win98', ts: '2' },
+  { id: '3', text: 'Tap a picture to see it full screen', ts: '3' },
+  { id: '4', text: 'The menu style is in Settings', ts: '4' },
 ];
 
 export const WAP_BOOKMARKS = [
@@ -595,7 +595,7 @@ export const WAP_BOOKMARKS = [
   'retro://secrets',
   'https://news.ycombinator.com/',
   'https://lite.cnn.com/',
-  'https://en.m.wikipedia.org/wiki/Nokia_3310',
+  'https://en.m.wikipedia.org/wiki/Handheld_game_console',
   'https://github.com/neurodivergent-dev',
 ];
 
@@ -1598,11 +1598,11 @@ export const LIVE_SMS_PERSONAS_BY_LANG: Record<RetroLang, LiveSmsPersona[]> = {
     },
     {
       id: 'pizza_ad',
-      sender: 'PIZZA-3310',
+      sender: 'PIZZA-RD',
       tag: 'DEAL',
       instruction:
         'You are a retro pizza shop. Write a complete English promo SMS for a Buy 1 Medium Pizza Get 1 Free deal today with a promo code and ending with Stop:B014.',
-      fallback: 'PIZZA-3310: Today only BUY 1 medium pizza GET 1 FREE! Code: RETRO26 Stop:B014',
+      fallback: 'PIZZA-RD: Today only BUY 1 medium pizza GET 1 FREE! Code: RETRO26 Stop:B014',
     },
     {
       id: 'bank_ad',
@@ -1673,7 +1673,7 @@ export const LIVE_SMS_PERSONAS_BY_LANG: Record<RetroLang, LiveSmsPersona[]> = {
     {
       id: 'patron',
       sender: 'SELIM BEY',
-      tag: 'IS',
+      tag: 'İŞ',
       instruction:
         'Sen is yerindeki yogun mudur Selim Beysin. Toplantiyi, musteri gorusmesini veya sunum dosyasini kisa ve net sekilde sor.',
       replyInstruction:
@@ -1708,10 +1708,10 @@ export const LIVE_SMS_PERSONAS_BY_LANG: Record<RetroLang, LiveSmsPersona[]> = {
     },
     {
       id: 'pizza_ad',
-      sender: 'PIZZA-3310',
+      sender: 'PIZZA-RD',
       tag: 'KAMPANYA',
       instruction: 'Sen bir pizzacisin. Bugune ozel 1 orta boy pizza alana ikincisinin bedava oldugunu ve indirim kodunu soyleyen eksiksiz bir kampanya SMSi yaz.',
-      fallback: 'PIZZA-3310: Bugune ozel 1 orta boy pizza alana 2.si BEDAVA! Kod: RETRO26 Ret:B014',
+      fallback: 'PIZZA-RD: Bugune ozel 1 orta boy pizza alana 2.si BEDAVA! Kod: RETRO26 Ret:B014',
     },
     {
       id: 'bank_ad',
@@ -1723,7 +1723,7 @@ export const LIVE_SMS_PERSONAS_BY_LANG: Record<RetroLang, LiveSmsPersona[]> = {
     {
       id: 'market_ad',
       sender: 'PIXEL-MALL',
-      tag: 'INDIRIM',
+      tag: 'İNDİRİM',
       instruction: 'Sen bir magazasın. Hafta sonuna ozel secili urunlerde %40 indirim veya 3 AL 2 ODE firsatini duyuran eksiksiz bir reklam SMSi yaz.',
       fallback: 'PIXEL-MALL: Hafta sonuna ozel tum urunlerde 3 AL 2 ODE basladi! Ret:B042',
     },
@@ -1748,23 +1748,23 @@ export const DEFAULT_CONTACTS_BY_LANG: Record<RetroLang, RetroContact[]> = {
     { id: 'c_patron', name: 'MR. CARTER', number: '+1 415-555-0188', tag: 'WORK', personaId: 'patron' },
     { id: 'c_flort', name: '+1 415 *** 18', number: '+1 415-555-0118', tag: 'VIP', personaId: 'flort' },
     { id: 'c_kurye', name: 'JET-EXPRESS', number: '444-5380', tag: 'DELIVERY', personaId: 'kurye' },
-    { id: 'c_pizza', name: 'PIZZA-3310', number: '444-3310', tag: 'DEAL', personaId: 'pizza_ad' },
+    { id: 'c_pizza', name: 'PIZZA-RD', number: '444-0101', tag: 'DEAL', personaId: 'pizza_ad' },
     { id: 'c_cell', name: 'RD-CELL', number: '532-0000', tag: 'CARRIER', personaId: 'operator_ad' },
     { id: 'c_bank', name: 'RD-BANK', number: '444-2265', tag: 'FINANCE', personaId: 'bank_ad' },
     { id: 'c_mall', name: 'PIXEL-MALL', number: '444-7493', tag: 'SALE', personaId: 'market_ad' },
-    { id: 'c_vip', name: 'RETRODECK VIP', number: '*#3310#', tag: 'SERVICE' },
+    { id: 'c_vip', name: 'RETRODECK VIP', number: '*#0101#', tag: 'SERVICE' },
   ],
   tr: [
-    { id: 'c_kanka', name: 'MERT (KANKA)', number: '0532 555 01 42', tag: 'ARKADAS', personaId: 'kanka' },
-    { id: 'c_anne', name: 'ANNEM', number: '0532 555 01 01', tag: 'AILE', personaId: 'anne' },
-    { id: 'c_patron', name: 'SELIM BEY', number: '0532 555 01 88', tag: 'IS', personaId: 'patron' },
-    { id: 'c_flort', name: '+90 532 *** 18', number: '0532 555 01 18', tag: 'OZEL', personaId: 'flort' },
+    { id: 'c_kanka', name: 'MERT (KANKA)', number: '0532 555 01 42', tag: 'ARKADAŞ', personaId: 'kanka' },
+    { id: 'c_anne', name: 'ANNEM', number: '0532 555 01 01', tag: 'AİLE', personaId: 'anne' },
+    { id: 'c_patron', name: 'SELIM BEY', number: '0532 555 01 88', tag: 'İŞ', personaId: 'patron' },
+    { id: 'c_flort', name: '+90 532 *** 18', number: '0532 555 01 18', tag: 'ÖZEL', personaId: 'flort' },
     { id: 'c_kurye', name: 'JET-KARGO', number: '444 53 80', tag: 'KARGO', personaId: 'kurye' },
-    { id: 'c_pizza', name: 'PIZZA-3310', number: '444 33 10', tag: 'KAMPANYA', personaId: 'pizza_ad' },
-    { id: 'c_cell', name: 'RD-CELL', number: '532 00 00', tag: 'OPERATOR', personaId: 'operator_ad' },
-    { id: 'c_bank', name: 'RD-BANK', number: '444 22 65', tag: 'FINANS', personaId: 'bank_ad' },
-    { id: 'c_mall', name: 'PIXEL-MALL', number: '444 74 93', tag: 'INDIRIM', personaId: 'market_ad' },
-    { id: 'c_vip', name: 'RETRODECK VIP', number: '*#3310#', tag: 'SERVIS' },
+    { id: 'c_pizza', name: 'PIZZA-RD', number: '444 01 01', tag: 'KAMPANYA', personaId: 'pizza_ad' },
+    { id: 'c_cell', name: 'RD-CELL', number: '532 00 00', tag: 'OPERATÖR', personaId: 'operator_ad' },
+    { id: 'c_bank', name: 'RD-BANK', number: '444 22 65', tag: 'FİNANS', personaId: 'bank_ad' },
+    { id: 'c_mall', name: 'PIXEL-MALL', number: '444 74 93', tag: 'İNDİRİM', personaId: 'market_ad' },
+    { id: 'c_vip', name: 'RETRODECK VIP', number: '*#0101#', tag: 'SERVİS' },
   ],
 };
 
@@ -1973,7 +1973,7 @@ export const INITIAL_PIC_MESSAGES: NokiaPicSms[] = [
   {
     sender: 'CYBER-COOL',
     title: 'DEAL WITH IT',
-    text: 'TOO COOL FOR SMARTPHONES! SENT FROM MY 3310 B-)',
+    text: 'TOO COOL FOR SMARTPHONES! SENT FROM MY RETRODECK B-)',
     artKey: 'COOL',
   },
   {
@@ -1983,9 +1983,9 @@ export const INITIAL_PIC_MESSAGES: NokiaPicSms[] = [
     artKey: 'WINK',
   },
   {
-    sender: 'NOKIA-LOVE',
+    sender: 'PIXEL-LOVE',
     title: 'PIXEL HEART',
-    text: 'MY LOVE LASTS LONGER THAN A 3310 BATTERY!',
+    text: 'MY LOVE LASTS LONGER THAN MY BATTERY!',
     artKey: 'HEART',
   },
   {
@@ -1995,7 +1995,7 @@ export const INITIAL_PIC_MESSAGES: NokiaPicSms[] = [
     artKey: 'SAD',
   },
   {
-    sender: 'KITTY-3310',
+    sender: 'KITTY-RD',
     title: 'MEOW =^.^=',
     text: 'MEOW! JUST CHILLING AT HOME, WHAT ARE U UP TO?',
     artKey: 'CAT',
@@ -2015,11 +2015,11 @@ export const INITIAL_PIC_MESSAGES: NokiaPicSms[] = [
   {
     sender: 'DJ-COMPOSER',
     title: 'NEW RINGTONE',
-    text: 'JUST COMPOSED A NEW 8-BIT BANGER ON MY 3310!',
+    text: 'JUST COMPOSED A NEW 8-BIT BANGER ON MY RETRODECK!',
     artKey: 'MUSIC',
   },
   {
-    sender: 'PARTY-3310',
+    sender: 'PARTY-RD',
     title: 'BIRTHDAY',
     text: 'HAPPY BIRTHDAY! (THIS PICTURE SMS COST 2 CREDITS)',
     artKey: 'CAKE',
@@ -2066,12 +2066,12 @@ export interface NokiaSong {
 
 export const NOKIA_SONGS: NokiaSong[] = [
   {
-    title: 'NOKIA TUNE',
+    title: 'METAFRAME',
     bpm: 180,
-    notes: '8e2 8d2 4f#1 4g#1 8c#2 8b1 4d1 4e1 8b1 8a1 4c#1 4e1 2a1',
+    notes: '8a1 8c#2 8e2 4f#2 8e2 4c#2 8b1 8c#2 4e1 8f#1 8g#1 2a1',
   },
   {
-    title: 'KICK RING 3310',
+    title: 'KICK RING',
     bpm: 185,
     notes: '16a1 16c2 8e2 16a1 16c2 8e2 16g1 16b1 8d2 16e2 16d2 16c2 16b1 4a1',
   },
@@ -2091,7 +2091,7 @@ export const NOKIA_SONGS: NokiaSong[] = [
     notes: '8b2 16d3 16b2 8f#2 16b2 16f#2 8d2 16f#2 16d2 4b1 8d2 8f#2 8b2 8f#2 4b2',
   },
   {
-    title: 'VALKYRIES 3310',
+    title: 'VALKYRIES',
     bpm: 145,
     notes: '8b1 16f#1 8b1 4d2 4b1 8d2 16b1 8d2 4f#2 4d2 8f#2 16d2 8f#2 2a2',
   },
@@ -2101,7 +2101,7 @@ export const NOKIA_SONGS: NokiaSong[] = [
     notes: '16e1 16e1 8e1 16e1 16e1 8e1 16e1 16g1 8c1 16d1 4e1 16f1 16f1 8f1 16e1 16d1 8e1 8c1',
   },
   {
-    title: 'CITY BIRD 3310',
+    title: 'CITY BIRD',
     bpm: 220,
     notes: '32e3 32g3 32e3 32g3 16c3 8- 32d3 32f3 32d3 32f3 16b2 8- 16c3 16e3 8g3',
   },
@@ -2111,7 +2111,7 @@ export const NOKIA_SONGS: NokiaSong[] = [
     notes: '8a1 8- 16c2 8d2 8d#2 8e2 8c2 8a1 8g1 8a1 4c2 4a1',
   },
   {
-    title: 'TETRIS 3310',
+    title: 'TETRIS',
     bpm: 160,
     notes: '4e2 8b1 8c2 4d2 8c2 8b1 4a1 8a1 8c2 4e2 8d2 8c2 4b1 8c2 4d2 4e2 4c2 4a1 2a1',
   },
@@ -2126,12 +2126,12 @@ export const NOKIA_SONGS: NokiaSong[] = [
     notes: '4g1 4g1 4g1 8d#1. 16a#1 4g1 8d#1. 16a#1 2g1 4d2 4d2 4d2 8d#2. 16a#1 4f#1 8d#1. 16a#1 2g1',
   },
   {
-    title: 'AXEL F 3310',
+    title: 'AXEL F',
     bpm: 145,
     notes: '4f1 8g#1. 16f1 16f1 8a#1 8f1 8d#1 4f1 8c2. 16f1 16f1 8c#2 8c2 8g#1 8f1 8c2 8f2 16f1 8d#1 16d#1 8c1 8g1 2f1',
   },
   {
-    title: 'MISSION 3310',
+    title: 'MISSION',
     bpm: 170,
     notes: '8g1 8- 8g1 8- 8a#1 8c2 8g1 8- 8g1 8- 8f1 8f#1 4g1',
   },
@@ -2141,7 +2141,7 @@ export const NOKIA_SONGS: NokiaSong[] = [
     notes: '16b1 16b2 16f#2 16d#2 32b2 16f#2 8d#2 16c2 16c3 16g2 16e2 32c3 16g2 8e2',
   },
   {
-    title: 'CUSTOM 3310',
+    title: 'CUSTOM',
     bpm: 160,
     notes: '8c1 8d1 8e1 8f1 8g1 8a1 8b1 4c2',
   },
@@ -2213,10 +2213,10 @@ export const TERM_PRESETS = [
   'free -k',
   'top',
   'uname -a',
-  'play nokia',
+  'play metaframe',
   'open snake',
   'randgame',
-  'ai hello 3310',
+  'ai hello',
   'pro',
   'resetpro',
   'wallpaper tokyo',

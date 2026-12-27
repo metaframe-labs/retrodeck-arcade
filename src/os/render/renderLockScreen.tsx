@@ -2,9 +2,11 @@ import React from 'react';
 import { Image, Platform, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { pickLang, tOs } from '../../i18n/retroI18n';
+import { FONT } from '../../hardware/colors';
+import { APP_ICONS } from '../../hardware/carts';
 import { hexWithAlpha, NOKIA_OPERATORS, NOKIA_PROFILES } from '../retroOsData';
 import { styles } from '../retroOsStyles';
-import { renderAnalogDial, renderStatusLeft, renderStatusRight } from './renderCoreApps';
+import { renderAnalogDial } from './renderCoreApps';
 import { getWinVariant, isWinUiActive, WinVariant } from './winChromeHelper';
 import type { RetroDeckOS } from '../RetroDeckOS';
 
@@ -22,7 +24,7 @@ type LockScreenKind =
   | 'cyberpunk'
   | 'pipboy'
   | 'console'
-  | 'nokia';
+  | 'clock';
 
 interface LockClockInfo {
   hh: string;
@@ -51,6 +53,8 @@ function getLockClockInfo(os: RetroDeckOS): LockClockInfo {
 
 function resolveLockKind(os: RetroDeckOS): LockScreenKind {
   const pal = os.cb.getPaletteId?.() ?? '';
+  // The cartridge home brings its own lock in every theme; the theme only colours it.
+  if (os.menuStyle === 'cartridge' && !os.postFormatWinStyle) return 'clock';
   if (os.menuStyle === 'nexus_os' || pal === 'nexus_holo') return 'nexus';
   if (isWinUiActive(os) || pal.startsWith('windows_')) return getWinVariant(os);
   if (
@@ -73,10 +77,10 @@ function resolveLockKind(os: RetroDeckOS): LockScreenKind {
   ) {
     return 'console';
   }
-  return 'nokia';
+  return 'clock';
 }
 
-function handleLockInteraction(os: RetroDeckOS) {
+export function handleLockInteraction(os: RetroDeckOS) {
   os.idleTimer = 0;
   if (!os.unlockStage) {
     os.unlockStage = true;
@@ -1035,92 +1039,56 @@ function renderConsoleLock(
   );
 }
 
-/** 6. CLASSIC NOKIA 3310 KEYGUARD & FLOATING CLOCK SCREENSAVER */
-function renderNokiaLock(
+const LOCK_DAYS = {
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
+};
+const LOCK_MONTHS = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+};
+
+/** 6. The console's own lock: the whole screen is a clock. */
+function renderClockLock(
   os: RetroDeckOS,
   fg: string,
   bg: string,
   clk: LockClockInfo
 ): React.ReactNode {
-  const lockWall = os.getActiveWallpaper();
-  const driftY = Math.round(Math.sin(os.uptime * 1.1) * 14);
-
+  const d = new Date();
+  const lang = os.lang === 'tr' ? 'tr' : 'en';
+  const date = `${d.getDate()} ${LOCK_MONTHS[lang][d.getMonth()]} ${LOCK_DAYS[lang][d.getDay()]}`;
   return (
-    <View style={[styles.container, { backgroundColor: bg }]}>
-      {renderLockWallpaper(os, bg, 0.32, 20, 18)}
-      <View style={[styles.osBar, { borderBottomColor: fg, backgroundColor: fg }]}>
-        {renderStatusLeft(os, bg)}
-        <Text style={[styles.osBarTxt, { color: bg }]}>[KEYGUARD]</Text>
-        {renderStatusRight(os, bg)}
-      </View>
-
-      <Pressable
-        onPress={() => handleLockInteraction(os)}
-        style={[styles.centerBox, { transform: [{ translateY: driftY }] }]}
-      >
+    <Pressable onPress={() => handleLockInteraction(os)} style={[styles.container, { backgroundColor: bg }]}>
+      {renderLockWallpaper(os, bg, 0.7)}
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         {os.clockFace === 'analog' ? (
-          <View
-            style={[
-              styles.swBox,
-              {
-                borderColor: fg,
-                backgroundColor: lockWall ? hexWithAlpha(bg, 0.82) : 'transparent',
-                paddingHorizontal: 18,
-                paddingVertical: 8,
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 14,
-              },
-            ]}
-          >
-            {renderAnalogDial(fg, 76)}
-            <View style={{ alignItems: 'flex-start' }}>
-              <Text style={[styles.swLbl, { color: fg }]}>
-                {NOKIA_OPERATORS[os.operatorIdx]} // RD-OS
-              </Text>
-              <Text style={[styles.swTime, { color: fg, fontSize: 16, marginVertical: 2 }]}>
-                {clk.hh}:{clk.mm}:{clk.ss}
-              </Text>
-              <Text style={[styles.swLap, { color: fg }]}>
-                KEYGUARD ({NOKIA_PROFILES[os.profileIdx]})
-              </Text>
-            </View>
-          </View>
+          <View style={{ marginBottom: 8 }}>{renderAnalogDial(fg, 138)}</View>
         ) : (
-          <View
-            style={[
-              styles.swBox,
-              {
-                borderColor: fg,
-                backgroundColor: lockWall ? hexWithAlpha(bg, 0.82) : 'transparent',
-                paddingHorizontal: 22,
-                paddingVertical: 10,
-              },
-            ]}
-          >
-            <Text style={[styles.swLbl, { color: fg }]}>
-              {NOKIA_OPERATORS[os.operatorIdx]} // RD-OS
-            </Text>
-            <Text style={[styles.clockBig, { color: fg }]}>
-              {clk.hh}:{clk.mm}:{clk.ss}
-            </Text>
-            <Text style={[styles.swLap, { color: fg }]}>
-              KEYGUARD LOCKED ({NOKIA_PROFILES[os.profileIdx]})
-            </Text>
-          </View>
+          <Text allowFontScaling={false} numberOfLines={1} style={{ fontFamily: FONT.lcd, fontSize: 104, lineHeight: 116, letterSpacing: -5, color: fg }}>
+            {clk.hh}:{clk.mm}
+          </Text>
         )}
-
-        <View style={{ marginTop: 8 }}>
-          {renderLockSmsBadge(os, fg, bg)}
-        </View>
-      </Pressable>
-
-      <View style={[styles.osFooter, { borderTopColor: fg, backgroundColor: os.unlockStage ? fg : 'transparent' }]}>
-        <Text style={[styles.footerTxt, { color: os.unlockStage ? bg : fg }]}>
-          {os.unlockStage ? tOs('unlockNow', os.lang) : tOs('unlockPrompt', os.lang)}
+        <Text allowFontScaling={false} numberOfLines={1} style={{ fontFamily: FONT.lcd, fontSize: 20, lineHeight: 25, letterSpacing: -0.5, color: fg }}>
+          {date}
+        </Text>
+        <Text
+          allowFontScaling={false}
+          style={{
+            marginTop: 12, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 15, overflow: 'hidden', fontFamily: FONT.lcd, fontSize: 16, lineHeight: 20,
+            color: os.unlockStage ? bg : fg, backgroundColor: os.unlockStage ? fg : 'transparent',
+          }}
+        >
+          {os.unlockStage ? pickLang(os.lang, 'Once more', 'Bir kez daha') : pickLang(os.lang, 'Press A twice', "A'ya iki kez bas")}
         </Text>
       </View>
-    </View>
+      {os.unreadSmsCount > 0 ? (
+        <View style={{ position: 'absolute', right: 8, top: 6, flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+          <Image source={APP_ICONS.sms} style={{ width: 24, height: 24, tintColor: fg }} fadeDuration={0} />
+          <Text allowFontScaling={false} style={{ fontFamily: FONT.lcd, fontSize: 17, color: fg }}>{os.unreadSmsCount}</Text>
+        </View>
+      ) : null}
+    </Pressable>
   );
 }
 
@@ -1145,5 +1113,5 @@ export function renderLockScreen(os: RetroDeckOS, fg: string, bg: string): React
   ) {
     return renderWinLock(os, bg, kind, clk);
   }
-  return renderNokiaLock(os, fg, bg, clk);
+  return renderClockLock(os, fg, bg, clk);
 }

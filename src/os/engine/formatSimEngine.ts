@@ -1,6 +1,6 @@
 import { ArcadeSound } from '../../arcade/types';
 import { RetroAudioEngine } from '../../audio/RetroAudioEngine';
-import { pickLang, RetroLang } from '../../i18n/retroI18n';
+import { pickLang, RetroLang, tOs } from '../../i18n/retroI18n';
 import { RetroPalette } from '../../theme/palettes';
 import type { RetroDeckOS } from '../RetroDeckOS';
 
@@ -110,22 +110,22 @@ export function getFormatPresets(lang: RetroLang): FormatPresetMeta[] {
   return [
     {
       id: 'win98_cd',
-      title: pickLang(lang, 'WIN 98 SE FORMAT CD', 'WIN 98 SE FORMAT CD'),
-      subtitle: pickLang(lang, 'Teal Desktop + Driver Pack', ' Klasik Yesil Masaustu + Driver'),
-      badge: 'W98',
+      title: pickLang(lang, 'Windows 98 SE', 'Windows 98 SE'),
+      subtitle: pickLang(lang, 'The teal desktop and a box of drivers', 'Yeşil masaüstü ve bir kutu sürücü'),
+      badge: 'CD',
       winStyle: 'win98',
     },
     {
       id: 'winxp_cd',
-      title: pickLang(lang, 'WIN XP SP3 LUNA CD', 'WIN XP SP3 KATILIMSIZ CD'),
-      subtitle: pickLang(lang, 'Luna Blue + Bliss + Winamp', 'Mavi Gorev Cubugu + Winamp'),
-      badge: 'XP',
+      title: pickLang(lang, 'Windows XP SP3', 'Windows XP SP3'),
+      subtitle: pickLang(lang, 'The blue taskbar, the green hill and Winamp', 'Mavi görev çubuğu, yeşil tepe ve Winamp'),
+      badge: 'CD',
       winStyle: 'winxp',
     },
     {
       id: 'nokia_7370',
-      title: pickLang(lang, 'DOS C: / NOKIA *#7370#', 'DOS C: / NOKIA *#7370#'),
-      subtitle: pickLang(lang, 'Code 12345 + Sector Wipe', 'Kod 12345 + Bad Sector Silme'),
+      title: pickLang(lang, '*#7370#', '*#7370#'),
+      subtitle: pickLang(lang, 'Dialled on a phone, code 12345', 'Telefondan tuşlanır, kod 12345'),
       badge: 'DOS',
       winStyle: 'win98',
     },
@@ -139,38 +139,38 @@ export function getWipeLogLines(state: FormatSimState, lang: RetroLang): string[
   const homeworkLine = state.backupHomework
     ? pickLang(
         lang,
-        'COPY C:\\HOMEWORK_8GB -> D:\\ [SAFE!]',
-        'YEDEK C:\\ODEVLER_8GB -> D:\\ [KURTARILDI!]'
+        'Copying the homework to D:',
+        'Ödevler D sürücüsüne alınıyor'
       )
     : pickLang(
         lang,
-        'DEL C:\\HOMEWORK_8GB\\*.* [R.I.P.]',
-        'SILINDI C:\\ODEVLER_8GB\\*.* [ELVEDA]'
+        'Deleting the homework, all 8 GB',
+        'Ödevler siliniyor, 8 GB'
       );
 
   const pool =
     presetId === 'nokia_7370'
       ? [
-          pickLang(lang, 'AUTH NOKIA CODE [12345]... OK', 'GUVENLIK KODU [12345]... ONAYLANDI'),
-          pickLang(lang, 'ERASING NHM-5NX EEPROM BLOCK 01', 'SILINIYOR NHM-5NX EEPROM BLOK 01'),
+          pickLang(lang, 'Code 12345 accepted', 'Kod 12345 kabul edildi'),
+          pickLang(lang, 'Erasing memory block 01', 'Bellek bloğu 01 siliniyor'),
           homeworkLine,
-          pickLang(lang, 'CLEARING SNAKE II SRAM CACHE...', 'TEMIZLENIYOR YILAN II BELLEGI...'),
-          pickLang(lang, 'RESETTING T9 DICTIONARY & WAP...', 'SIFIRLANIYOR T9 SOZLUK & WAP...'),
+          pickLang(lang, 'Forgetting your Snake scores', 'Yılan skorların unutuluyor'),
+          pickLang(lang, 'Emptying the dictionary', 'Sözlük boşaltılıyor'),
           state.badSectorFixed
-            ? pickLang(lang, '0x3310 SMACKED -> RECOVERED!', '0x3310 KASAYA VURULDU -> DUZELDI!')
-            : pickLang(lang, 'VERIFYING 3310 FLASH SECTORS...', 'DOGRULANIYOR 3310 FLASH SEKTOR...'),
-          pickLang(lang, 'EEPROM WIPE 100% VERIFIED.', 'EEPROM FORMAT %100 TAMAMLANDI.'),
+            ? pickLang(lang, 'One hit and the sector works again', 'Bir tokat ve sektör düzeldi')
+            : pickLang(lang, 'Checking the sectors', 'Sektörler denetleniyor'),
+          pickLang(lang, 'Memory is empty', 'Bellek tertemiz'),
         ]
       : [
-          pickLang(lang, 'UNMOUNTING C:\\ FAT32 VOLUME...', 'AYRILIYOR C:\\ FAT32 SURUCUSU...'),
+          pickLang(lang, 'Letting go of drive C:', 'C sürücüsü ayrılıyor'),
           homeworkLine,
-          pickLang(lang, 'DEL C:\\WINAMP\\dj_kantik_club.mp3', 'SILINIYOR C:\\WINAMP\\dj_kantik.mp3'),
-          pickLang(lang, 'DEL C:\\SYSTEM32\\mirc32.exe', 'SILINIYOR C:\\MASAUSTU\\yeni_klasor(9)'),
-          pickLang(lang, 'DEL C:\\TEMP\\halflife_crossfire.bsp', 'SILINIYOR C:\\TEMP\\knight_patch.zip'),
+          pickLang(lang, 'Deleting club_mix_final2.mp3', 'dj_kantik.mp3 siliniyor'),
+          pickLang(lang, 'Deleting mirc32.exe', 'Yeni klasör (9) siliniyor'),
+          pickLang(lang, 'Deleting crossfire.bsp', 'knight_patch.zip siliniyor'),
           state.badSectorFixed
-            ? pickLang(lang, 'BAD SECTOR 0x3310 -> SMACKED OK!', 'BOZUK SEKTOR 0x3310 -> TOKATLADIK OK!')
-            : pickLang(lang, 'SCANNING CLUSTERS FOR BAD SECTORS', 'TARANIYOR DISK YUZEYI & SEKTORLER'),
-          pickLang(lang, 'WRITING NEW MASTER BOOT RECORD...', 'YAZILIYOR YENI MASTER BOOT RECORD...'),
+            ? pickLang(lang, 'One hit and the sector works again', 'Bir tokat ve sektör düzeldi')
+            : pickLang(lang, 'Looking for bad sectors', 'Bozuk sektör aranıyor'),
+          pickLang(lang, 'Writing a new boot record', 'Yeni açılış kaydı yazılıyor'),
         ];
 
   const count = Math.max(1, Math.min(pool.length, Math.ceil((pct / 100) * pool.length)));
@@ -178,11 +178,11 @@ export function getWipeLogLines(state: FormatSimState, lang: RetroLang): string[
 }
 
 export function getInstallEtaJoke(installPct: number, lang: RetroLang): string {
-  if (installPct < 18) return pickLang(lang, '39 MIN', '39 DK');
-  if (installPct < 38) return pickLang(lang, '148 MIN', '148 DK');
-  if (installPct < 58) return pickLang(lang, '3 SEC', '3 SN');
-  if (installPct < 84) return pickLang(lang, '39 MIN', '39 DK');
-  return pickLang(lang, '1 SEC', '1 SN');
+  if (installPct < 18) return pickLang(lang, '39 minutes', '39 dakika');
+  if (installPct < 38) return pickLang(lang, '148 minutes', '148 dakika');
+  if (installPct < 58) return pickLang(lang, '3 seconds', '3 saniye');
+  if (installPct < 84) return pickLang(lang, '39 minutes', '39 dakika');
+  return pickLang(lang, '1 second', '1 saniye');
 }
 
 const FULL_CD_KEY = 'FCKGW-RD800-3310X-VIP99';
@@ -199,13 +199,13 @@ export function getInstallDriverChecklist(
 ): { done: boolean; active: boolean; label: string }[] {
   const skinLabel =
     winStyle === 'winxp'
-      ? pickLang(lang, 'Luna XP Theme + Bliss Hills', 'XP Luna Mavi Tema + Yesil Tepe')
-      : pickLang(lang, 'Win98 Teal Desktop + 3D Gray', 'Win98 Turkuaz Masaustu + Baslat');
+      ? pickLang(lang, 'Blue taskbar, green hill', 'Mavi görev çubuğu, yeşil tepe')
+      : pickLang(lang, 'Teal desktop, grey windows', 'Yeşil masaüstü, gri pencereler');
   const items = [
     skinLabel,
-    pickLang(lang, 'SoundBlaster 16 + 3310 Synth', 'SoundBlaster 16 + Ses Karti'),
-    pickLang(lang, 'DirectX 9.0c + CRT Scanline', 'DirectX 9.0c + Ekran Karti'),
-    pickLang(lang, 'Winamp 2.91 + WinRAR (Trial)', 'Winamp + WinRAR (40 Gun Deneme)'),
+    pickLang(lang, 'SoundBlaster 16', 'SoundBlaster 16 ses kartı'),
+    pickLang(lang, 'DirectX 9.0c', 'DirectX 9.0c ve ekran kartı'),
+    pickLang(lang, 'Winamp and WinRAR trial', 'Winamp ve WinRAR deneme'),
   ];
   const thresholds = [22, 48, 74, 96];
   return items.map((label, idx) => {
@@ -216,9 +216,6 @@ export function getInstallDriverChecklist(
   });
 }
 
-export const NOKIA_STARTUP_MELODY_NOTES =
-  '8e2 8d2 4f#1 4g#1 8c#2 8b1 4d1 4e1 8b1 8a1 4c#1 4e1 2a1';
-export const NOKIA_STARTUP_MELODY_BPM = 180;
 export const WIN_ACTIVATION_MIN_GUARD_MS = 350;
 
 function clearPendingTechSmsTimer(os: RetroDeckOS) {
@@ -278,14 +275,14 @@ export function startPostFormatWinCountdownOnDesktopEntry(
     os.postFormatTechSmsTimeout = null;
     if (!os.postFormatWinStyle || os.postFormatWinActivationScreen) return;
     const lang = os.lang;
-    const sender = pickLang(lang, 'PC-TECH GUY', 'BILGISAYARCI');
+    const sender = pickLang(lang, 'PC guy', 'Bilgisayarcı');
     const osTag = chosenStyle === 'winxp' ? 'Windows XP Luna' : 'Windows 98 SE';
-    const hwNoteEn = savedHw ? 'Saved HOMEWORK_8GB to D:.' : 'R.I.P. your C: folders.';
-    const hwNoteTr = savedHw ? "ODEVLER_8GB D'ye yedeklendi." : "C'deki her sey uctu gecmis olsun.";
+    const hwNoteEn = savedHw ? 'Your homework is on D:.' : 'R.I.P. your C: folders.';
+    const hwNoteTr = savedHw ? "Ödevlerin D'de duruyor." : "C'deki her şey uçtu, geçmiş olsun.";
     const text = pickLang(
       lang,
-      `Bro fresh ${osTag} installed (45s crack trial :D)! ${hwNoteEn} Left ${screws} extra case screws on the desk, runs faster now!`,
-      `Kardesim ${osTag} kurdum cillop gibi oldu (45sn deneme crackli :D). ${hwNoteTr} Kasadan ${screws} vida artti ellemeyelim!`
+      `Bro, fresh ${osTag} installed (45 second trial :D)! ${hwNoteEn} Left ${screws} extra case screws on the desk, runs faster now!`,
+      `Kardeşim ${osTag} kurdum, cillop gibi oldu (45 saniyelik deneme :D). ${hwNoteTr} Kasadan ${screws} vida arttı, ellemeyelim!`
     );
 
     os.smsList.unshift({
@@ -296,11 +293,11 @@ export function startPostFormatWinCountdownOnDesktopEntry(
       isLivePersona: false,
       isSimulated: true,
       timestamp: os.formatClock(),
-      mood: pickLang(lang, 'FRESH OS', 'TERTEMIZ'),
+      mood: pickLang(lang, 'Fresh', 'Tertemiz'),
     });
     if (os.smsList.length > 25) os.smsList.pop();
     os.smsIdx = 0;
-    os.smsBanner = `✉ [SIM] ${sender} (${chosenStyle.toUpperCase()})`;
+    os.smsBanner = `${tOs('smsNewBanner', lang)}: ${sender}`;
     os.smsBannerTimer = 5.0;
     if (os.app !== 'sms' || os.keyLocked) {
       os.unreadSmsCount += 1;
@@ -387,7 +384,7 @@ export function dismissPostFormatWinActivation(
   os.cb.onRequestKeyboard?.(false);
 
   // Iconic Nokia Startup / Connecting People Melody!
-  RetroAudioEngine.playNokiaMelody(NOKIA_STARTUP_MELODY_NOTES, NOKIA_STARTUP_MELODY_BPM);
+  RetroAudioEngine.playStartupChime('nokia_connecting');
   return true;
 }
 

@@ -32,7 +32,7 @@ function getModuleTagline(os: RetroDeckOS, id: OsAppId): string {
         ? 'OTONOM SIM-SMS'
         : 'AUTONOMOUS SMS';
     case 'phone':
-      return '3310 DIALER';
+      return 'DIALER';
     case 'contacts':
       return `${os.getAllContacts().length} ${tr ? 'KISI' : 'ENTRIES'}`;
     case 'wallpapers':

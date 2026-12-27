@@ -1,45 +1,8 @@
+import { tidyName } from '../render/lcd/lcdText';
 import { getProviderEndpoint, getProviderMeta, saveBYOKConfig } from '../../services/byokAiService';
-import { RetroAudioEngine } from '../../audio/RetroAudioEngine';
-import { DEFAULT_CUSTOM_TUNES, NOKIA_SONGS, REAL_POSTCARDS, POSTCARD_STAMPS } from '../retroOsData';
-import { tKbd, tOs, type KeyboardStringKey } from '../../i18n/retroI18n';
+import { DEFAULT_CUSTOM_TUNES, NOKIA_SONGS } from '../retroOsData';
+import { tKbd, tOs } from '../../i18n/retroI18n';
 import type { RetroDeckOS } from '../RetroDeckOS';
-
-const APP_HINT_KEYS: Record<string, KeyboardStringKey> = {
-  boot: 'hintBoot',
-  desktop: 'hintDesktop',
-  arcade: 'hintArcade',
-  store: 'hintStore',
-  programs: 'hintPrograms',
-  radio: 'hintRadio',
-  wap: 'hintWap',
-  calc: 'hintCalc',
-  clock: 'hintClock',
-  synth: 'hintSynth',
-  phone: 'hintPhone',
-  contacts: 'hintContacts',
-  sms: 'hintSms',
-  profiles: 'hintProfiles',
-  paint: 'hintPaint',
-  weather: 'hintWeather',
-  notes: 'hintNotes',
-  stats: 'hintStats',
-  term: 'hintTerm',
-  setup: 'hintSetup',
-  wallpapers: 'hintWallpapers',
-  format: 'hintFormat',
-  themes: 'hintThemes',
-  pro: 'hintPro',
-};
-
-export function getControlsHintImpl(os: RetroDeckOS): string {
-  if (os.keyLocked) {
-    return tKbd(os.unlockStage ? 'hintLockedStage' : 'hintLocked', os.lang);
-  }
-  if (os.app === 'ai') {
-    return tKbd(os.aiTab === 'chat' ? 'hintAiChat' : 'hintAiByok', os.lang);
-  }
-  return tKbd(APP_HINT_KEYS[os.app] || 'hintDefault', os.lang);
-}
 
 export function getKeyboardBindingImpl(os: RetroDeckOS): {
   targetLabel: string;
@@ -92,7 +55,7 @@ export function getKeyboardBindingImpl(os: RetroDeckOS): {
     if (os.smsReplyTargetIdx !== null) {
       const target = os.smsList[os.smsReplyTargetIdx];
       return {
-        targetLabel: tKbd('lblSmsReply', { sender: target?.sender || 'SMS' }, L).slice(0, 14),
+        targetLabel: tKbd('lblSmsReply', { sender: tidyName(target?.sender || 'SMS') }, L).slice(0, 18),
         value: os.smsDraftText,
         placeholder: tKbd('phSmsReply', L),
         secure: false,
@@ -108,7 +71,7 @@ export function getKeyboardBindingImpl(os: RetroDeckOS): {
   if (os.app === 'contacts') {
     if (os.smsContactTarget) {
       return {
-        targetLabel: tKbd('lblSmsReply', { sender: os.smsContactTarget.name }, L).slice(0, 14),
+        targetLabel: tKbd('lblSmsReply', { sender: tidyName(os.smsContactTarget.name) }, L).slice(0, 18),
         value: os.smsDraftText,
         placeholder: tKbd('phSmsReply', L),
         secure: false,
@@ -286,7 +249,7 @@ export function submitKeyboardImpl(os: RetroDeckOS) {
       os.smsDraftText = '';
       os.smsReplyTargetIdx = null;
       if (replyText && target?.personaId) {
-        os.smsBanner = tOs('smsSentTo', { sender: target.sender }, os.lang);
+        os.smsBanner = tOs('smsSentTo', { sender: tidyName(target.sender) }, os.lang);
         os.smsBannerTimer = 3.0;
         os.cb.onPlaySound?.('score');
         os.triggerLivePersonaSms(target.personaId, replyText, undefined, target.text);
@@ -305,7 +268,7 @@ export function submitKeyboardImpl(os: RetroDeckOS) {
       os.smsDraftText = '';
       os.smsContactTarget = null;
       if (msgText) {
-        os.smsBanner = tOs('smsSentTo', { sender: target.name }, os.lang);
+        os.smsBanner = tOs('smsSentTo', { sender: tidyName(target.name) }, os.lang);
         os.smsBannerTimer = 3.0;
         os.cb.onPlaySound?.('score');
         if (target.personaId) {

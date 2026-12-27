@@ -9,9 +9,9 @@ import {
   Particle,
 } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 const CEILING_SPIKE_H = 12;
 const BALL_RADIUS = 6;
 const PLATFORM_GAP = 54; // Generous vertical breathing room between platforms
