@@ -1,389 +1,129 @@
-import React, { useState } from 'react';
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import React, { memo, useCallback, useRef, useState } from 'react';
+import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from '../i18n/retroI18n';
-import { isLightBackground } from '../theme/palettes';
+import { FONT, HardwareColors } from '../hardware/colors';
+import { Key } from '../hardware/Key';
 
 interface RetroKeyboardDeckProps {
-  accentColor: string;
-  accentTextColor?: string;
-  buttonBg?: string;
-  buttonBorder?: string;
+  colors: HardwareColors;
   value: string;
   placeholder?: string;
   targetLabel?: string;
   secure?: boolean;
   onChangeText: (next: string) => void;
   onSubmit: () => void;
-  onSwitchToGamepad: () => void;
 }
 
-const ROW_NUMS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
-const ROW_1 = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'];
-const ROW_2 = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'];
-const ROW_3 = ['z', 'x', 'c', 'v', 'b', 'n', 'm'];
-const ROW_SYM = ['-', '_', '.', '/', ':', '@', '?', '!'];
+const NUMS = [...'1234567890'];
+const SYMS = ['-', '_', '.', '/', ':', '@', '?', '!', '+', '='];
+const TOP = [...'qwertyuiop'];
+const HOME = [...'asdfghjkl'];
+const LOW = [...'zxcvbnm'];
 
-export const RetroKeyboardDeck: React.FC<RetroKeyboardDeckProps> = ({
-  accentColor,
-  accentTextColor = accentColor,
-  buttonBg = '#111927',
-  buttonBorder = '#263449',
-  value,
-  placeholder,
-  targetLabel,
-  secure = false,
-  onChangeText,
-  onSubmit,
-  onSwitchToGamepad,
-}) => {
-  const { tUi } = useTranslation();
-  const isLightDeck = isLightBackground(buttonBg);
-  const textColor = isLightDeck ? '#1E293B' : '#E2E8F0';
-  const mutedColor = isLightDeck ? '#526176' : '#94A3B8';
-  const accentInk = isLightDeck ? accentTextColor : accentColor;
-  const pressedBg = isLightDeck ? `${accentColor}24` : '#1E293B';
-  const sendInk = isLightDeck ? '#0F172A' : '#F8FAFC';
+const tap = () => {
+  if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+};
+
+const Caps = memo(function Caps({ colors: c, shift, symbols, onKey, onShift, onSymbols, onBackspace, onSend, sendLabel, spaceLabel }: {
+  colors: HardwareColors; shift: boolean; symbols: boolean; sendLabel: string; spaceLabel: string;
+  onKey: (ch: string) => void; onShift: () => void; onSymbols: () => void; onBackspace: () => void; onSend: () => void;
+}) {
+  const cap = (ch: string, dark = false) => {
+    const shown = shift ? ch.toUpperCase() : ch;
+    return <Key key={ch} style={styles.key} radius={7} size={18} color={dark ? c.key : c.main} ink={dark ? c.keyInk : c.mainInk} label={shown} onPressIn={tap} onPress={() => onKey(shown)} />;
+  };
+  const dark = { color: c.key, ink: c.keyInk, radius: 7, onPressIn: tap };
+  return (
+    <View collapsable={false} renderToHardwareTextureAndroid style={styles.caps}>
+      <View style={styles.row}>{(symbols ? SYMS : NUMS).map((k) => cap(k, true))}</View>
+      <View style={styles.row}>{TOP.map((k) => cap(k))}</View>
+      <View style={[styles.row, styles.home]}>{HOME.map((k) => cap(k))}</View>
+      <View style={styles.row}>
+        <Key style={styles.wide} {...dark} size={16} icon="arrow-up" accessibilityLabel="Shift" latched={shift} onPress={onShift} />
+        {LOW.map((k) => cap(k))}
+        <Key style={styles.wide} {...dark} size={16} icon="backspace" accessibilityLabel="Backspace" onPress={onBackspace} />
+      </View>
+      <View style={styles.row}>
+        <Key style={styles.wide} {...dark} size={16} label="#+=" latched={symbols} onPress={onSymbols} />
+        <Key style={styles.space} {...dark} size={15} label={spaceLabel} onPress={() => onKey(' ')} />
+        <Key style={styles.send} {...dark} size={16} label={sendLabel} onPress={onSend} />
+      </View>
+    </View>
+  );
+});
+
+export const RetroKeyboardDeck: React.FC<RetroKeyboardDeckProps> = (props) => {
+  const { colors: c, value, placeholder, targetLabel, secure = false, onChangeText, onSubmit } = props;
+  const { lang, tUi } = useTranslation();
   const [shift, setShift] = useState(false);
-  const [symMode, setSymMode] = useState(false);
-  const resolvedPlaceholder = placeholder ?? tUi('kbdPlaceholder');
-  const resolvedTargetLabel = targetLabel ?? tUi('kbdBuffer');
-
-  const tapHaptic = () => {
-    if (Platform.OS !== 'web') {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    }
-  };
-
-  const handleKey = (ch: string) => {
-    tapHaptic();
-    const out = shift ? ch.toUpperCase() : ch;
-    onChangeText(value + out);
-  };
-
-  const handleBackspace = () => {
-    tapHaptic();
-    if (value.length > 0) {
-      onChangeText(value.slice(0, -1));
-    }
-  };
-
-  const handleClear = () => {
-    tapHaptic();
-    onChangeText('');
-  };
-
-  const handleEnter = () => {
-    if (Platform.OS !== 'web') {
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    }
-    onSubmit();
-  };
+  const [symbols, setSymbols] = useState(false);
+  const live = useRef(props);
+  live.current = props;
+  // Fast typing can press two keys before the parent has redrawn, so the text is kept here too.
+  const text = useRef(value);
+  text.current = value;
+  const change = useCallback((next: string) => {
+    text.current = next;
+    live.current.onChangeText(next);
+  }, []);
+  const onKey = useCallback((ch: string) => change(text.current + ch), [change]);
+  const onBackspace = useCallback(() => {
+    if (text.current) change(text.current.slice(0, -1));
+  }, [change]);
+  const onSend = useCallback(() => live.current.onSubmit(), []);
+  const onShift = useCallback(() => setShift((s) => !s), []);
+  const onSymbols = useCallback(() => setSymbols((s) => !s), []);
 
   return (
-    <View style={styles.deckWrap}>
-      {/* Top Buffer Bar with Native Paste Support */}
-      <View style={[styles.bufferBar, { backgroundColor: buttonBg, borderColor: buttonBorder }]}>
-        <View style={[styles.targetTag, { backgroundColor: `${accentColor}22` }]}>
-          <Text style={[styles.targetTagTxt, { color: accentInk }]}>{resolvedTargetLabel}</Text>
-        </View>
+    <View style={styles.wrap}>
+      <View style={styles.field}>
+        <Text style={styles.target} numberOfLines={1}>{targetLabel ?? tUi('kbdBuffer')}</Text>
         <TextInput
           value={value}
           onChangeText={onChangeText}
-          placeholder={resolvedPlaceholder}
-          placeholderTextColor={mutedColor}
+          onSubmitEditing={onSubmit}
+          placeholder={placeholder ?? tUi('kbdPlaceholder')}
+          placeholderTextColor="#8C8C8C"
           secureTextEntry={secure}
           autoCapitalize="none"
           autoCorrect={false}
-          style={[styles.bufferInput, { color: textColor }]}
-          onSubmitEditing={handleEnter}
+          style={styles.input}
         />
-        {value.length > 0 && (
-          <Pressable onPress={handleClear} style={[styles.clrMiniBtn, { backgroundColor: buttonBg, borderColor: buttonBorder }]}>
-            <Text style={[styles.clrMiniTxt, { color: accentInk }]}>{tUi('kbdClr')}</Text>
-          </Pressable>
-        )}
+        {value.length > 0 ? (
+          <Text accessibilityRole="button" onPress={() => change('')} style={styles.clear}>{lang === 'tr' ? 'Sil' : 'Clear'}</Text>
+        ) : null}
       </View>
-
-      {/* Number / Symbol Row */}
-      <View style={styles.keyRow}>
-        {(symMode ? [...ROW_SYM, '+', '='] : ROW_NUMS).map((k) => (
-          <Pressable
-            key={k}
-            onPress={() => handleKey(k)}
-            style={({ pressed }) => [
-              styles.keyCap,
-              styles.numKeyCap,
-              { backgroundColor: buttonBg, borderColor: buttonBorder },
-              pressed && { borderColor: accentColor, backgroundColor: pressedBg },
-            ]}
-          >
-            <Text style={[styles.keyTxt, { color: accentInk }]}>{k}</Text>
-          </Pressable>
-        ))}
-      </View>
-
-      {/* QWERTY Row 1 */}
-      <View style={styles.keyRow}>
-        {ROW_1.map((k) => {
-          const disp = shift ? k.toUpperCase() : k;
-          return (
-            <Pressable
-              key={k}
-              onPress={() => handleKey(k)}
-              style={({ pressed }) => [
-                styles.keyCap,
-                { backgroundColor: buttonBg, borderColor: buttonBorder },
-                pressed && { borderColor: accentColor, backgroundColor: pressedBg },
-              ]}
-            >
-              <Text style={[styles.keyTxt, { color: textColor }]}>{disp}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-
-      {/* ASDF Row 2 */}
-      <View style={[styles.keyRow, { paddingHorizontal: 10 }]}>
-        {ROW_2.map((k) => {
-          const disp = shift ? k.toUpperCase() : k;
-          return (
-            <Pressable
-              key={k}
-              onPress={() => handleKey(k)}
-              style={({ pressed }) => [
-                styles.keyCap,
-                { backgroundColor: buttonBg, borderColor: buttonBorder },
-                pressed && { borderColor: accentColor, backgroundColor: pressedBg },
-              ]}
-            >
-              <Text style={[styles.keyTxt, { color: textColor }]}>{disp}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-
-      {/* ZXCV Row 3 + Shift + Backspace */}
-      <View style={styles.keyRow}>
-        <Pressable
-          onPress={() => {
-            tapHaptic();
-            setShift((s) => !s);
-          }}
-          style={[
-            styles.keyCap,
-            styles.wideKey,
-            { backgroundColor: buttonBg, borderColor: buttonBorder },
-            shift && { borderColor: accentColor, backgroundColor: `${accentColor}28` },
-          ]}
-        >
-          <Text style={[styles.keyTxt, { color: shift ? accentInk : textColor }]}>{tUi('kbdShift')}</Text>
-        </Pressable>
-
-        {ROW_3.map((k) => {
-          const disp = shift ? k.toUpperCase() : k;
-          return (
-            <Pressable
-              key={k}
-              onPress={() => handleKey(k)}
-              style={({ pressed }) => [
-                styles.keyCap,
-                { backgroundColor: buttonBg, borderColor: buttonBorder },
-                pressed && { borderColor: accentColor, backgroundColor: pressedBg },
-              ]}
-            >
-              <Text style={[styles.keyTxt, { color: textColor }]}>{disp}</Text>
-            </Pressable>
-          );
-        })}
-
-        <Pressable
-          onPress={handleBackspace}
-          style={({ pressed }) => [
-            styles.keyCap,
-            styles.wideKey,
-            { backgroundColor: buttonBg, borderColor: buttonBorder },
-            pressed && { borderColor: '#F43F5E', backgroundColor: pressedBg },
-          ]}
-        >
-          <Ionicons name="backspace-outline" size={15} color={isLightDeck ? '#B42318' : '#FDA4AF'} />
-        </Pressable>
-      </View>
-
-      {/* Bottom Function Row: PAD | SYM | SPACE | SEND */}
-      <View style={styles.keyRow}>
-        <Pressable
-          onPress={() => {
-            tapHaptic();
-            onSwitchToGamepad();
-          }}
-          style={[styles.keyCap, styles.fnKey, { backgroundColor: buttonBg, borderColor: `${accentColor}66` }]}
-        >
-          <Ionicons name="game-controller-outline" size={14} color={accentInk} />
-          <Text style={[styles.fnKeyTxt, { color: accentInk }]}>{tUi('kbdPad')}</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => {
-            tapHaptic();
-            setSymMode((s) => !s);
-          }}
-          style={[
-            styles.keyCap,
-            styles.fnKey,
-            { backgroundColor: buttonBg, borderColor: buttonBorder },
-            symMode && { borderColor: accentColor, backgroundColor: `${accentColor}22` },
-          ]}
-        >
-          <Text style={[styles.fnKeyTxt, { color: symMode ? accentInk : mutedColor }]}>{tUi('kbdSym')}</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => handleKey(' ')}
-          style={({ pressed }) => [
-            styles.keyCap,
-            styles.spaceKey,
-            { backgroundColor: buttonBg, borderColor: buttonBorder },
-            pressed && { borderColor: accentColor, backgroundColor: pressedBg },
-          ]}
-        >
-          <Text style={[styles.spaceTxt, { color: mutedColor }]}>{tUi('kbdSpace')}</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={handleEnter}
-          style={[styles.keyCap, styles.sendKey, { backgroundColor: accentColor, borderColor: accentColor }]}
-        >
-          <Text style={[styles.sendKeyTxt, { color: sendInk }]}>{tUi('kbdSend')}</Text>
-          <Ionicons name="return-down-back" size={15} color={sendInk} />
-        </Pressable>
-      </View>
+      <Caps
+        colors={c}
+        shift={shift}
+        symbols={symbols}
+        onKey={onKey}
+        onShift={onShift}
+        onSymbols={onSymbols}
+        onBackspace={onBackspace}
+        onSend={onSend}
+        sendLabel={lang === 'tr' ? 'Gönder' : 'Send'}
+        spaceLabel={lang === 'tr' ? 'Boşluk' : 'Space'}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  deckWrap: {
-    flex: 1,
-    width: '100%',
-    paddingHorizontal: 2,
-    paddingVertical: 2,
-    gap: 5,
-    justifyContent: 'space-between',
+  wrap: { flex: 1, gap: 6 },
+  field: {
+    flexDirection: 'row', alignItems: 'center', height: 40, borderRadius: 9, paddingHorizontal: 12, gap: 10, backgroundColor: '#141414',
+    boxShadow: 'inset 0 3px 5px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.16)',
   },
-  bufferBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#050911',
-    borderWidth: 1.5,
-    borderRadius: 8,
-    height: 36,
-    paddingHorizontal: 8,
-    marginBottom: 1,
-  },
-  targetTag: {
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: 4,
-    marginRight: 6,
-  },
-  targetTagTxt: {
-    fontSize: 9,
-    fontWeight: '900',
-    fontFamily: 'monospace',
-  },
-  bufferInput: {
-    flex: 1,
-    fontSize: 11,
-    fontFamily: 'monospace',
-    fontWeight: '700',
-    paddingVertical: 0,
-  },
-  clrMiniBtn: {
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    backgroundColor: '#1E293B',
-    borderRadius: 4,
-    marginLeft: 4,
-  },
-  clrMiniTxt: {
-    color: '#FDA4AF',
-    fontSize: 8.5,
-    fontWeight: '900',
-    fontFamily: 'monospace',
-  },
-  keyRow: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 4,
-  },
-  keyCap: {
-    flex: 1,
-    minHeight: 34,
-    backgroundColor: '#111927',
-    borderWidth: 1,
-    borderBottomWidth: 3,
-    borderColor: '#263449',
-    borderRadius: 7,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  numKeyCap: {
-    minHeight: 30,
-    backgroundColor: '#0B111C',
-  },
-  wideKey: {
-    flex: 1.45,
-    backgroundColor: '#162032',
-  },
-  fnKey: {
-    flex: 1.35,
-    flexDirection: 'row',
-    gap: 3,
-    backgroundColor: '#162032',
-  },
-  spaceKey: {
-    flex: 3.4,
-    backgroundColor: '#141E2E',
-  },
-  sendKey: {
-    flex: 1.75,
-    flexDirection: 'row',
-    gap: 4,
-    borderColor: 'transparent',
-  },
-  keyTxt: {
-    color: '#E2E8F0',
-    fontSize: 13.5,
-    fontWeight: '900',
-    fontFamily: 'monospace',
-  },
-  fnKeyTxt: {
-    color: '#94A3B8',
-    fontSize: 10,
-    fontWeight: '900',
-    fontFamily: 'monospace',
-  },
-  spaceTxt: {
-    color: '#64748B',
-    fontSize: 9.5,
-    fontWeight: '900',
-    fontFamily: 'monospace',
-    letterSpacing: 1.2,
-  },
-  sendKeyTxt: {
-    color: '#04100C',
-    fontSize: 11,
-    fontWeight: '900',
-    fontFamily: 'monospace',
-  },
+  target: { fontFamily: FONT.regular, fontSize: 13, color: '#A8A8A8', maxWidth: 110 },
+  input: { flex: 1, paddingVertical: 0, fontFamily: FONT.bold, fontSize: 16, color: '#FFFFFF' },
+  clear: { fontFamily: FONT.bold, fontSize: 14, color: '#FFFFFF', paddingVertical: 8 },
+  caps: { flex: 1, gap: 6, margin: -10, padding: 10 },
+  row: { flex: 1, flexDirection: 'row', gap: 4 },
+  home: { paddingHorizontal: 17 },
+  key: { flex: 1 },
+  wide: { flex: 1.5 },
+  space: { flex: 4 },
+  send: { flex: 2.4 },
 });

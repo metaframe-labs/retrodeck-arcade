@@ -16,15 +16,15 @@ export async function checkAndApplyOtaUpdate(lang: 'en' | 'tr'): Promise<OtaChec
     return {
       status: 'unavailable',
       message: isTr
-        ? 'OTA YALNIZCA RELEASE SURUMDE'
-        : 'OTA ONLY IN RELEASE BUILD',
+        ? 'Yalnız yayında'
+        : 'Release only',
     };
   }
 
   if (!Updates.isEnabled) {
     return {
       status: 'unavailable',
-      message: isTr ? 'OTA DEVRE DISI' : 'OTA DISABLED IN BUILD',
+      message: isTr ? 'Kapalı' : 'Off',
     };
   }
 
@@ -33,7 +33,7 @@ export async function checkAndApplyOtaUpdate(lang: 'en' | 'tr'): Promise<OtaChec
     if (!check.isAvailable) {
       return {
         status: 'up_to_date',
-        message: isTr ? 'SISTEM GUNCEL' : 'SYSTEM UP TO DATE',
+        message: isTr ? 'Güncel' : 'Up to date',
       };
     }
 
@@ -42,13 +42,13 @@ export async function checkAndApplyOtaUpdate(lang: 'en' | 'tr'): Promise<OtaChec
       await Updates.reloadAsync();
       return {
         status: 'updated',
-        message: isTr ? 'GUNCELLENDI, YENIDEN BASLATILIYOR' : 'UPDATED, RELOADING...',
+        message: isTr ? 'Güncellendi' : 'Updated',
       };
     }
 
     return {
       status: 'up_to_date',
-      message: isTr ? 'SISTEM GUNCEL' : 'SYSTEM UP TO DATE',
+      message: isTr ? 'Güncel' : 'Up to date',
     };
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);

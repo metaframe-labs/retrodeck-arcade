@@ -2,11 +2,11 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats, FloatText, Particle } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const GRID_COLS = 20;
-const GRID_ROWS = 15;
+const gridRows = () => ARENA_H / 16;
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 interface Point {
   x: number;
@@ -85,7 +85,7 @@ export class SnakeGame implements ArcadeGameInstance {
     let attempts = 0;
     while (attempts < 100) {
       const fx = Math.floor(Math.random() * (GRID_COLS - 2)) + 1;
-      const fy = Math.floor(Math.random() * (GRID_ROWS - 2)) + 1;
+      const fy = Math.floor(Math.random() * (gridRows() - 2)) + 1;
       const onSnake = this.snake.some((s) => s.x === fx && s.y === fy);
       const onBug = this.bug && this.bug.x === fx && this.bug.y === fy;
 
@@ -101,7 +101,7 @@ export class SnakeGame implements ArcadeGameInstance {
     let attempts = 0;
     while (attempts < 100) {
       const bx = Math.floor(Math.random() * (GRID_COLS - 2)) + 1;
-      const by = Math.floor(Math.random() * (GRID_ROWS - 2)) + 1;
+      const by = Math.floor(Math.random() * (gridRows() - 2)) + 1;
       const onSnake = this.snake.some((s) => s.x === bx && s.y === by);
       const onFood = this.food.x === bx && this.food.y === by;
 
@@ -115,7 +115,7 @@ export class SnakeGame implements ArcadeGameInstance {
         };
         this.addFloatText(
           (bx / GRID_COLS) * ARENA_W,
-          (by / GRID_ROWS) * ARENA_H,
+          (by / gridRows()) * ARENA_H,
           'BUG DETECTED!',
           '#FFD700'
         );
@@ -187,7 +187,7 @@ export class SnakeGame implements ArcadeGameInstance {
           nx >= 1 &&
           nx < GRID_COLS - 1 &&
           ny >= 1 &&
-          ny < GRID_ROWS - 1 &&
+          ny < gridRows() - 1 &&
           !this.snake.some((s) => s.x === nx && s.y === ny)
         ) {
           this.bug.x = nx;
@@ -225,12 +225,12 @@ export class SnakeGame implements ArcadeGameInstance {
         newHead.x < 0 ||
         newHead.x >= GRID_COLS ||
         newHead.y < 0 ||
-        newHead.y >= GRID_ROWS
+        newHead.y >= gridRows()
       ) {
         this.gameOver = true;
         this.spawnExplosion(
           (head.x / GRID_COLS) * ARENA_W,
-          (head.y / GRID_ROWS) * ARENA_H,
+          (head.y / gridRows()) * ARENA_H,
           15,
           '#FF0055'
         );
@@ -243,7 +243,7 @@ export class SnakeGame implements ArcadeGameInstance {
         this.gameOver = true;
         this.spawnExplosion(
           (head.x / GRID_COLS) * ARENA_W,
-          (head.y / GRID_ROWS) * ARENA_H,
+          (head.y / gridRows()) * ARENA_H,
           15,
           '#FF0055'
         );
@@ -262,7 +262,7 @@ export class SnakeGame implements ArcadeGameInstance {
 
         this.spawnExplosion(
           (newHead.x / GRID_COLS) * ARENA_W + 8,
-          (newHead.y / GRID_ROWS) * ARENA_H + 8,
+          (newHead.y / gridRows()) * ARENA_H + 8,
           4,
           'PIXEL'
         );
@@ -287,13 +287,13 @@ export class SnakeGame implements ArcadeGameInstance {
 
         this.spawnExplosion(
           (newHead.x / GRID_COLS) * ARENA_W + 8,
-          (newHead.y / GRID_ROWS) * ARENA_H + 8,
+          (newHead.y / gridRows()) * ARENA_H + 8,
           16,
           '#FFD700'
         );
         this.addFloatText(
           (newHead.x / GRID_COLS) * ARENA_W,
-          (newHead.y / GRID_ROWS) * ARENA_H,
+          (newHead.y / gridRows()) * ARENA_H,
           `+${bonusPts} BUG!`,
           '#FFD700'
         );
@@ -369,7 +369,7 @@ export class SnakeGame implements ArcadeGameInstance {
 
   public renderEntities(palette: RetroPalette): React.ReactNode {
     const cellW = (1 / GRID_COLS) * 100;
-    const cellH = (1 / GRID_ROWS) * 100;
+    const cellH = (1 / gridRows()) * 100;
 
     return (
       <View style={StyleSheet.absoluteFill}>
@@ -388,7 +388,7 @@ export class SnakeGame implements ArcadeGameInstance {
             styles.foodItem,
             {
               left: `${(this.food.x / GRID_COLS) * 100}%`,
-              top: `${(this.food.y / GRID_ROWS) * 100}%`,
+              top: `${(this.food.y / gridRows()) * 100}%`,
               width: `${cellW}%`,
               height: `${cellH}%`,
             },
@@ -409,7 +409,7 @@ export class SnakeGame implements ArcadeGameInstance {
               styles.bugContainer,
               {
                 left: `${(this.bug.x / GRID_COLS) * 100}%`,
-                top: `${(this.bug.y / GRID_ROWS) * 100}%`,
+                top: `${(this.bug.y / gridRows()) * 100}%`,
                 width: `${cellW}%`,
                 height: `${cellH}%`,
               },
@@ -447,7 +447,7 @@ export class SnakeGame implements ArcadeGameInstance {
                 styles.snakeSegment,
                 {
                   left: `${(segment.x / GRID_COLS) * 100}%`,
-                  top: `${(segment.y / GRID_ROWS) * 100}%`,
+                  top: `${(segment.y / gridRows()) * 100}%`,
                   width: `${cellW}%`,
                   height: `${cellH}%`,
                   padding: isHead ? 0.5 : 1.2,

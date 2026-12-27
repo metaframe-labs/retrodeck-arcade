@@ -2,9 +2,9 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats, Particle } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 interface Bullet {
   id: number;
@@ -40,7 +40,7 @@ interface MysteryShip {
 
 export class SpaceInvadersGame implements ArcadeGameInstance {
   private playerX = ARENA_W / 2 - 10;
-  private readonly playerY = 210;
+  private readonly playerY = ARENA_H - 30;
   private readonly playerW = 20;
   private readonly playerH = 10;
   private playerSpeed = 160;
@@ -116,7 +116,7 @@ export class SpaceInvadersGame implements ArcadeGameInstance {
     const bunkerXs = [38, 108, 178, 248];
     this.bunkers = bunkerXs.map((bx) => ({
       x: bx,
-      y: 176,
+      y: ARENA_H - 64,
       w: 24,
       h: 12,
       hp: 10,

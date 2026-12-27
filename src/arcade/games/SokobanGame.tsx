@@ -427,7 +427,7 @@ export class SokobanGame implements ArcadeGameInstance {
               ]}
             >
               <Text style={[styles.menuTitle, { color: pixelColor }]}>SOKOBAN DX</Text>
-              <Text style={[styles.menuSub, { color: pixelColor }]}>NOKIA WAREHOUSE PUZZLER</Text>
+              <Text style={[styles.menuSub, { color: pixelColor }]}>WAREHOUSE PUZZLER</Text>
               <Text style={[styles.menuPrompt, { color: pixelColor }]}>PRESS [A] TO WORK</Text>
             </View>
           </View>

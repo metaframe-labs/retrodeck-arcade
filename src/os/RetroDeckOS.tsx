@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable, Platform, Image, ScrollView } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Battery from 'expo-battery';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,35 +12,32 @@ import {
 } from '../arcade/types';
 import { isCartridgeProLocked } from '../arcade/cartridges';
 import {
-  PALETTE_ORDER,
-  RETRO_PALETTES,
   RetroPalette,
   RetroPaletteId,
-  isPaletteProLocked,
+  PALETTE_ORDER,
 } from '../theme/palettes';
 import {
   NokiaNoteEvent,
   RetroAudioEngine,
-  KEYPAD_SOUND_STYLES,
 } from '../audio/RetroAudioEngine';
 import {
   somaRadioService,
-  SOMA_CHANNELS,
-  SomaChannel,
 } from '../services/somaRadioService';
 import {
   BYOK_PROVIDERS,
   BYOKChatMessage,
   BYOKConfig,
   DEFAULT_BYOK_CONFIG,
-  callBYOKAIChat,
-  getProviderMeta,
-  getProviderModel,
   loadBYOKConfig,
   saveBYOKConfig,
 } from '../services/byokAiService';
 
+/** Pro themes the purchase screen puts on the console, neighbours chosen to look nothing alike. */
+export const PRO_SHOWCASE: RetroPaletteId[] = ['blueprint', 'amber', 'sakura_eink', 'synthwave', 'phosphor', 'kodak_gold', 'crimson', 'cyanotype', 'sunset', 'matcha_paper', 'arctic_neon', 'solarized'];
+const PRO_SHOW_SEC = 2;
+
 export interface RetroDeckOSCallbacks {
+  onShowcasePalette?: (id: RetroPaletteId | null) => void;
   getCartridges: () => ArcadeCartridgeDef[];
   getHighScores: () => Record<string, number>;
   onLaunchGame: (cart: ArcadeCartridgeDef) => void;
@@ -52,7 +49,9 @@ export interface RetroDeckOSCallbacks {
   onOpenThemePicker?: () => void;
   onResetConsoleSettings?: () => void;
   onCyclePalette: () => void;
+  /** A Pro theme without Pro is tried on first; choosing it again while it is on opens the purchase. */
   onSelectPalette?: (id: RetroPaletteId) => void;
+  getThemeTrial?: () => { id: RetroPaletteId; left: number } | null;
   onSetTemporaryPalette?: (palette: RetroPalette | null) => void;
   onWinTrialExpired?: () => void;
   getPaletteId?: () => RetroPaletteId;
@@ -73,40 +72,9 @@ export interface RetroDeckOSCallbacks {
 
 
 import { styles } from './retroOsStyles';
-import {
-  renderStatusLeft,
-  renderStatusRight,
-  renderDesktop,
-  renderArcadeBrowser,
-  renderSetup,
-  renderWallpapers,
-  renderThemes,
-  renderPro,
-  renderJ2meInfo,
-  renderDeviceInfo,
-} from './render/renderCoreApps';
+import { renderStatusLeft, renderStatusRight, renderDesktop, renderArcadeBrowser } from './render/renderCoreApps';
 import { renderLockScreen } from './render/renderLockScreen';
 import {
-  renderWap,
-  renderAiApp,
-  renderPhone,
-  renderContacts,
-  renderSms,
-  renderProfiles,
-} from './render/renderCommsApps';
-import {
-  renderRadio,
-  renderCalc,
-  renderClock,
-  renderSynth,
-  renderPaint,
-  renderWeather,
-  renderNotes,
-  renderStats,
-  renderTerm,
-} from './render/renderMediaToolApps';
-import {
-  renderFormatApp,
   renderWinActivationScreen,
   renderWinPostFormatBoot,
   renderWinPostFormatTaskbar,
@@ -116,6 +84,12 @@ import { renderStoreApp } from './render/renderStoreApp';
 import { renderProgramsFolder } from './render/renderProgramsFolder';
 import { renderBootScreen } from './render/renderBootScreen';
 import { getWinVariant, isWinUiActive } from './render/winChromeHelper';
+import { KeyLine, Txt } from '../hardware/lcd';
+import { lcdKeys, lcdTitle, tidyName, tidyNotice } from './render/lcd/lcdText';
+import { renderCalc, renderClock, renderNotes, renderPaint, renderRadio, renderStats, renderSynth, renderTerm, renderWeather } from './render/lcd/mediaApps';
+import { renderFormat } from './render/lcd/formatApp';
+import { renderAiApp, renderContacts, renderPhone, renderProfiles, renderSms, renderWap } from './render/lcd/commsApps';
+import { renderDeviceInfo, renderJ2me, renderPro, renderSetup, renderStore, renderThemes, renderWallpapers } from './render/lcd/systemApps';
 import { StoreDownloadState } from './engine/storeSimEngine';
 import {
   FormatSimState,
@@ -147,7 +121,6 @@ import {
   simNotificationService,
 } from '../services/simNotificationService';
 import {
-  getControlsHintImpl,
   getKeyboardBindingImpl,
   setKeyboardTextImpl,
   submitKeyboardImpl,
@@ -181,49 +154,24 @@ import {
   isStartupSoundProLocked,
   isWallpaperProLocked,
   DesktopMenuStyle,
-  hexWithAlpha,
   DEFAULT_CONTACTS_BY_LANG,
   RetroContact,
-  DYNAMIC_MOODS,
-  UNEXPECTED_TWISTS,
   DEFAULT_CUSTOM_TUNES,
   OsAppId,
   SavedJ2meGame,
-  PixelSpan,
   DesktopIcon,
   DESKTOP_ICONS,
   STORE_APP_IDS,
-  WEATHER_CITIES,
-  WeatherSpriteKey,
-  WEATHER_SPRITES,
-  decodeWmoWeather,
   PixelNoteItem,
   DEFAULT_NOTES,
-  WAP_BOOKMARKS,
   WAP_DEFAULT_VISIBLE_LINES,
-  WAP_LINE_COLUMNS,
-  parseHtmlToWapLines,
-  PicArtKey,
-  ALL_PIC_ART_KEYS,
-  PIC_BANNERS,
   NokiaPicSms,
-  LiveSmsPersona,
-  LIVE_SMS_PERSONAS,
   REAL_POSTCARDS,
-  POSTCARD_STAMPS,
   INITIAL_PIC_MESSAGES,
-  DIAL_KEYS,
-  NOKIA_PROFILES,
-  NOKIA_OPERATORS,
   NokiaSong,
   NOKIA_SONGS,
   NOKIA_SMS_TONES,
-  COMPOSER_KEYS,
-  CALC_KEYS,
-  TERM_PRESETS,
   PAINT_ARTWORKS,
-  stripEmojis,
-  stripMarkdownForLcd,
   wrapTextLines,
 } from './retroOsData';
 import {
@@ -308,6 +256,15 @@ export class RetroDeckOS implements ArcadeGameInstance {
     }));
   }
 
+  /** @internal */ getLockedGames(): ArcadeCartridgeDef[] {
+    return this.cb.getCartridges().filter((c) => isCartridgeProLocked(c.id, false));
+  }
+
+  /** @internal Played games, best score first. */
+  getScoreEntries(): [string, number][] {
+    return Object.entries(this.cb.getHighScores()).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  }
+
   /** @internal */ launchArcadeEntry(
     entry:
       | { kind: 'jar'; jar: SavedJ2meGame }
@@ -319,7 +276,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
     }
     const isPro = this.cb.getIsPro?.() ?? false;
     if (isCartridgeProLocked(entry.cart.id, isPro)) {
-      this.openProScreen('PRO REQUIRED FOR THIS GAME!');
+      this.openProScreen('', null, entry.cart.id);
       return 'die';
     }
     this.cb.onLaunchGame(entry.cart);
@@ -334,13 +291,13 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ triggerPurchaseFailedSms(reason: string) {
     this.smsList.unshift({
       sender: 'BANK-RD8',
-      title: 'PAYMENT FAILED',
-      text: `DEAR USER, YOUR PURCHASE OF RETRODECK PRO COULD NOT BE COMPLETED (${reason.toUpperCase()}). PLEASE CHECK YOUR CARD & RETRY!`,
+      title: pickLang(this.lang, 'Payment failed', 'Ödeme olmadı'),
+      text: pickLang(this.lang, `RetroDeck Pro could not be bought (${reason}). Check your card and try again.`, `RetroDeck Pro alınamadı (${reason}). Kartını kontrol edip tekrar dene.`),
       artKey: 'SAD',
     });
     if (this.smsList.length > 10) this.smsList.pop();
     this.smsIdx = 0;
-    this.smsBanner = `✉ ${tOs('smsFailedPrefix', this.lang)}`;
+    this.smsBanner = tOs('smsFailedPrefix', this.lang);
     this.smsBannerTimer = 5.0;
     if (this.app !== 'sms' || this.keyLocked) this.unreadSmsCount += 1;
     this.saveSmsList();
@@ -351,13 +308,13 @@ export class RetroDeckOS implements ArcadeGameInstance {
     this.recordMajorSimEvent('PRO_UNLOCKED', `RETRODECK PRO (${planName.toUpperCase()})`);
     this.smsList.unshift({
       sender: 'RETRODECK-VIP',
-      title: 'PRO ACTIVATED!',
-      text: `CONGRATS! RETRODECK PRO (${planName.toUpperCase()}) IS NOW ACTIVE! ALL 100 CARTS, DEV VAULT & PRO THEMES UNLOCKED!`,
+      title: pickLang(this.lang, 'Pro is active', 'Pro açıldı'),
+      text: pickLang(this.lang, 'RetroDeck Pro is active. Every game, every theme and the game studio are open.', 'RetroDeck Pro açıldı. Bütün oyunlar, temalar ve oyun stüdyosu artık açık.'),
       artKey: 'VIP_CROWN',
     });
     if (this.smsList.length > 10) this.smsList.pop();
     this.smsIdx = 0;
-    this.smsBanner = `✉ ${tOs('smsSuccessPrefix', this.lang)}`;
+    this.smsBanner = tOs('smsSuccessPrefix', this.lang);
     this.smsBannerTimer = 5.0;
     if (this.app !== 'sms' || this.keyLocked) this.unreadSmsCount += 1;
     this.saveSmsList();
@@ -391,7 +348,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
 
   // Clock / Stopwatch / Countdown Timer state
   /** @internal */ clockTab: 'clk' | 'sw' | 'cd' = 'clk';
-  /** @internal */ clockFace: 'analog' | 'digital' = 'analog';
+  /** @internal */ clockFace: 'analog' | 'digital' = 'digital';
   /** @internal */ swRunning = false;
   /** @internal */ swTime = 0;
   /** @internal */ swLap = 0;
@@ -435,18 +392,13 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ wapVisibleLines = WAP_DEFAULT_VISIBLE_LINES;
   /** @internal */ wapFetchedOnce = false;
   /** @internal */ wapLines: string[] = [
-    '=== METAFRAME LABS ===',
-    '// AI-NATIVE · PRIVACY-FIRST',
-    "[ WE DON'T BUILD WEBSITES. ]",
-    '[ WE BUILD MINDS. ]',
-    'MetaFrame Labs turns data,',
-    'intelligence & ideas into',
-    'real-world AI products.',
-    '• 7 products on Google Play',
-    '• 100% privacy-first design',
-    '• Mission: ideas -> products',
-    '[A]: ENTER URL  [◀/▶]: SITES',
-  ].flatMap((line) => wrapTextLines(line, WAP_LINE_COLUMNS));
+    'MetaFrame Labs',
+    'AI-native, privacy-first',
+    "We don't build websites. We build minds.",
+    'MetaFrame Labs turns data, intelligence and ideas into real-world AI products.',
+    'Products on Google Play',
+    'Privacy-first design',
+  ];
 
   // Real Interactive Shell (rdsh) state
   /** @internal */ termIdx = -1;
@@ -470,6 +422,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ otaStatusMsg = '';
   /** @internal */ deviceScrollRef: React.ComponentRef<typeof ScrollView> | null = null;
   /** @internal */ deviceScrollY = 0;
+  /** @internal */ statsIdx = 0;
   /** @internal */ menuStylePickerIdx = 0;
   /** @internal */ setupResetConfirm = false;
   /** @internal */ startupSoundId: StartupSoundId = 'auto';
@@ -482,7 +435,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
   /** @internal */ wallpaperDimIdx = 1; // 0 = Bright, 1 = Balanced, 2 = Dark
   /** @internal */ wallpaperCleanPreview = false;
   /** @internal */ wallpaperViewMode: 'preview' | 'grid3x2' | 'grid4x3' = 'preview';
-  /** @internal */ menuStyle: DesktopMenuStyle = 'dock';
+  /** @internal */ menuStyle: DesktopMenuStyle = 'cartridge';
   /** @internal */ formatSim: FormatSimState = createInitialFormatState();
   /** @internal */ postFormatWinStyle: PostFormatWinStyle | null = null;
   /** @internal */ postFormatWinTimer = 0;
@@ -510,6 +463,15 @@ export class RetroDeckOS implements ArcadeGameInstance {
   // RetroDeck Pro In-LCD App state
   /** @internal */ proIdx = 0; // 0: Monthly, 1: Yearly, 2: Lifetime, 3: Restore Purchases
   /** @internal */ proStatusMsg = '';
+  /** The theme that led to the purchase screen. */
+  proTheme: RetroPaletteId | null = null;
+  /** The locked game the purchase screen was opened for. */
+  proGame: string | null = null;
+  /** @internal Place in PRO_SHOWCASE, and seconds until the next one. */ proShowIdx = 0;
+  /** @internal */ proShowLeft = 0;
+  /** @internal */ proShown: RetroPaletteId | null = null;
+  /** The phone asks for less movement: themes change only by hand. */
+  reduceMotion = false;
   /** @internal */ proBusy = false;
 
   // Nokia 3310 Phone / SMS / Profiles state
@@ -907,7 +869,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
     if (this.wallpaperId === 'custom' && this.wallpaperCustomUri) {
       return {
         id: 'custom',
-        title: this.lang === 'tr' ? 'GALERİ RESMİ' : 'GALLERY PHOTO',
+        title: this.lang === 'tr' ? 'Galeriden resim' : 'Gallery photo',
         image: { uri: this.wallpaperCustomUri },
         isCustom: true,
       };
@@ -954,7 +916,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
       AsyncStorage.setItem(WALLPAPER_STORAGE_KEY, 'none').catch(() => {});
     }
     AsyncStorage.removeItem(WALLPAPER_CUSTOM_URI_KEY).catch(() => {});
-    this.smsBanner = this.lang === 'tr' ? '[X] Özel duvar kağıdı silindi' : '[X] Custom wallpaper removed';
+    this.smsBanner = this.lang === 'tr' ? 'Fotoğraf silindi' : 'Photo deleted';
     this.smsBannerTimer = 2.5;
     this.cb.onPlaySound?.('explode');
   }
@@ -970,7 +932,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
       const ImagePicker = require('expo-image-picker');
       const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permission.granted) {
-        this.smsBanner = this.lang === 'tr' ? '[!] Galeri izni gerekli' : '[!] Gallery permission needed';
+        this.smsBanner = this.lang === 'tr' ? 'Galeri izni gerekli' : 'Gallery permission needed';
         this.smsBannerTimer = 2.5;
         this.cb.onPlaySound?.('die');
         return;
@@ -985,12 +947,12 @@ export class RetroDeckOS implements ArcadeGameInstance {
 
       if (!result.canceled && result.assets && result.assets[0]?.uri) {
         this.setCustomWallpaperUri(result.assets[0].uri);
-        this.smsBanner = this.lang === 'tr' ? '[✓] Duvar kağıdı ayarlandı' : '[✓] Wallpaper updated';
+        this.smsBanner = this.lang === 'tr' ? 'Arka plan ayarlandı' : 'Picture is set';
         this.smsBannerTimer = 2.5;
         this.cb.onPlaySound?.('powerup');
       }
     } catch {
-      this.smsBanner = this.lang === 'tr' ? '[!] Resim seçilemedi' : '[!] Failed to pick image';
+      this.smsBanner = this.lang === 'tr' ? 'Resim seçilemedi' : 'The picture could not be opened';
       this.smsBannerTimer = 2.5;
       this.cb.onPlaySound?.('die');
     }
@@ -1201,7 +1163,7 @@ export class RetroDeckOS implements ArcadeGameInstance {
 
     const latest = items[items.length - 1];
     this.smsIdx = 0;
-    this.smsBanner = `✉ [SIM] ${tOs('smsNewBanner', this.lang)}: ${latest.sender}`;
+    this.smsBanner = `${tOs('smsNewBanner', this.lang)}: ${tidyName(latest.sender)}`;
     this.smsBannerTimer = 4.5;
     this.liveSmsTimer = rollAutonomousSmsIntervalSec();
     this.simState.lastActiveAtMs = Date.now();
@@ -1304,12 +1266,12 @@ export class RetroDeckOS implements ArcadeGameInstance {
 
   public resetSettingsToDefaults(): void {
     this.clearPostFormatWinTheme?.();
-    this.menuStyle = 'dock';
+    this.menuStyle = 'cartridge';
     this.wallpaperId = 'none';
     this.wallpaperIdx = 0;
     this.wallpaperDimIdx = 0;
     this.startupSoundId = 'auto';
-    this.clockFace = 'analog';
+    this.clockFace = 'digital';
     this.liveAiSmsEnabled = false;
     this.setupResetConfirm = false;
     AsyncStorage.multiRemove([
@@ -1342,9 +1304,29 @@ export class RetroDeckOS implements ArcadeGameInstance {
     this.prevB = false;
   }
 
-  public openProScreen(statusMsg = '') {
+  /** Shows a theme in the list, as when it was picked on the themes page. */
+  public openThemes(id: RetroPaletteId) {
+    this.app = 'themes';
+    this.themeIdx = Math.max(0, PALETTE_ORDER.indexOf(id));
+    this.keyLocked = false;
+    this.unlockStage = false;
+    this.idleTimer = 0;
+    this.prevA = true;
+    this.cb.onRequestKeyboard?.(false);
+  }
+
+  public themeTrialEnded() {
+    this.smsBanner = pickLang(this.lang, 'Your own theme is back', 'Kendi temana dönüldü');
+    this.smsBannerTimer = 3;
+  }
+
+  public openProScreen(statusMsg = '', theme: RetroPaletteId | null = null, game: string | null = null) {
     this.app = 'pro';
-    this.proIdx = 0;
+    this.proTheme = theme;
+    this.proGame = game;
+    this.proShowIdx = 0;
+    this.proShowLeft = PRO_SHOW_SEC;
+    this.proIdx = Math.max(0, theme ? (this.cb.getProPackages?.() ?? []).findIndex((p) => p.type === 'lifetime') : 0);
     this.proStatusMsg = statusMsg;
     this.keyLocked = false;
     this.unlockStage = false;
@@ -1352,6 +1334,25 @@ export class RetroDeckOS implements ArcadeGameInstance {
     this.prevA = true;
     this.prevB = true;
     this.cb.onRequestKeyboard?.(false);
+  }
+
+  /** @internal While the purchase screen is open the console itself tries on Pro themes. */
+  tickProShowcase(dt: number) {
+    const open = this.app === 'pro' && !this.keyLocked && !this.proTheme && !this.proGame && !(this.cb.getIsPro?.() ?? false);
+    // Stands still during the payment, so Google Play does not open over a changing screen.
+    if (open && !this.proBusy && !this.reduceMotion) {
+      this.proShowLeft -= dt;
+      if (this.proShowLeft <= 0) this.stepProShowcase(1, PRO_SHOW_SEC);
+    }
+    const shown = open ? PRO_SHOWCASE[this.proShowIdx] : null;
+    if (shown === this.proShown) return;
+    this.proShown = shown;
+    this.cb.onShowcasePalette?.(shown);
+  }
+
+  /** @internal */ stepProShowcase(by: number, hold: number) {
+    this.proShowIdx = (this.proShowIdx + by + PRO_SHOWCASE.length) % PRO_SHOWCASE.length;
+    this.proShowLeft = hold;
   }
 
   public goDesktop() {
@@ -1369,32 +1370,8 @@ export class RetroDeckOS implements ArcadeGameInstance {
   }
 
   public getCurrentTitle(): string {
-    if (this.postFormatWinActivationScreen) return 'WINDOWS ACTIVATION';
-    if (this.keyLocked) return tOs('titleKeyguard', this.lang);
-    if (this.app === 'boot') return tOs('titleBoot', this.lang);
-    if (this.app === 'desktop') return tOs('titleDesktop', this.lang);
-    if (this.app === 'radio') {
-      const ch = somaRadioService.getChannel();
-      return `FM ${ch.freq} // ${ch.name}`;
-    }
-    if (this.app === 'synth') return tOs('titleSynth', this.lang);
-    if (this.app === 'sms') return tOs('titleSms', this.lang);
-    if (this.app === 'wap') return tOs('titleWap', this.lang);
-    if (this.app === 'wallpapers') return tOs('titleWallpapers', this.lang);
-    if (this.app === 'format') return tOs('titleFormat', this.lang);
-    if (this.app === 'store') return tOs('titleStore', this.lang);
-    if (this.app === 'programs') return tOs('titlePrograms', this.lang);
-    if (this.app === 'j2me') return 'J2ME // RUNTIME INFO';
-    if (this.app === 'device') return this.lang === 'tr' ? 'CIHAZ HAKKINDA' : 'ABOUT THIS DEVICE';
-    if (this.app === 'ai') {
-      const meta = getProviderMeta(this.byokConfig.activeProvider);
-      return `RD-AI // ${meta.shortName}`;
-    }
-    return `RD-OS // ${this.app.toUpperCase()}`;
-  }
-
-  public getControlsHint(): string {
-    return getControlsHintImpl(this);
+    if (this.keyLocked) return pickLang(this.lang, 'Locked', 'Kilitli');
+    return this.app === 'boot' || this.app === 'desktop' ? 'RetroDeck OS' : lcdTitle(this);
   }
 
   public getKeyboardBinding(): {
@@ -1627,7 +1604,8 @@ export class RetroDeckOS implements ArcadeGameInstance {
     const isPureWallPreview =
       this.app === 'wallpapers' && this.wallpaperCleanPreview;
     const isFullCustomDesktop =
-      this.app === 'desktop' && (this.menuStyle === 'macos' || this.menuStyle === 'nexus_os');
+      (this.app === 'desktop' && (this.menuStyle === 'macos' || this.menuStyle === 'nexus_os')) ||
+      ((this.app === 'desktop' || this.app === 'arcade') && this.menuStyle === 'cartridge' && !this.postFormatWinStyle);
 
     return (
       <View style={[styles.container, { backgroundColor: bg }]}>
@@ -1636,20 +1614,26 @@ export class RetroDeckOS implements ArcadeGameInstance {
           (this.postFormatWinStyle || this.menuStyle === 'windows' || this.menuStyle === 'windows_7' || this.menuStyle === 'windows_8') ? (
             renderWinPostFormatTopBar(this)
           ) : (
-            <View style={[styles.osBar, { borderBottomColor: fg, backgroundColor: fg }]}>
-              {this.app === 'desktop' ? (
-                renderStatusLeft(this, bg)
-              ) : (
-                <Text style={[styles.osBarTxt, { color: bg }]}>{`< ${this.app.toUpperCase()}`}</Text>
-              )}
-              <Text style={[styles.osBarTxt, { color: bg }]}>{this.formatClock()}</Text>
-              {renderStatusRight(this, bg)}
-            </View>
+            this.app === 'desktop' ? (
+              <View style={[styles.osBar, { borderBottomColor: fg, backgroundColor: fg }]}>
+                {renderStatusLeft(this, bg)}
+                <Text style={[styles.osBarTxt, { color: bg }]}>{this.formatClock()}</Text>
+                {renderStatusRight(this, bg)}
+              </View>
+            ) : (
+              <View style={styles.appBar}>
+                <Txt size={18} color={fg}>{lcdTitle(this)}</Txt>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  {this.unreadSmsCount > 0 && this.app !== 'sms' ? <Ionicons name="mail" size={18} color={fg} /> : null}
+                  <Txt size={18} color={fg}>{this.formatClock()}</Txt>
+                </View>
+              </View>
+            )
           )
         )}
 
         {/* Body */}
-        <View style={styles.osBody}>
+        <View style={[styles.osBody, !isWinUiActive(this) && !['desktop', 'arcade', 'programs'].includes(this.app) && styles.appBody]}>
           {this.app === 'desktop' && renderDesktop(this, fg, bg)}
           {this.app === 'arcade' && renderArcadeBrowser(this, fg, bg)}
           {this.app === 'radio' && renderRadio(this, fg, bg)}
@@ -1669,50 +1653,17 @@ export class RetroDeckOS implements ArcadeGameInstance {
           {this.app === 'term' && renderTerm(this, fg, bg)}
           {this.app === 'setup' && renderSetup(this, fg, bg)}
           {this.app === 'wallpapers' && renderWallpapers(this, fg, bg)}
-          {this.app === 'format' && renderFormatApp(this, fg, bg)}
+          {this.app === 'format' && renderFormat(this, fg, bg)}
           {this.app === 'themes' && renderThemes(this, fg, bg)}
           {this.app === 'pro' && renderPro(this, fg, bg)}
-          {this.app === 'j2me' && renderJ2meInfo(this, fg, bg)}
+          {this.app === 'j2me' && renderJ2me(this, fg, bg)}
           {this.app === 'device' && renderDeviceInfo(this, fg, bg)}
-          {this.app === 'store' && renderStoreApp(this, fg, bg)}
+          {this.app === 'store' && (isWinUiActive(this) ? renderStoreApp(this) : renderStore(this, fg, bg))}
           {this.app === 'programs' && renderProgramsFolder(this, fg, bg)}
 
-          {/* Global Nokia 3310 SMS Notification Overlay Banner */}
-          {this.smsBannerTimer > 0 && (
-            <View
-              style={{
-                position: 'absolute',
-                top: 4,
-                left: 6,
-                right: 6,
-                backgroundColor: fg,
-                borderWidth: 1,
-                borderColor: bg,
-                paddingVertical: 3,
-                paddingHorizontal: 6,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'center',
-                zIndex: 999,
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.3,
-                shadowRadius: 2,
-                elevation: 5,
-              }}
-            >
-              <Text
-                style={{
-                  color: bg,
-                  fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-                  fontSize: 8.5,
-                  fontWeight: '900',
-                  textAlign: 'center',
-                }}
-                numberOfLines={1}
-              >
-                {this.smsBanner}
-              </Text>
+          {this.smsBannerTimer > 0 && this.app !== 'pro' && (
+            <View style={[styles.notice, { backgroundColor: fg, borderColor: bg }]}>
+              <Txt size={17} lines={2} color={bg} style={{ textAlign: 'center' }}>{tidyNotice(this.smsBanner)}</Txt>
             </View>
           )}
         </View>
@@ -1722,35 +1673,11 @@ export class RetroDeckOS implements ArcadeGameInstance {
           (this.postFormatWinStyle || this.menuStyle === 'windows' || this.menuStyle === 'windows_7' || this.menuStyle === 'windows_8') ? (
             renderWinPostFormatTaskbar(this)
           ) : (
-            <View style={[styles.osFooter, { borderTopColor: fg }]}>
-              <Text style={[styles.footerTxt, { color: fg }]} numberOfLines={1}>
-                {this.app === 'desktop'
-                  ? tOs('footerDesktop', this.lang)
-                  : this.app === 'radio'
-                  ? tOs('footerRadio', this.lang)
-                  : this.app === 'ai'
-                  ? tOs('footerAi', this.lang)
-                  : this.app === 'sms'
-                  ? tOs('footerSms', this.lang)
-                  : this.app === 'weather'
-                  ? tOs('footerWeather', this.lang)
-                  : this.app === 'notes'
-                  ? tOs('footerNotes', this.lang)
-                  : this.app === 'paint'
-                  ? tOs('footerPaint', this.lang)
-                  : this.app === 'contacts'
-                  ? tOs('footerContacts', this.lang)
-                  : this.app === 'wallpapers'
-                  ? tOs('footerWallpapers', this.lang)
-                  : this.app === 'format'
-                  ? tOs('footerFormat', this.lang)
-                  : this.app === 'store'
-                  ? tOs('footerStore', this.lang)
-                  : this.app === 'programs'
-                  ? tOs('footerPrograms', this.lang)
-                  : tOs('footerDefault', this.lang)}
-              </Text>
-            </View>
+            this.app === 'desktop' ? (
+              <View style={[styles.osFooter, { borderTopColor: fg }]}>
+                <Text style={[styles.footerTxt, { color: fg }]} numberOfLines={1}>{tOs('footerDesktop', this.lang)}</Text>
+              </View>
+            ) : <KeyLine keys={lcdKeys(this)} ink={fg} paper={bg} />
           )
         )}
       </View>

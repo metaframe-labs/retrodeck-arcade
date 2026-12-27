@@ -2,9 +2,9 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats, FloatText, Particle } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 interface Brick {
   id: number;

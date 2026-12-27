@@ -2,9 +2,9 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats, Particle } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 const ROAD_LEFT = 84;
 const ROAD_W = 152; // 3 lanes x ~48px
@@ -20,7 +20,7 @@ interface EnemyCar {
 export class BrickRacingGame implements ArcadeGameInstance {
   private playerLane = 1; // 0, 1, 2
   private playerX = LANE_CENTERS[1];
-  private readonly playerY = 186;
+  private readonly playerY = ARENA_H - 54;
 
   private enemies: EnemyCar[] = [];
   private roadOffset = 0;

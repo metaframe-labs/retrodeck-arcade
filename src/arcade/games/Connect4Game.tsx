@@ -249,10 +249,10 @@ export class Connect4Game implements ArcadeGameInstance {
         <View
           style={{
             position: 'absolute',
-            left: BX,
-            top: BY,
-            width: BOARD_W,
-            height: BOARD_H,
+            left: BX - 2,
+            top: BY - 2,
+            width: BOARD_W + 4,
+            height: BOARD_H + 4,
             borderWidth: 2,
             borderColor: pixelColor,
             borderRadius: 4,

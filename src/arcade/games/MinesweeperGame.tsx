@@ -280,10 +280,10 @@ export class MinesweeperGame implements ArcadeGameInstance {
           style={[
             styles.gridContainer,
             {
-              left: ORIGIN_X,
-              top: ORIGIN_Y,
-              width: COLS * TILE_SIZE,
-              height: ROWS * TILE_SIZE,
+              left: ORIGIN_X - 1.5,
+              top: ORIGIN_Y - 1.5,
+              width: COLS * TILE_SIZE + 3,
+              height: ROWS * TILE_SIZE + 3,
               borderColor: pixelColor,
             },
           ]}

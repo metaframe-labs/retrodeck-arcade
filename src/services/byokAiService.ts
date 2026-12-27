@@ -209,7 +209,7 @@ async function callOpenAICompatibleChat(
 export async function callBYOKAIChat(
   chatMessages: BYOKChatMessage[],
   config: BYOKConfig,
-  systemPrompt: string = 'You are RetroDeck OS AI running on a Nokia 3310 monochrome LCD (320x240). Respond in PLAIN TEXT ONLY. Do NOT use Markdown, asterisks (**), hashtags (#), or backticks (`). Keep answers short, direct, and punchy.',
+  systemPrompt: string = 'You are RetroDeck OS AI running on a monochrome handheld LCD (320x240). Respond in PLAIN TEXT ONLY. Do NOT use Markdown, asterisks (**), hashtags (#), or backticks (`). Keep answers short, direct, and punchy.',
   options: BYOKChatOptions = {}
 ): Promise<string> {
   const provider = config.activeProvider || 'gemini';

@@ -2,8 +2,8 @@
   "expo": {
     "name": "RetroDeck OS",
     "slug": "retrodeck-8",
-    "version": "1.0.0",
-    "runtimeVersion": "1.0.0",
+    "version": "1.1.0",
+    "runtimeVersion": "1.1.0",
     "updates": {
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
@@ -13,12 +13,12 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "splash": {
-      "image": "./assets/icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#05070A"
+      "backgroundColor": "#0A0A0A"
     },
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#05070A",
+    "backgroundColor": "#0A0A0A",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.metaframe.retrodeck",
@@ -35,7 +35,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "monochromeImage": "./assets/monochrome-icon.png",
-        "backgroundColor": "#000000"
+        "backgroundColor": "#D64000"
       },
       "permissions": [
         "android.permission.MODIFY_AUDIO_SETTINGS",
@@ -63,8 +63,8 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/icon.png",
-          "color": "#8BAC0F"
+          "icon": "./assets/monochrome-icon.png",
+          "color": "#D64000"
         }
       ],
       "expo-font",

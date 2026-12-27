@@ -30,3 +30,9 @@ scripts/verifySokoban.ts
 
 # Local game used during J2ME integration testing
 bounce.jar
+
+# Build output of the local native modules
+modules/**/build/
+
+# Release signing passwords
+android/keystore.properties

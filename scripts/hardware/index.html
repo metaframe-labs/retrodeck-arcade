@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><script type=importmap>{"imports":{"three":"http://l/three/build/three.module.js"}}</script><body></body>
+<script type=module>
+// Every part is rendered twice: a mask (where the key is) and a shade (black = shadow, white = light, relative to a flat face).
+// The app tints the mask with any colour and lays the shade on top, so one set of parts serves every theme.
+import * as T from 'three';
+const SC=3,SS=2,SH=.3,rn=new T.WebGLRenderer({antialias:false});rn.shadowMap.enabled=true;rn.shadowMap.type=T.PCFShadowMap;rn.outputColorSpace=T.LinearSRGBColorSpace;
+const G=()=>new T.MeshStandardMaterial({color:new T.Color(.5,.5,.5),roughness:.55,side:T.DoubleSide});
+let S,W,H,keys;const X=x=>x-W/2,Y=y=>H/2-y;
+const add=(m,key)=>{m.castShadow=m.receiveShadow=true;S.add(m);if(key)keys.add(m);return m};
+const rr=(p,x,y,w,h,r)=>{const a=X(x),b=Y(y+h);p.moveTo(a+r,b);p.lineTo(a+w-r,b);p.absarc(a+w-r,b+r,r,-Math.PI/2,0);p.lineTo(a+w,b+h-r);p.absarc(a+w-r,b+h-r,r,0,Math.PI/2);p.lineTo(a+r,b+h);p.absarc(a+r,b+h-r,r,Math.PI/2,Math.PI);p.lineTo(a,b+r);p.absarc(a+r,b+r,r,Math.PI,Math.PI*1.5);return p};
+const cross=(p,ox,oy,R,w,r)=>{const a=w/2,P=[[-a,-R],[a,-R],[a,-a],[R,-a],[R,a],[a,a],[a,R],[-a,R],[-a,a],[-R,a],[-R,-a],[-a,-a]],n=12;P.forEach((q,i)=>{const pr=P[(i+11)%n],nx=P[(i+1)%n],rd=i%3==2?3:r;const u=(A,B)=>{const l=Math.hypot(B[0]-A[0],B[1]-A[1]);return[A[0]+(B[0]-A[0])/l*rd,A[1]+(B[1]-A[1])/l*rd]};const s=u(q,pr),e=u(q,nx),f=([x,y])=>[ox+x,oy+y];i?p.lineTo(...f(s)):p.moveTo(...f(s));p.quadraticCurveTo(...f(q),...f(e))});p.closePath();return p};
+const ex=(shape,top,depth,bev)=>{const g=new T.ExtrudeGeometry(shape,{depth:depth-bev,bevelEnabled:true,bevelSize:bev,bevelOffset:-bev,bevelThickness:bev,bevelSegments:8,curveSegments:40});g.translate(0,0,top-depth);return new T.Mesh(g,G())};
+const body=hole=>{const s=rr(new T.Shape(),-300,-300,W+600,H+600,10);s.holes.push(hole);add(ex(s,0,26,1.6));const f=add(new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshStandardMaterial({color:new T.Color(.02,.02,.02)})));f.position.z=-24};
+const PARTS={
+ dpad:{w:176,h:176,build(st){body(cross(new T.Path(),X(88),Y(86),76,54,11));const m=ex(cross(new T.Shape(),0,0,74,50,9),12,34,3.5);m.position.set(X(88),Y(86),0);const t=.085;if(st=='up')m.rotation.x=-t;if(st=='down')m.rotation.x=t;if(st=='left')m.rotation.y=-t;if(st=='right')m.rotation.y=t;if(st!='rest')m.position.z=-1.5;add(m,1)},states:['rest','up','down','left','right']},
+ round:{w:96,h:100,build(st){const c=new T.Path();c.absarc(X(48),Y(48),39,0,Math.PI*2);body(c);const r=36.5,top=st=='rest'?13:4,p=[new T.Vector2(0,top-3.6)];for(let i=1;i<=14;i++){const t=i/14;p.push(new T.Vector2(t*(r-4),top-3.6+3.6*t*t))}for(let i=1;i<=8;i++){const a=i/8*Math.PI/2;p.push(new T.Vector2(r-4+4*Math.sin(a),top-4+4*Math.cos(a)))}p.push(new T.Vector2(r,-24));const g=new T.LatheGeometry(p.reverse(),128);g.rotateX(Math.PI/2);g.translate(X(48),Y(48),0);add(new T.Mesh(g,G()),1)},states:['rest','down']},
+ cart:{w:232,h:150,build(){add(new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshStandardMaterial({color:new T.Color(.02,.02,.02)}))).position.z=-24;add(ex(rr(new T.Shape(),1,2,230,220,10),-3,17,2.5),1);for(let i=0;i<5;i++)add(ex(rr(new T.Shape(),70,12+i*5,92,2.6,1.3),-1.4,4,.8),1)},states:['rest']}};
+const C2=new T.OrthographicCamera(-1,1,1,-1,0,1);
+const fs=(u,o)=>{const s=new T.Scene();s.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*k,1.);}',depthTest:false,depthWrite:false,...o})));return s};
+const hal=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=i/b|0}return r};
+window.part=(name,st,N=96)=>{const P=PARTS[name];W=P.w;H=P.h;S=new T.Scene();S.background=new T.Color(0);keys=new Set();P.build(st);
+ const cam=new T.OrthographicCamera(-W/2,W/2,H/2,-H/2,1,2000);cam.position.z=1000;cam.updateProjectionMatrix();cam.projectionMatrix.multiply(new T.Matrix4().set(1,0,0,0,0,1,SH,1000*SH,0,0,1,0,0,0,0,1));cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+ const pw=W*SC,ph=H*SC,rt=new T.WebGLRenderTarget(pw*SS,ph*SS,{type:T.HalfFloatType}),ac=new T.WebGLRenderTarget(pw,ph,{type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
+ const mk=()=>{const l=new T.DirectionalLight('#fff',1);l.castShadow=true;l.shadow.mapSize.set(2048,2048);const e=Math.max(W,H)*.9;Object.assign(l.shadow.camera,{left:-e,right:e,top:e,bottom:-e,near:10,far:1600});l.shadow.bias=-.0006;l.shadow.normalBias=.3;S.add(l);return l},key=mk(),dome=mk();key.intensity=2.25;dome.intensity=1.6;
+ const q=fs({t:{value:rt.texture},k:{value:1}},{blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,transparent:true});
+ const run=n=>{rn.autoClear=false;rn.setRenderTarget(ac);rn.setClearColor(0,1);rn.clear();for(let i=0;i<n;i++){const a=hal(i+1,2),b=hal(i+1,3),c=hal(i+1,5),d=hal(i+1,7);key.position.set(-190+(a-.5)*260,430+(b-.5)*260,620);const f=c*6.2832,sn=Math.sqrt(d*.92),cs=Math.sqrt(1-sn*sn);dome.position.set(sn*Math.cos(f)*800,sn*Math.sin(f)*800,cs*800);
+   cam.position.x=((i%4)-1.5)/4/SC;cam.position.y=(((i>>2)%4)-1.5)/4/SC;rn.setRenderTarget(rt);rn.clear();rn.render(S,cam);rn.setRenderTarget(ac);q.children[0].material.uniforms.k.value=1/n;rn.render(q,C2)}const o=new Float32Array(pw*ph*4);rn.readRenderTargetPixels(ac,0,0,pw,ph,o);return o};
+ // a flat grey sheet gives the reference
+ const lit=run(N);const old=S;S=new T.Scene();S.background=new T.Color(0);[key,dome].forEach(l=>S.add(l));const pl=new T.Mesh(new T.PlaneGeometry(3000,3000),G());pl.receiveShadow=true;S.add(pl);const flat=run(N),ref=flat[(pw*(ph>>1)+(pw>>1))*4];S=old;
+ S.traverse(m=>{if(m.isMesh)m.material=new T.MeshBasicMaterial({color:keys.has(m)?0xffffff:0,side:T.DoubleSide})});const mask=run(16);
+ const png=fn=>{const c=document.createElement('canvas');c.width=pw;c.height=ph;const g=c.getContext('2d'),d=g.createImageData(pw,ph);for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){const s=((ph-1-y)*pw+x)*4,o=(y*pw+x)*4,[v,a]=fn(s);d.data[o]=d.data[o+1]=d.data[o+2]=v;d.data[o+3]=Math.round(Math.max(0,Math.min(1,a))*255)}g.putImageData(d,0,0);return c.toDataURL()};
+ rt.dispose();ac.dispose();
+ return{mask:png(s=>[255,mask[s]]),shade:png(s=>{if(name=='cart'&&mask[s]<.02)return[0,0];const f=Math.pow(Math.max(0,lit[s]/ref),1/2.2);return f<.985?[0,1-f]:f>1.015?[255,Math.min(.55,(f-1)*1.3)]:[0,0]})}};
+window.states=Object.fromEntries(Object.entries(PARTS).map(([k,v])=>[k,v.states]));
+</script>

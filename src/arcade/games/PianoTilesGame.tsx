@@ -2,10 +2,10 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 import { RetroAudioEngine } from '../../audio/RetroAudioEngine';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 const LANE_W = 58;
 const BOARD_W = LANE_W * 4; // 232
@@ -35,10 +35,10 @@ const PIANO_MELODIES: { title: string; notes: string[] }[] = [
     ],
   },
   {
-    title: 'NOKIA TUNE',
+    title: 'METAFRAME',
     notes: [
-      '8e2', '8d2', '4f#1', '4g#1', '8c#2', '8b1', '4d1', '4e1',
-      '8b1', '8a1', '4c#1', '4e1', '4a1',
+      '8a1', '8c#2', '8e2', '4f#2', '8e2', '4c#2', '8b1', '8c#2',
+      '4e1', '8f#1', '8g#1', '4a1',
     ],
   },
 ];
@@ -124,7 +124,7 @@ export class PianoTilesGame implements ArcadeGameInstance {
       this.rows.push({
         id: this.nextId++,
         blackLane: this.pickLane(),
-        y: 36 - i * ROW_H,
+        y: ARENA_H - 204 - i * ROW_H,
         tapped: false,
         tapFlash: 0,
         noteToken: token,

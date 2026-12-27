@@ -1,6 +1,7 @@
 export type RetroThemeCategory = 'HANDHELD' | 'CRT' | 'NEON' | 'STUDIO' | 'PAPER';
 
 export type RetroPaletteId =
+  | 'metaframe'
   | 'gameboy'
   | 'nokia'
   | 'playdate'
@@ -138,6 +139,27 @@ export interface RetroPalette {
 }
 
 export const RETRO_PALETTES: Record<RetroPaletteId, RetroPalette> = {
+  metaframe: {
+    id: 'metaframe',
+    name: 'METAFRAME',
+    tagline: 'Orange Shell, Warm Grey LCD',
+    category: 'HANDHELD',
+    screenBg: '#CFCBBD',
+    pixelOn: '#191917',
+    pixelGlow: 'rgba(25, 25, 23, 0.2)',
+    scanlineColor: 'rgba(25, 25, 23, 0.07)',
+    bezelAccent: '#FF6A1C',
+    textMuted: '#5F5C52',
+    isLightLcd: true,
+    // The orange shell itself is in hardware/colors.ts; these dark tones are for the pages over it.
+    chassisBg: '#141414',
+    deckBg: '#1C1C1C',
+    bezelBg: '#111111',
+    surfaceBg: '#242424',
+    surfaceBorder: '#3A3A3A',
+    buttonBg: '#262626',
+    buttonBorder: '#404040',
+  },
   gameboy: {
     id: 'gameboy',
     name: 'ORIGINAL GB',
@@ -160,8 +182,8 @@ export const RETRO_PALETTES: Record<RetroPaletteId, RetroPalette> = {
   },
   nokia: {
     id: 'nokia',
-    name: 'NOKIA 3310',
-    tagline: 'Classic 84x48 Nordic Sage LCD',
+    name: 'NORDIC SAGE',
+    tagline: 'Classic 84x48 Sage LCD',
     category: 'HANDHELD',
     screenBg: '#94B07C',
     pixelOn: '#172616',
@@ -1386,7 +1408,7 @@ export const RETRO_PALETTES: Record<RetroPaletteId, RetroPalette> = {
   },
   n_gage_qd: {
     id: 'n_gage_qd',
-    name: 'NOKIA N-GAGE QD',
+    name: 'SIDE TALKER',
     tagline: '2004 Graphite Side-Talkin Deck',
     category: 'HANDHELD',
     screenBg: '#101C26',
@@ -2319,6 +2341,7 @@ export const RETRO_PALETTES: Record<RetroPaletteId, RetroPalette> = {
 };
 
 export const FREE_PALETTE_ORDER: RetroPaletteId[] = [
+  'metaframe',
   'gameboy',
   'nokia',
   'famicom',

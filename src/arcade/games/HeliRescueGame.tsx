@@ -2,9 +2,9 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArcadeGameInstance, ArcadeInput, ArcadeSound, ArcadeStats, Particle } from '../types';
 import { RetroPalette } from '../../theme/palettes';
+import { ARENA_H } from '../field';
 
 const ARENA_W = 320;
-const ARENA_H = 240;
 
 interface Obstacle {
   id: number;
@@ -506,7 +506,7 @@ export class HeliRescueGame implements ArcadeGameInstance {
               ]}
             >
               <Text style={[styles.menuTitle, { color: pixelColor }]}>HELI RESCUE</Text>
-              <Text style={[styles.menuSub, { color: pixelColor }]}>NOKIA 3310 CAVERNS</Text>
+              <Text style={[styles.menuSub, { color: pixelColor }]}>DEEP CAVERNS</Text>
               <Text style={[styles.menuPrompt, { color: pixelColor }]}>PRESS [A] TO FLY</Text>
             </View>
           </View>
