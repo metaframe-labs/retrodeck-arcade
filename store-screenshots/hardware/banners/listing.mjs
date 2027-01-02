@@ -2,6 +2,7 @@
 // t title (30), s short (80), i intro, f free, p Pro, n good to know, e end. First entry of f, p, n is the heading.
 // Check and print: node listing.mjs [out.txt]
 import fs from 'node:fs'; import { pathToFileURL } from 'node:url';
+import { more } from './listing30.mjs';
 const AI = 'Gemini, OpenAI, Claude, Groq, DeepSeek, xAI, OpenRouter, Ollama, LM Studio';
 const T = {
   'en-US': { t: 'RetroDeck OS: Pocket Console', s: '25 small games, radio, paint and more on a console with its own keys.',
@@ -77,6 +78,7 @@ const T = {
     n: ['PERLU DIKETAHUI', 'Tanpa akun dan tanpa iklan', 'Radio, cuaca, dan obrolan AI memerlukan internet', 'Tidak semua gim Java berjalan. Aplikasi ini tidak menyertakan gim Java, Anda menambahkan file sendiri', 'Aplikasi tersedia dalam bahasa Inggris dan Turki'],
     e: 'Dibuat oleh MetaFrame Labs. Stasiun radio berasal dari SomaFM; aplikasi ini tidak berafiliasi dengan SomaFM.' },
 };
+Object.assign(T, more(AI)); // 18 more languages
 const list = ([head, ...rows]) => `${head}\n${rows.map((r) => `• ${r}`).join('\n')}`;
 export const L = Object.fromEntries(Object.entries(T).map(([k, v]) => [k, { title: v.t, shortDescription: v.s, fullDescription: [...v.i, list(v.f), list(v.p), list(v.n), v.e].join('\n\n') }]));
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

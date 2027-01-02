@@ -6,17 +6,26 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SHOTS, FEATURE } from './copy.mjs';
+import { MORE } from './copy30.mjs';
+for (const [l, c] of Object.entries(MORE)) { SHOTS.forEach((s, i) => { s[l] = c[i]; }); FEATURE[l] = c[8]; }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const studio = process.env.MF_STUDIO || path.join(here, '../../../../MetaFrame-Banner-Studio');
 const { chromium } = createRequire(path.join(studio, 'package.json'))('playwright-core');
 const arg = (n) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
-const PLAY = { en: 'en-US', tr: 'tr-TR', ja: 'ja-JP', de: 'de-DE', ko: 'ko-KR', fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', zh: 'zh-CN', id: 'id' };
+const PLAY = { en: 'en-US', tr: 'tr-TR', ja: 'ja-JP', de: 'de-DE', ko: 'ko-KR', fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', zh: 'zh-CN', id: 'id',
+  bg: 'bg', cs: 'cs-CZ', da: 'da-DK', el: 'el-GR', fi: 'fi-FI', hi: 'hi-IN', hr: 'hr', hu: 'hu-HU', nb: 'no-NO', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro', sk: 'sk', sv: 'sv-SE', th: 'th', uk: 'uk', vi: 'vi', 'zh-TW': 'zh-TW' };
 const langs = arg('lang')?.split(',') ?? Object.keys(PLAY).filter((l) => SHOTS.every((s) => s[l]) && FEATURE[l]);
 const only = arg('only')?.split(',');
-const out = arg('out') ?? path.join(here, '../play-upload');
+const out = arg('out') ?? path.join(here, '../play-upload-30');
 const url = (p) => pathToFileURL(p).href;
-const FALLBACK = { ja: "'Yu Gothic UI','Meiryo'", ko: "'Malgun Gothic'", zh: "'Microsoft YaHei UI','Microsoft YaHei'", ru: "'Segoe UI'" };
+const FALLBACK = { ja: "'Yu Gothic UI','Meiryo'", ko: "'Malgun Gothic'", zh: "'Microsoft YaHei UI','Microsoft YaHei'", 'zh-TW': "'Microsoft JhengHei UI','Microsoft JhengHei'", ru: "'Segoe UI'", hi: "'Nirmala UI'", bn: "'Nirmala UI'", th: "'Leelawadee UI'" };
+// Instrument Sans lacks some letters of these languages: their whole text is set in Segoe UI, so no word mixes two fonts.
+const OWN = new Set(['uk', 'bg', 'el', 'vi', 'he', 'ar', 'fa']);
+const RTL = new Set(['he', 'ar', 'fa']);
+const family = (lang) => `${OWN.has(lang) ? '' : "'Instrument Sans',"}${FALLBACK[lang] ? FALLBACK[lang] + ',' : ''}'Segoe UI',sans-serif`;
+const TALL = { hi: 1.2, bn: 1.2, th: 1.22, vi: 1.16, ar: 1.2, fa: 1.25 }; // marks above and below the letters need room
+const SIZE = { hi: 122, bn: 122, th: 120, vi: 128, ar: 128, fa: 124 };
 
 // Card colours: a console body or its LCD, so the captured parts lie on the card without an edge.
 const BODY = { orange: ['#D64000', '#fff'], black: ['#0F0F0F', '#fff'], lcd: ['#8BAC0F', '#0F380F'], amber: ['#140900', '#FFB000'], blue: ['#2A4163', '#fff'], pink: ['#FCEEF2', '#3D0F24'], mint: ['#70C8A0', '#0C2A1E'] };
@@ -47,13 +56,13 @@ function page({ lang, body, copy, art, feature, top, bottom }) {
 @font-face{font-family:'Instrument Sans';font-weight:700;src:url('${url(path.join(studio, 'fonts/InstrumentSans-Bold.ttf'))}')}
 @font-face{font-family:'Instrument Sans';font-weight:400;src:url('${url(path.join(studio, 'fonts/InstrumentSans-Regular.ttf'))}')}
 *{box-sizing:border-box;margin:0}
-body{width:${feature ? 1024 : 1080}px;height:${feature ? 500 : 1920}px;overflow:hidden;position:relative;background:${bg};color:${ink};font-family:'Instrument Sans',${FALLBACK[lang] ? FALLBACK[lang] + ',' : ''}'Segoe UI',sans-serif}
+body{width:${feature ? 1024 : 1080}px;height:${feature ? 500 : 1920}px;overflow:hidden;position:relative;background:${bg};color:${ink};font-family:${family(lang)}}
 .copy{position:absolute;z-index:5;${feature ? `left:${SAFE}px;top:0;width:400px;height:500px;display:flex;flex-direction:column;justify-content:center` : `left:70px;right:70px;${top !== undefined ? `top:${top}px` : `bottom:${bottom}px`}`}}
-h1{font-weight:700;letter-spacing:${cjk ? '-.01em' : '-.032em'};line-height:${cjk ? 1.18 : 1.03};font-size:${feature ? 66 : cjk ? 122 : 140}px}
+h1{font-weight:700;letter-spacing:${cjk ? '-.01em' : '-.032em'};line-height:${cjk ? 1.18 : TALL[lang] ?? 1.03};font-size:${feature ? 66 : cjk ? 122 : SIZE[lang] ?? 140}px}
 .line{display:block;white-space:nowrap;width:max-content}
-p{line-height:1.34;font-size:${feature ? 25 : 46}px;margin-top:${feature ? 18 : 28}px;text-wrap:balance;${{ ko: 'word-break:keep-all;', zh: 'word-break:keep-all;', ja: 'word-break:auto-phrase;' }[lang] ?? ''}}
+p{line-height:1.34;font-size:${feature ? 25 : 46}px;margin-top:${feature ? 18 : 28}px;text-wrap:balance;${{ ko: 'word-break:keep-all;', zh: 'word-break:keep-all;', 'zh-TW': 'word-break:keep-all;', ja: 'word-break:auto-phrase;' }[lang] ?? ''}}
 .piece{position:absolute;overflow:hidden}.piece img{position:absolute;display:block}
-</style><body><div class="copy"><h1>${rich(copy[0])}</h1><p>${copy[1]}</p></div>${art()}</body></html>`;
+</style><body><div class="copy"${RTL.has(lang) ? ' dir="rtl"' : ''}><h1>${rich(copy[0])}</h1><p>${MORE[lang] ? copy[1].replace(/\S+-\S+/g, '<span style="white-space:nowrap">$&</span>') : copy[1]}</p></div>${art()}</body></html>`;
 }
 
 // Runs in the page: shrinks the headline until it fits, then reports real problems
@@ -70,7 +79,7 @@ function fit({ feature }) {
   }
   if (size < (feature ? 40 : 76)) issues.push(`headline only ${size}px`);
   for (const i of document.images) if (!i.naturalWidth) issues.push('image missing: ' + i.src);
-  if (!document.fonts.check("700 20px 'Instrument Sans'")) issues.push('font missing');
+  if (getComputedStyle(document.body).fontFamily.includes('Instrument') && !document.fonts.check("700 20px 'Instrument Sans'")) issues.push('font missing');
   return issues;
 }
 
